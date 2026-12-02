@@ -116,6 +116,8 @@ copies out where the site inventory and listings are built.
 
 Payload `{ giveaway, steamid, tradelink, message }`. The bank bot sends an offer to `tradelink` giving only the prize,
 asking nothing, with `message` as the offer message, and confirms it (mobile confirmation like other bot offers).
+The site's message names the giveaway by its number: "Congratulations! You are the winner of our #12 giveaway on
+tf2deal.com! Enjoy your items" (`winner_message` in service/giveaway_prize.js; "our giveaway" if it has no number yet).
 
 Answer `{ "state": "sent", "offerID": "1234567890" }`. Errors: `prize_not_found`, `prize_not_held` (still moving or
 move failed), `bank_bot_offline`, `invalid_trade_link` (Steam says the link is wrong), `trade_hold` (the winner can't
