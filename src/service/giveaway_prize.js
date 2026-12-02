@@ -124,6 +124,13 @@ const archive_prize = async (giveaway_id) => {
 
 const offer_link = (id) => id ? `https://steamcommunity.com/tradeoffer/${id}/` : ''
 
+// the message on the winner's offer (Steam keeps up to 128 characters; this is under 100 even with a long number)
+const winner_message = (giveaway) => {
+    const n = Number(giveaway?.number)
+    const which = Number.isInteger(n) && n > 0 ? `our #${n} giveaway` : 'our giveaway'
+    return `Congratulations! You are the winner of ${which} on tf2deal.com! Enjoy your items`
+}
+
 // the bank bot sends the winner an offer with only the prize. `admin` = sent from the panel (no backoff, any state
 // but delivered); otherwise the automatic try (held, or a failed send whose wait is over).
 const send = async (giveaway_id, admin = null) => {
@@ -153,7 +160,7 @@ const send = async (giveaway_id, admin = null) => {
         giveaway: String(giveaway._id),
         steamid,
         tradelink,
-        message: `Congratulations! You won the TF2Deal.com giveaway: ${giveaway.item?.bp_sku || prize.name}.`
+        message: winner_message(giveaway)
     }, admin || 'giveaways')
 
     if(res.status != 'ok'){
@@ -251,4 +258,4 @@ const PRIZE_TEXT = {
     released: 'Released (normal item on the bank bot)'
 }
 
-export { status, supported, items, bank, set_bank, reserve, release, send, send_due, winner_saved_tradelink, on_update, sync, offer_link, PRIZE_TEXT }
+export { status, supported, items, bank, set_bank, reserve, release, send, send_due, winner_saved_tradelink, on_update, sync, offer_link, winner_message, PRIZE_TEXT }
