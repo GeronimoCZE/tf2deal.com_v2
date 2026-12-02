@@ -18,7 +18,7 @@ const SLOW = new Set([
   'admin:stock:recompute', 'admin:stock:sellers', 'admin:holds:backfill', 'admin:buyorders:scan', 'admin:buyorders:keysale',
   'admin:bots:resync_inventory', 'admin:bots:bptf_refresh', 'admin:bots:add', 'admin:bots:enable', 'admin:bots:disable',
   'admin:balance:run', 'admin:balance:move', 'admin:steam:fetch', 'admin:trading:offer:cancel', 'admin:trading:offer:reprocess', 'admin:trading:recent',
-  'admin:keybank:refresh', 'admin:keybank:listings:sync', 'admin:keybank:stats', 'admin:keybank:history'
+  'admin:keybank:refresh', 'admin:keybank:listings:sync', 'admin:keybank:stats', 'admin:keybank:history', 'admin:keybank:trades'
 ])
 
 // bot_manager's error codes in words (ADMIN_SOCKET_API.md → Error codes); anything else is shown as it came
