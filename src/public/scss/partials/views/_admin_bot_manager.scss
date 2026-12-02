@@ -384,6 +384,29 @@
         li.is-seller + li.is-buyer, li.is-seller + li.is-our-buy, li.is-our-sell + li.is-buyer{ margin-top: .35rem; }   // the gap between the two sides
     }
 
+    // key trades (last 24 h): bought | sold | profit in the quote style of the prices card, then the trade tape
+    .akb-tape{
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px;
+        border-radius: var(--r-md);
+        overflow: hidden;
+        @include lt-sm{ grid-template-columns: minmax(0, 1fr); }
+        .akb-quote.is-profit{ --q: var(--ink-3); }
+    }
+    .akb-tape-note{ margin: .55rem 0 .9rem 0; color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .akb-trades-card{
+        .akb-trader-form{ margin: .8rem 0 0 0; }
+        tbody tr.is-off td{ color: var(--ink-3); }
+        tbody tr.is-flip td:first-child{ box-shadow: inset 3px 0 0 #6fd17a; }   // a resale: the sell colour at the edge
+        td strong{ color: var(--ink); font-weight: 600; }
+        td strong.akb-gain{ color: #8fe08a; &.is-loss{ color: #ff8a80; } }
+        .akb-trade .admin-tag{ display: inline-block; }
+    }
+    .akb-who{ margin-left: .3rem; color: var(--ink-3); font-size: 12px; }
+    .akb-market{ color: var(--ink-2); }
+    .akb-cell-note{ display: block; color: var(--ink-3); font-size: 12px; }
+
     // keys against metal by value: a track, the keys part violet, a tick where we aim
     .akb-split{
         position: relative;

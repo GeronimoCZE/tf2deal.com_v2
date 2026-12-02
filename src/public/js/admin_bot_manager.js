@@ -307,7 +307,9 @@
             costFloor: 'Never sell keys under what the bank\'s keys cost it (its books) plus the minimum profit, however long it holds them.',
             priceHoldMin: 'A price we show (website, listings, offers) stays at least this long, unless keeping it would lose money (0 = prices follow the market at once).',
             flipMaxOpen: 'Flip offers open at once.',
-            flipOfferMinutes: 'A flip offer is cancelled after this.'
+            flipOfferMinutes: 'A flip offer is cancelled after this.',
+            keepHours: 'Each key trade is saved this long for "Key trades" below, then deleted. What each day made stays in the per day chart.',
+            daysKept: 'Days the per day chart keeps.'
         },
         buyorders: {
             websocket: 'Listen to backpack.tf\'s live listing feed (trade links, new buy orders right away).',
@@ -2145,7 +2147,6 @@
 
     // the bank bots swap keys for metal with users (bot_manager KEY_BANK.md): what they made, the split they keep, prices
     const KB_KINDS = { site: 'tf2deal.com/keys', offer: 'offer to the bot', snipe: 'quicksell key', flip: 'flip to a bot buy order' }
-    const kb_kind = (r) => r.kind == 'flip' && r.instant ? `resold at once${r.cost ? ` <span class="muted">(bought at ${ref(r.cost)})</span>` : ''}` : esc(KB_KINDS[r.kind] || r.kind || '–')
     const KB_FLIP_WHY = { no_plan: 'no prices yet', no_keys: 'no keys to flip', split_ok: 'keys within the aim', flow_ok: 'sold as many as bought',
         no_buyer: 'no bot buy order pays enough', no_buyer_now: 'no bot buy order could take it', steam_paused: 'Steam is busy, trying again soon',
         keys_not_free: 'the keys are in another offer', buyer_declined: 'the last buyer declined', buyer_expired: 'the last buyer didn\'t answer',
@@ -2283,22 +2284,62 @@
     const kb_split = (share, target, big) => share == null ? '<span class="muted">no pure</span>' : `<span class="akb-split${big ? ' is-big' : ''}" style="--keys:${Math.round(share * 1000) / 10}%;--aim:${Math.round((target ?? 0.5) * 1000) / 10}%" role="img" aria-label="${pct(share)} keys, aim ${pct(target)}">
         <i class="akb-split-keys"></i><i class="akb-split-aim"></i></span>`
 
-    const kb_price = (r) => r.price ?? (r.s != null ? Math.floor(r.s / 9 * 100 + 1e-6) / 100 : null)
-    const kb_rows = (list, bots) => (list || []).map((r) => `<tr>
-        <td>${r.at ? ago(new Date(r.at).getTime()) : '–'}</td>
-        <td>${kb_kind(r)}</td>
-        <td>${profile(r.steamid)}</td>
-        <td>${esc(bots.get(r.bot) || r.bot || '–')}</td>
-        <td>${r.side == 'buy' ? '<span class="admin-tag tag-buy">bought</span>' : '<span class="admin-tag tag-sell">sold</span>'}</td>
-        <td class="akb-num">${num(r.keys)}</td>
-        <td class="akb-num">${ref(kb_price(r))}</td>
-        <td class="akb-num">${r.edge == null ? '–' : signed(r.edge)}</td>
-        <td class="akb-num">${r.profit ? signed(r.profit) : '–'}</td>
-        <td>${r.state == 'accepted' ? '<span class="admin-tag tag-sell">done</span>' : words(r.state)}${r.reason ? ` <span class="muted">${words(r.reason)}</span>` : ''}${r.offerID ? ` <a href="https://steamcommunity.com/tradeoffer/${esc(r.offerID)}/" target="_blank" rel="noopener nofollow" class="muted">offer</a>` : ''}</td></tr>`)
-    const KB_COLS = ['When', 'Where', 'User', 'Bank bot', 'We', 'Keys', 'Price', 'Edge', 'Profit', 'State']
+
+    // key trades of the last hours (admin:keybank:trades): one row each, flips next to the buy they resell
+    const KB_WHO = { user: 'user', person: 'person', bot: 'bot' }
+    const KB_HOW = { site: ['website', 'website'], offer: ['their offer', 'their offers'], snipe: ['quicksell', 'quicksells'], flip: ['flip', 'flips'] }
+    const kb_how = (kind, n = 1) => esc((KB_HOW[kind] || [kind, kind])[n == 1 ? 0 : 1] || '–')
+    const KB_HOURS = [['1', '1 h'], ['6', '6 h'], ['24', '24 h']]
+    const KB_SHOW = [['done', 'Done'], ['all', 'All offers']]
+    const kb_clock = (at) => { const d = new Date(at); return `<time datetime="${d.toISOString()}" title="${esc(ago(d.getTime()))}">${d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</time>` }
+    const kb_trade_rows = (list, bots) => {
+        // a buy's resales: flips carry the offer the keys were bought with
+        const resold = new Map()
+        for(const t of list){ if(t.kind == 'flip' && t.buyOffer && t.state == 'accepted'){ resold.set(t.buyOffer, [...(resold.get(t.buyOffer) || []), t]) } }
+        return list.map((t) => {
+            const done = t.state == 'accepted'
+            const m = t.market || {}
+            let result = '–'
+            if(t.kind == 'flip' && done){
+                result = `<strong class="akb-gain${t.profit < 0 ? ' is-loss' : ''}">${signed(t.profit, '')}</strong>${t.cost ? `<span class="akb-cell-note">cost ${num(r2(t.cost))} a key</span>` : ''}`
+            } else if(t.side == 'buy' && done){
+                const sales = resold.get(t.offerID) || []
+                result = sales.length ? `<span class="admin-tag tag-sell">resold</span><span class="akb-cell-note">at ${sales.map((f) => num(r2(f.price))).join(', ')}</span>`
+                    : t.resale == 'kept' ? '<span class="admin-tag">kept</span><span class="akb-cell-note">for our listing</span>'
+                    : t.profit ? `<strong class="akb-gain${t.profit < 0 ? ' is-loss' : ''}">${signed(t.profit, '')}</strong>` : '<span class="muted">to resell</span>'
+            } else if(done && t.profit){
+                result = `<strong class="akb-gain${t.profit < 0 ? ' is-loss' : ''}">${signed(t.profit, '')}</strong>`
+            }
+            return `<tr class="${done ? '' : 'is-off'}${t.kind == 'flip' ? ' is-flip' : ''}">
+                <td class="akb-num">${kb_clock(t.at)}</td>
+                <td class="akb-trade">${t.side == 'buy' ? '<span class="admin-tag tag-buy">bought</span>' : '<span class="admin-tag tag-sell">sold</span>'}<span class="akb-cell-note">${kb_how(t.kind)}</span></td>
+                <td>${profile(t.steamid)} <span class="akb-who">${esc(KB_WHO[t.who] || t.who || '')}</span></td>
+                <td>${esc(bots.get(t.bot) || t.bot || '–')}</td>
+                <td class="akb-num">${num(t.keys)}</td>
+                <td class="akb-num"><strong>${num(r2(t.price))}</strong></td>
+                <td class="akb-num">${num(r2(t.total))}</td>
+                <td class="akb-num akb-market">${m.buy != null || m.sell != null ? `${m.buy != null ? num(r2(m.buy)) : '–'} <span class="muted">/</span> ${m.sell != null ? num(r2(m.sell)) : '–'}` : '–'}</td>
+                <td class="akb-num">${result}</td>
+                <td>${done ? '' : `${words(t.state)}${t.reason ? ` <span class="akb-cell-note">${words(t.reason)}</span>` : ''}`}${t.offerID ? `${done ? '' : ' '}<a href="https://steamcommunity.com/tradeoffer/${esc(t.offerID)}/" target="_blank" rel="noopener nofollow" class="muted">offer</a>` : ''}</td></tr>`
+        })
+    }
+    const KB_TRADE_COLS = ['Time', 'Trade', 'Trader', 'Bank bot', 'Keys', 'Ref a key', 'Total ref', '<abbr title="backpack.tf best bot buy order / cheapest real seller at that moment">Market</abbr>', 'Profit ref', '']
+    // what the trades add up to: bought and sold side by side (the buy / sell colours of the prices card), then the profit
+    const kb_tape = (T, hours) => {
+        const spread = T.avgBuy != null && T.avgSell != null ? r2(T.avgSell - T.avgBuy) : null
+        return `<div class="akb-tape">
+            <div class="akb-quote is-buy"><span>Bought</span><strong>${num(T.bought || 0)}<small> ${T.bought == 1 ? 'key' : 'keys'}</small></strong>
+                <em>${T.bought ? `paid ${ref(T.paid)} · ${num(r2(T.avgBuy))} a key` : 'none'}</em></div>
+            <div class="akb-quote is-sell"><span>Sold</span><strong>${num(T.sold || 0)}<small> ${T.sold == 1 ? 'key' : 'keys'}</small></strong>
+                <em>${T.sold ? `got ${ref(T.got)} · ${num(r2(T.avgSell))} a key` : 'none'}</em></div>
+            <div class="akb-quote is-profit"><span>Profit</span><strong>${signed(T.profit || 0, '')}<small> ref</small></strong>
+                <em>${T.flips ? `${num(T.flips)} ${T.flips == 1 ? 'flip' : 'flips'} · ${signed(T.perFlipKey)} a key` : 'no flips'}${spread != null ? ` · spread ${signed(spread)}` : ''}</em></div>
+        </div>
+        <p class="akb-tape-note">Last ${num(hours)} h: ${num(T.trades || 0)} ${T.trades == 1 ? 'trade' : 'trades'} done${T.offers > T.trades ? ` of ${num(T.offers)} offers` : ''} · metal ${T.net >= 0 ? 'in' : 'out'} ${ref(Math.abs(T.net || 0))}${T.kept ? ` · ${num(T.kept)} ${T.kept == 1 ? 'key' : 'keys'} kept from resale` : ''}${Object.keys(T.kinds || {}).length ? ` · ${Object.entries(T.kinds).map(([k, v]) => `${num(v.trades)} ${kb_how(k, v.trades)}`).join(', ')}` : ''}</p>`
+    }
 
     const tab_keybank = async (box, ctx) => {
-        let period = 30, measure = 'edge', days = [], filter = ''
+        let period = 30, measure = 'edge', days = [], filter = '', hours = '24', show = 'done'
         box.innerHTML = `<div id="bm-kb-status">${loading}</div>
             <div class="admin-card iv-chart-card akb-chart-card">
                 <div class="akb-chart-head">
@@ -2314,10 +2355,19 @@
             <div class="admin-settings admin-bm-stack">
                 <div class="admin-card"><h3>Prices</h3><div id="bm-kb-prices">${loading}</div></div>
                 <div class="admin-card"><h3>The bank's split</h3><p class="muted">Keys against metal by value. Prices lean toward the share we aim for.</p><div id="bm-kb-split">${loading}</div></div>
-                <div class="admin-card wide"><h3>Key swaps</h3>
+                <div class="admin-card wide akb-trades-card">
+                    <div class="akb-chart-head">
+                        <h3>Key trades <span class="muted" id="bm-kb-keep"></span></h3>
+                        <div class="akb-controls">
+                            <div class="admin-segment" role="radiogroup" aria-label="Show" id="bm-kb-show">${KB_SHOW.map(([v, label]) => `<button type="button" role="radio" data-show="${v}" aria-checked="${v == show}">${label}</button>`).join('')}</div>
+                            <div class="admin-segment" role="radiogroup" aria-label="Hours" id="bm-kb-hours">${KB_HOURS.map(([v, label]) => `<button type="button" role="radio" data-hours="${v}" aria-checked="${v == hours}">${label}</button>`).join('')}</div>
+                        </div>
+                    </div>
+                    <div id="bm-kb-tape">${loading}</div>
                     <div id="bm-kb-resale"></div>
-                    <form class="admin-inline-form" id="bm-kb-history"><input type="search" name="steamid" placeholder="Only swaps with this SteamID64" inputmode="numeric" maxlength="17"><button type="submit">Show saved swaps</button></form>
-                    <div id="bm-kb-swaps">${loading}</div></div>
+                    <div id="bm-kb-swaps"></div>
+                    <form class="admin-inline-form akb-trader-form" id="bm-kb-history"><input type="search" name="steamid" placeholder="Only trades with this SteamID64" inputmode="numeric" maxlength="17"><button type="submit">Filter</button></form>
+                </div>
                 <div class="admin-card wide"><h3>Pure from other bots</h3><p class="muted">Bank bots move metal between them so each can always buy a couple of keys. Trade bots are only asked when a bank bot holds less than its minimum.</p><div id="bm-kb-refills">${loading}</div></div>
             </div>
             <div class="admin-settings admin-bm-stack" id="bm-kb-settings"></div>`
@@ -2335,6 +2385,19 @@
                 <td class="akb-num">${ref(d.volume)}</td><td class="akb-num">${signed(d.edge)}</td><td class="akb-num">${signed(d.profit)}</td><td class="akb-num">${num(d.snipes)}</td><td class="akb-num">${num(d.flips || 0)}</td></tr>`), 'No swaps in this period.')
         }
 
+        // the saved key trades (kept keepHours, 24 h) and their totals; a SteamID filter narrows the rows, not the totals
+        const draw_trades = async () => {
+            const res = await bm('admin:keybank:trades', { hours: Number(hours), all: show == 'all' })
+            if(!box.isConnected){ return }
+            if(res.status != 'ok'){ $('#bm-kb-tape').innerHTML = error_line(res); $('#bm-kb-swaps').innerHTML = ''; return }
+            const d = res.data || {}
+            $('#bm-kb-keep').textContent = `saved ${num(d.keepHours || 24)} h, then deleted`
+            $('#bm-kb-tape').innerHTML = kb_tape(d.totals || {}, d.hours || Number(hours))
+            const list = (d.trades || []).filter((t) => !filter || t.steamid == filter)
+            $('#bm-kb-swaps').innerHTML = table(KB_TRADE_COLS, kb_trade_rows(list, bot_names),
+                filter ? 'No trades with this user in this window.' : show == 'all' ? `No key offers in the last ${num(d.hours || hours)} h.` : `No key trades done in the last ${num(d.hours || hours)} h.`)
+        }
+
         const draw = async () => {
             const [res, st] = await Promise.all([bm('admin:keybank:status', { limit: 30 }), bm('admin:keybank:stats', { days: period })])
             if(!box.isConnected){ return }
@@ -2343,6 +2406,7 @@
             last_status = d
             const L = s.ledger || d.ledger || {}, P = s.period || {}, bank = s.bank || d.bank || {}, plan = d.plan, m = d.market, fc = d.forecast
             bot_names = new Map((d.bots || []).map((b) => [b.steamid, b.name || b.steamid]))
+            const trades_done = draw_trades()   // needs the bank bots' names
             const fresh = d.book?.liveAt || d.book?.at
             const fl = d.flips || {}, ft = fl.today || {}, waiting = fl.waiting || []
             $('#bm-kb-status').innerHTML = `<div class="admin-bm-toolbar">
@@ -2412,7 +2476,7 @@
             $('#bm-kb-resale').innerHTML = resale_rows.length ? `<h4 class="akb-sub">Waiting to be resold</h4>
                 <p class="muted">Each goes to the best bot buy order paying ${ref(flips.minProfit)} over what it cost; after ${num(flips.retryMin || 30)} min it stays with the bank.</p>
                 ${table(['Since', 'Bank bot', 'Keys', 'Bought at', 'Resell at', 'From', 'Last try'], resale_rows)}
-                <h4 class="akb-sub">Swaps</h4>` : ''
+                <h4 class="akb-sub">Trades</h4>` : ''
 
             const pools = new Map((d.bots || []).map((b) => [b.steamid, b]))
             const target = bank.target ?? plan?.split?.target
@@ -2431,16 +2495,13 @@
                     </li>`
                 }).join('')}</ul>` : '<p class="admin-empty">No bank bots.</p>'}`
 
-            if(!filter){
-                const list = [...(d.open || []), ...(d.recent || [])].filter((r, i, all) => all.findIndex((x) => (x.offerID && x.offerID == r.offerID) || x === r) == i)
-                $('#bm-kb-swaps').innerHTML = table(KB_COLS, kb_rows(list, bot_names), 'No key swaps yet.')
-            }
             const refills = s.refills || d.refills || []
             $('#bm-kb-refills').innerHTML = `${L.refills ? `<p class="admin-help">${num(L.refills)} from trade bots so far, worth ${ref(L.refillValue)}.</p>` : ''}` +
                 table(['When', 'Bank bot', 'Why', 'From', 'Pieces', 'Worth', 'State'], refills.map((r) => `<tr>
                     <td>${ago(r.at)}</td><td>${esc(bot_names.get(r.bot) || r.bot)}</td><td>${r.why == 'ready' ? 'metal to buy keys' : 'under its minimum'}</td><td>${esc(bot_names.get(r.from) || r.from)}${r.fromBank ? ' <span class="admin-tag">bank bot</span>' : ''}</td>
                     <td>${esc(Object.entries(r.counts || {}).filter(([, n]) => n).map(([k, n]) => `${n} ${k == 'keys' && n == 1 ? 'key' : k}`).join(', '))}</td><td class="akb-num">${ref(r.value)}</td>
                     <td>${r.state == 'done' ? '<span class="admin-tag tag-sell">done</span>' : words(r.state)}${r.reason ? ` <span class="muted">${words(r.reason)}</span>` : ''}</td></tr>`), 'None needed yet.')
+            await trades_done
         }
 
         box.addEventListener('click', (e) => {
@@ -2449,6 +2510,12 @@
                 measure = mb.dataset.measure
                 box.querySelectorAll('[data-measure]').forEach((b) => b.setAttribute('aria-checked', b == mb))
                 draw_chart()
+            }
+            const sb = e.target.closest('[data-show]'), hb = e.target.closest('[data-hours]')
+            if(sb || hb){
+                if(sb){ show = sb.dataset.show; box.querySelectorAll('[data-show]').forEach((b) => b.setAttribute('aria-checked', b == sb)) }
+                if(hb){ hours = hb.dataset.hours; box.querySelectorAll('[data-hours]').forEach((b) => b.setAttribute('aria-checked', b == hb)) }
+                busy(sb || hb, draw_trades)
             }
             const pb = e.target.closest('[data-period]')
             if(pb && pb.closest('#bm-kb-period')){
@@ -2463,8 +2530,7 @@
             const value = e.target.steamid.value.trim()
             if(value && !/^\d{17}$/.test(value)){ return iziToast.error({ title: 'Error', message: 'That is not a SteamID64 (17 digits).' }) }
             filter = value
-            const res = await busy(e.submitter || e.target.querySelector('button'), () => bm('admin:keybank:history', { limit: 100, ...(value ? { steamid: value } : {}) }))
-            $('#bm-kb-swaps').innerHTML = res.status != 'ok' ? error_line(res) : table(KB_COLS, kb_rows(res.data || [], bot_names), value ? 'No saved swaps with this user.' : 'No saved swaps yet.')
+            await busy(e.submitter || e.target.querySelector('button'), draw_trades)
         })
         // a narrower / wider window draws the bars again (the observer goes away with the page)
         let resize = null, width = 0
