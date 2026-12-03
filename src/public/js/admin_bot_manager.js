@@ -677,7 +677,7 @@
     // a bot's trade URL as a short link (the whole address in its title)
     const trade_url = (url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(url)}">trade link</a>` : '<span class="admin-error">not set</span>'
     // the Steam name a kind gives a bot (bot_manager's defaults; BOT_NAME_TEMPLATE / WAREHOUSE_NAME_TEMPLATE change them)
-    const kind_name = (a, type) => type == 'warehouse' ? `TF2deal.com Bank #${a.id}` : `TF2deal.com #${a.id}`
+    const kind_name = (a, type) => type == 'warehouse' ? `TF2deal.com Bank #${a.id}` : `TF2deal.com Bot #${a.id}`
     // what a new kind does, asked before it's saved; false = not saved
     const confirm_kind = (a, type, name, entered_bptf) => {
         if(type == 'warehouse'){
