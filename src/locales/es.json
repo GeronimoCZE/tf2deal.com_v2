@@ -443,8 +443,6 @@
       "creating_toast": "¡Creando el intercambio!",
       "price_not_found": "Precio no encontrado.",
       "over_stocked": "¡Hay exceso de stock de este objeto!",
-      "combo_pay_less": "pagamos menos",
-      "combo_costs_less": "cuesta menos",
       "description_not_found": "Descripción no encontrada",
       "inventory_error": "Hubo un error al cargar tu inventario.",
       "active_offer": "¡Ya tienes una oferta activa de nuestros bots!",
@@ -490,15 +488,7 @@
       "sales_none": "No hubo ventas en este periodo.",
       "sales_sold": "{count} vendidos",
       "sales_price": "Precio más común",
-      "sales_total": "{count} vendidos en este periodo",
-      "combo_all": "Todas las combinaciones",
-      "combo_good_group": "Combinaciones buenas ({count})",
-      "combo_bad_group": "Combinaciones malas ({count}), precio más bajo",
-      "combo_bad_prices": "{count} combinaciones malas cuestan menos: compra por {buy}, vende por {sell}.",
-      "combo_bad_not_bought": "{count} combinaciones malas cuestan menos: compra por {buy}. No las compramos.",
-      "combo_is_good": "Combinación buena: precio completo.",
-      "combo_is_bad": "Combinación mala: precio más bajo al comprar y al vender.",
-      "combo_not_bought": "No compramos"
+      "sales_total": "{count} vendidos en este periodo"
     },
     "items": {
       "invalid_input": "Valor de filtro no válido.",
@@ -795,7 +785,6 @@
     "classes": "Clases",
     "killstreak_tier": "Nivel de killstreak:",
     "paint": "Pintura:",
-    "combo": "Combinación:",
     "sell": "Vender",
     "buy": "Comprar",
     "can_buy_html": "Puedes comprar: {count}",
@@ -1158,8 +1147,8 @@
         "button": "Hacer una pregunta"
       },
       "ks_combos": {
-        "title": "Precios exactos para cada combinación Professional Killstreak",
-        "text": "Las armas, Kits y Kit Fabricators Professional Killstreak tienen ahora un selector de Combinación en su página. Elige un sheen y un killstreaker para ver cuánto cuesta exactamente esa combinación. Las combinaciones que pocos buscan, como Hypno-Beam, se compran más baratas, y el tooltip del objeto te avisa cuando una copia es una de ellas."
+        "title": "Precios Professional Killstreak según la combinación",
+        "text": "Las armas, Kits y Kit Fabricators Professional Killstreak tienen un precio según su sheen y su killstreaker. Cada copia muestra su propio precio en su casilla, en nuestro stock y en tu inventario."
       },
       "key_bank": {
         "title": "Cambia llaves y metal con nuestros bots banco",

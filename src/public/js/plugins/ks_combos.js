@@ -20,6 +20,12 @@
 // bad_combos are codes "<sheen>+<killstreaker>" in initials ("VV+CD"), as the bots' backpack.tf listings name them.
 // low_end_buy 0: bad combos aren't bought. The bot server marks every copy that is a bad combo (bad_combo: true) and
 // sends its own, lower price with it.
+//
+// Top tier combos and primary weapons (2026-12-03): the same entry / combo_price also carries top_combos (TS+FH, VV+FH,
+// HR+FH, TS+T), top_combo_sell (what those sell for, a little more) and good_combo_sell (the good combos of a primary
+// weapon or the Frying Pan, a little more too). They are bought for the item's price, so only what a copy costs from
+// the bots changes (premium_of). The site shows no combo select and no "pays less / more" hint (Nikolas 2026-12-03):
+// each copy just shows its own price.
 
 // Steam's names, in the chart's order, with the initials
 export const SHEENS = [
@@ -92,15 +98,17 @@ const ref_of = (value, key_ref) => {
  * Killstreak Kit / Kit Fabricator): { bad: [codes], sell, buy } in ref (buy 0: bad combos aren't bought), null when it
  * has none. key_ref: the key price in ref, for prices written as { key, metal }.
  */
-export const price_of = (doc, key_ref = 0) => {
+// the combo prices of an item: a Professional Killstreak Kit / Kit Fabricator's combo_price, else its Professional
+// Killstreak tier entry; null when it has none
+const entry_of = (doc) => {
     if (!doc) return null
-    let raw = null
-    if (is_pro_kit(doc.bp_sku)) {
-        raw = doc.combo_price
-    } else {
-        const list = Array.isArray(doc.killstreak) ? doc.killstreak : (doc.killstreak?.killstreaks || [])
-        raw = list.find((entry) => tier_of(entry) == 3) || null
-    }
+    if (is_pro_kit(doc.bp_sku)) return doc.combo_price || null
+    const list = Array.isArray(doc.killstreak) ? doc.killstreak : (doc.killstreak?.killstreaks || [])
+    return list.find((entry) => tier_of(entry) == 3) || null
+}
+
+export const price_of = (doc, key_ref = 0) => {
+    const raw = entry_of(doc)
     const bad = codes(raw?.bad_combos)
     const sell = ref_of(raw?.low_end_sell, key_ref)
     if (!bad.length || !(sell > 0)) return null
@@ -114,4 +122,20 @@ export const is_bad = (doc, asset, key_ref = 0) => {
     const price = price_of(doc, key_ref)
     const code = of(asset)
     return !!price && !!code && price.bad.includes(code)
+}
+
+/**
+ * What a copy of this item that isn't a bad combo costs from the bots at least (in ref), 0 = nothing more than the item's
+ * price: a top tier combo its top_combo_sell, a good combo of a primary weapon or its Kit its good_combo_sell. The bot
+ * server sends each copy's own price too; this covers copies that come without it (a Kit's copies in the database).
+ */
+export const premium_of = (doc, asset, key_ref = 0) => {
+    if (!doc || asset?.bad_combo === true) return 0
+    if (!is_pro_kit(doc.bp_sku) && Number(asset?.ks) != 3) return 0
+    const raw = entry_of(doc)
+    const code = of(asset)
+    if (!raw || !code || is_bad(doc, asset, key_ref)) return 0
+    const top_sell = ref_of(raw.top_combo_sell, key_ref)
+    if (top_sell > 0 && codes(raw.top_combos).includes(code)) return top_sell
+    return ref_of(raw.good_combo_sell, key_ref)
 }
