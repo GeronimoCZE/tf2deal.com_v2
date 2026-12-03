@@ -37,7 +37,8 @@ export const to_ref = (value, key_ref) => {
 // What the visitor pays: the highest of the copy's own price, its killstreak tier's price (or its own version's: a
 // painted cosmetic's paint, a festivized weapon, at least a spell's price: service/variants.js) and the item's price (same
 // as the trade page, js/plugins/trade.js -> copy_price). A bad Professional Killstreak combo: the bot's own, lower price
-// for it (bot_manager writes it on the copy), or the bad combo price (public/js/plugins/ks_combos.js).
+// for it (bot_manager writes it on the copy), or the bad combo price (public/js/plugins/ks_combos.js). A top tier combo
+// or a primary weapon's good combo: at least its higher price (ks_combos.premium_of; a Kit's copies carry no own price).
 const sell_price = (doc, asset, key_ref, paints) => {
   if (ks_combos.is_bad(doc, asset, key_ref)) {
     const bad = ks_combos.price_of(doc, key_ref)
@@ -51,7 +52,7 @@ const sell_price = (doc, asset, key_ref, paints) => {
   } else {
     tier_price = variants.price_of(paints, doc.bp_sku, asset).sell
   }
-  return Math.max(Number(asset?.sell) || 0, tier_price, Number(doc.sell) || 0)
+  return Math.max(Number(asset?.sell) || 0, tier_price, ks_combos.premium_of(doc, asset, key_ref), Number(doc.sell) || 0)
 }
 
 // "Rocket Launcher" + festivized + tier 3 -> "Festivized Professional Killstreak Rocket Launcher",
