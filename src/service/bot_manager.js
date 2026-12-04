@@ -17,7 +17,7 @@ const SLOW = new Set([
   'admin:listings:sync', 'admin:listings:verify', 'admin:listings:clear', 'admin:listings:rematch', 'admin:listings:unlisted',
   'admin:stock:recompute', 'admin:stock:sellers', 'admin:holds:backfill', 'admin:buyorders:scan', 'admin:buyorders:keysale',
   'admin:bots:resync_inventory', 'admin:bots:bptf_refresh', 'admin:bots:add', 'admin:bots:enable', 'admin:bots:disable',
-  'admin:balance:run', 'admin:balance:move', 'admin:steam:fetch', 'admin:trading:offer:cancel', 'admin:trading:offer:reprocess', 'admin:trading:recent',
+  'admin:balance:run', 'admin:balance:move', 'admin:balance:consolidate', 'admin:balance:consolidate:stop', 'admin:steam:fetch', 'admin:trading:offer:cancel', 'admin:trading:offer:reprocess', 'admin:trading:recent',
   'admin:keybank:refresh', 'admin:keybank:listings:sync', 'admin:keybank:stats', 'admin:keybank:history', 'admin:keybank:trades'
 ])
 
@@ -61,6 +61,7 @@ const ERRORS = {
   no_items: 'Enter the asset IDs to move.',
   items_not_movable: 'None of those items can be moved (not on that bot, in a trade, or pure).',
   balance_running: 'A balance run is going on already. Try again in a minute.',
+  no_trade_bot_running: 'No trade bot is running, so none can be kept.',
   no_record: 'There is no paid price saved for that copy.',
   key_price_unknown: 'bot_manager has no key price yet.',
   item_in_trade: 'That item is in a trade right now.',
@@ -75,6 +76,7 @@ const ERRORS = {
 const readable = (code) => {
   const text = String(code || 'error')
   if(ERRORS[text]){ return ERRORS[text] }
+  if(/^invalid_keep\b/.test(text)){ return 'Keep 1 to 20 trade bots.' }
   if(/^max_bots_running/.test(text)){ return `As many bots as allowed are running already (${text.replace(/\D+/g, '') || 'max'}). Raise Max bots or disable one first.` }
   if(/^max_bots_enabled/.test(text)){ return 'All 12 bot slots are enabled already.' }
   if(/^missing_bptf\b/.test(text)){ return 'A trade bot lists on backpack.tf: enter its backpack.tf API key and access token too.' }
