@@ -51,7 +51,10 @@
         no_buyer: 'no buyer', no_buy_orders: 'no buy orders', no_bot: 'no bot', rate_limited: 'backpack.tf rate limit', no_key_price: 'no key price', no_token: 'no backpack.tf token',
         sent: 'sent', failed: 'failed', off: 'off', error: 'error', buying_more: 'buying more than we sell', selling_more: 'selling more than we buy', balanced: 'balanced',
         hold: 'held at what we paid', break_even: 'at what we paid', min_loss: 'small loss allowed', released: 'market price', none: 'no record',
-        trade: 'trade', trade_no_receipt: 'trade (no receipt)', trade_history: 'estimated', admin: 'set by hand'
+        trade: 'trade', trade_no_receipt: 'trade (no receipt)', trade_history: 'estimated', admin: 'set by hand',
+        consolidate: 'to a kept bot', consolidate_pure: 'pure to a kept bot', gather: 'to a bump bot', gather_swap: 'swapped onto a bump bot',
+        no_backpack_room_on_kept_bots: 'the kept bots are full (they keep room for trades with users)', no_kept_bot_ready: 'no kept bot can trade right now',
+        no_backpack_room: 'no backpack room left'
     }
     const words = (code) => esc(REASONS[code] || String(code ?? '').replace(/_/g, ' '))
 
@@ -356,7 +359,14 @@
             'slots.maxItemsPerOffer': 'Items in one offer between bots.',
             'slots.maxItemsPerRun': 'Items moved per check at most.',
             'listings.enabled': 'Move items that wait for a listing slot to a bot with free slots.',
-            'listings.maxItemsPerRun': 'Items moved per check at most.'
+            'listings.maxItemsPerRun': 'Items moved per check at most.',
+            consolidate: 'Running on fewer trade bots: start and stop it with the card at the top of this tab.',
+            'consolidate.keep': 'Trade bots kept.',
+            'consolidate.bots': 'Bots to keep first (bot number, account name or SteamID). Empty: the most backpack.tf listing slots.',
+            'consolidate.keepFree': 'Backpack slots a kept bot keeps free for trades with users (never less than the other moves keep).',
+            'consolidate.maxItemsPerRun': 'Items and pure moved per check at most.',
+            'consolidate.disable': 'Disable a bot once it has given everything away.',
+            'consolidate.untradableWaitDays': 'A bot still holding items it can\'t trade yet waits this long for them, then it is disabled anyway.'
         },
         offers: {
             maxItemsPerSide: 'Incoming offers with more non-pure items on one side are ignored.',
@@ -1960,6 +1970,7 @@
     const PURE = ['keys', 'ref', 'rec', 'scrap']
     const tab_balance = async (box, ctx) => {
         box.innerHTML = `<div id="bm-bal-status">${loading}</div>
+            <div class="admin-settings admin-bm-stack"><div class="wide" id="bm-bal-cons"><div class="admin-card">${loading}</div></div></div>
             <div class="admin-settings admin-bm-stack">
                 <form class="admin-card" id="bm-bal-run">
                     <h3>Balance now</h3>
@@ -1982,13 +1993,53 @@
             </div>
             <div class="admin-settings admin-bm-stack" id="bm-bal-settings"></div>`
         const $ = (sel) => box.querySelector(sel)
-        const settings = settings_card($('#bm-bal-settings'), { title: 'Balance settings', help: HELP.balance, ...scope_settings('balance') })
+        const settings = settings_card($('#bm-bal-settings'), { title: 'Balance settings', help: HELP.balance, ...scope_settings('balance'),
+            // started, stopped and the kept bots are the card's job (Run on fewer trade bots)
+            only: (path) => !/^consolidate\.(enabled|keepers|startedAt)$/.test(path) })
+
+        // Run on fewer trade bots (bot_manager admin:balance:consolidate): the form while it's off, the progress while it runs
+        let cons_on = null
+        const pure_text = (p) => PURE.filter((t) => p?.[t]).map((t) => `${num(p[t])} ${t}`).join(', ') || '–'
+        const draw_cons = (c) => {
+            const el = $('#bm-bal-cons')
+            if(!c){ el.innerHTML = '<div class="admin-card"><p class="admin-empty">This bot_manager has no option to run on fewer trade bots yet.</p></div>'; cons_on = null; return }
+            if(!c.enabled){
+                if(cons_on === false){ return }   // keep what the admin typed
+                cons_on = false
+                el.innerHTML = `<form class="admin-card" id="bm-bal-cons-form">
+                    <h3>Run on fewer trade bots</h3>
+                    <p class="muted">Keep the trade bots with the most backpack.tf listing slots. Every other trade bot stops listing, gives the kept bots all its items and pure, then it is disabled. Items without a price go to a bank bot. The kept bots always keep ${num(c.keepFree ?? 500)} backpack slots free for trades with users.</p>
+                    <div class="admin-row-fields">
+                        <label class="admin-field">Trade bots to keep <input type="number" name="keep" min="1" max="20" step="1" required value="${esc(c.keep ?? 3)}"></label>
+                        <label class="admin-field">Keep these first <input type="text" name="bots" value="${esc((c.bots || []).join(', '))}" placeholder="Optional: numbers or names"></label>
+                    </div>
+                    <div class="admin-bm-actions"><button type="submit" name="go" value="0">Show which bots stay</button><button type="submit" name="go" value="1" class="primary">Start</button></div>
+                    <div id="bm-bal-cons-plan"></div>
+                </form>`
+                return
+            }
+            cons_on = true
+            const left = c.retiring || []
+            const blocked = c.lastPlan?.blocked
+            el.innerHTML = `<div class="admin-card"><div class="admin-card-head"><div><h3>Running on ${num(c.keepers?.length)} trade bot${c.keepers?.length == 1 ? '' : 's'}</h3>
+                    <p class="muted">Started ${ago(c.startedAt)}. ${left.length ? `${num(left.length)} bot${left.length == 1 ? ' is' : 's are'} giving everything to the kept bots, then ${left.length == 1 ? 'it is' : 'they are'} disabled.` : 'Every other trade bot is empty and disabled.'}</p></div>
+                    ${act('admin:balance:consolidate:stop', {}, 'Stop', { confirm: 'Stop? The bots still being emptied trade and list again. Bots already disabled stay disabled until you enable them on the Bots tab.', ok: 'Stopped. Every running trade bot trades again.' })}</div>
+                <h4 class="admin-bm-sub">Kept</h4>
+                ${table(['Bot', 'Listing slots', 'Backpack'], (c.keepers || []).map((k) => `<tr><td>${esc(k.name || k.steamid)}${k.running ? '' : ' <span class="admin-tag tag-bad">offline</span>'}</td><td>${num(k.slots)}</td><td>${num(k.backpack)} slots</td></tr>`), 'No kept bot.')}
+                <h4 class="admin-bm-sub">Being emptied</h4>
+                ${table(['Bot', 'Items left', 'Pure left', 'In an offer', 'Can\'t trade yet'], left.map((r) => `<tr><td>${esc(r.name || r.steamid)}${r.running ? '' : ' <span class="admin-tag tag-warn">offline, waits</span>'}</td>
+                    <td>${r.running ? num(r.items) : '–'}</td><td>${r.running ? esc(pure_text(r.pure)) : '–'}</td><td>${r.running ? num((r.inTrade || 0) + (r.pureInOffers || 0)) : '–'}</td>
+                    <td>${r.running ? (r.untradable ? `${num(r.untradable)} <span class="muted">(waits up to ${num(c.untradableWaitDays ?? 8)} days)</span>` : '0') : '–'}</td></tr>`), 'Nothing left to move.')}
+                ${blocked ? `<p class="admin-error">Moves are waiting: ${words(blocked)}.</p>` : ''}
+                ${(c.disabled || []).length ? `<p class="admin-help">Disabled so far: ${c.disabled.map((d) => `${esc(d.name || d.steamid)} (${ago(d.at)}${d.untradable ? `, ${num(d.untradable)} items it couldn't trade stayed on it` : ''})`).join(', ')}.</p>` : ''}</div>`
+        }
 
         const draw = async () => {
             const res = await bm('admin:balance:status')
             if(!box.isConnected){ return }
             if(res.status != 'ok'){ return failed(box, res) }
             const d = res.data || {}, bots = d.bots || []
+            draw_cons(d.consolidate)
             $('#bm-bal-status').innerHTML = `<div class="admin-bm-toolbar"><span>${pill(d.enabled, 'Balancing by itself', 'Only by hand')}${d.running ? ' <span class="admin-tag">moving items…</span>' : ''}</span>
                     <span class="muted">${d.lastRun ? `Last run ${ago(d.lastRun.at || d.lastRun.finished || d.lastRun)}` : ''}</span></div>
                 <div class="admin-card admin-bm-slots">
@@ -2026,6 +2077,22 @@
                     <td>${p.counts ? esc(Object.entries(p.counts).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(', ')) : num(p.count ?? p.items?.length)}</td></tr>`), 'Nothing to even out.')
                 if(!dry){ toast(res, 'Balanced.'); draw() }
             }
+            if(form.id == 'bm-bal-cons-form'){
+                const go = e.submitter?.value == '1'
+                const keep = Number(form.keep.value)
+                const want = form.bots.value.split(/[\s,]+/).map((v) => v.trim()).filter(Boolean)
+                if(go && !confirm(`Keep ${keep} trade bot${keep == 1 ? '' : 's'} and disable every other trade bot once it has given everything away?`)){ return }
+                const res = await busy(e.submitter, () => bm('admin:balance:consolidate', { keep, bots: want, dryRun: !go }))
+                const out = $('#bm-bal-cons-plan')
+                if(res.status != 'ok'){ out.innerHTML = error_line(res); return }
+                const p = res.data || {}
+                const moves = (p.plan || []).reduce((n, m) => n + (Number(m.count) || 0), 0)
+                out.innerHTML = `<h4 class="admin-bm-sub">${go ? 'Started' : 'Would stay'}</h4>
+                    ${table(['Bot', 'Listing slots', 'Backpack'], (p.keepers || []).map((k) => `<tr><td>${esc(k.name || k.steamid)}</td><td>${num(k.slots)}</td><td>${num(k.backpack)} slots</td></tr>`), 'No trade bot is running.')}
+                    <p class="admin-help">${(p.retiring || []).length ? `Emptied, then disabled: ${p.retiring.map((r) => esc(r.name || r.steamid)).join(', ')}.` : 'No other trade bot is running.'}
+                    ${moves ? ` First moves: ${num(moves)} items and pure.` : ''}${(p.unknown || []).length ? ` <span class="admin-error">Not found: ${p.unknown.map(esc).join(', ')}.</span>` : ''}</p>`
+                if(go){ toast(res, 'Started. The first moves go out in a moment.'); cons_on = null; draw() }
+            }
             if(form.id == 'bm-bal-move'){
                 const assetids = form.assetids.value.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean)
                 if(form.from.value == form.to.value){ return iziToast.error({ title: 'Error', message: 'Pick two different bots.' }) }
@@ -2034,6 +2101,7 @@
             }
         })
 
+        actions(box, () => { cons_on = null; draw() })
         await Promise.all([draw(), settings.load()])
         ctx.watch(['balance', 'bots'], () => { draw(); settings.changed() })
         ctx.every(30000, draw)
