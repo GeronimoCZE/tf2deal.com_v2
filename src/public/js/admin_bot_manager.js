@@ -1621,11 +1621,15 @@
 
     /* ========================= PRICES (+ set by hand, what we paid) ========================= */
 
-    // a price in ref as [keys, ref] at the key price it was saved with
+    // a price in ref as [keys, ref] at the key price it was saved with. Prices are saved rounded to scrap, so whole
+    // keys come back a little off (285 keys at 65.385 = 18634.66): ref within a scrap of a key counts as that key, and
+    // with keys less than a scrap is no ref (as trade.js key_split does for visitors)
     const in_keys = (metal, key) => {
         const m = Number(metal) || 0, k = Number(key) || 0
-        const whole = k > 0 ? Math.floor((m + 0.005) / k) : 0
-        return [whole, r2(m - whole * k)]
+        let whole = k > 0 ? Math.floor(m / k) : 0
+        let rest = m - whole * k
+        if(k > 0 && k - rest < 0.1){ whole++; rest = 0 } else if(whole > 0 && rest < 0.1){ rest = 0 }
+        return [whole, r2(rest)]
     }
     const keys_ref = (k, r) => [k ? `${num(k)} key${k == 1 ? '' : 's'}` : '', r || !k ? ref(r) : ''].filter(Boolean).join(', ')
     const price_text = (metal, key) => keys_ref(...in_keys(metal, key))

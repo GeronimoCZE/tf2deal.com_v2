@@ -15,6 +15,7 @@ import { bot_socket } from './socket.js'
 import { item_model } from '../model/Item.js'
 import { manual_listing_model } from '../model/ManualListing.js'
 import { display_name, details as copy_details, to_ref } from './buy_link.js'
+import { key_split } from '../fn.js'
 
 const PER_PAGE = 50
 const REPORT_MAX_AGE = 60 * 1000 // the bots' listings are asked again after a minute (or on Refresh)
@@ -204,11 +205,8 @@ export const send_manual = async () => {
   return true
 }
 
-const split_price = (ref, key_ref) => {
-  const keys = (key_ref > 0 && ref >= key_ref) ? Math.floor(ref / key_ref) : 0
-  const metal = ref - keys * key_ref
-  return { keys, metal: (metal > 0 && metal < 0.11) ? Math.round(metal * 1000) / 1000 : Math.round(metal * 100) / 100 } // 0.055 stays 0.055
-}
+// whole keys stay whole keys (fn.key_split): 285 keys saved as 18634.66 ref is listed as 285 keys, not 284 keys 65.33 ref
+const split_price = (ref, key_ref) => key_split(ref, key_ref)
 
 // What the form needs once an item and a bot are picked: its prices (buy, sell, each killstreak tier) and, for a
 // sell listing, the copies this bot holds.

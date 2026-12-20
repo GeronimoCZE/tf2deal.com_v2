@@ -267,17 +267,10 @@ const show = (res, reset, resolve, reject) => {
                         if(typeof item.buy != 'number' || typeof item.sell != 'number' || (item.sell / item.buy) > 30 || item.sell > 100000*100){
                             continue
                         }
-                        let keys = Math.floor(item.sell / item.bptf_data.update_key_price);
-                        let metals = trade.round_ref(((item.sell / item.bptf_data.update_key_price) - keys) * item.bptf_data.update_key_price);
-                        
-                        if(metals >= item.bptf_data.update_key_price && item.bptf_data.update_key_price != 0){
-                            metals = trade.round_ref(metals - item.bptf_data.update_key_price)
-                            keys ++
-                        }
                         
                         let stock = Number(item.stock?.items_length) || 0
                         let stock_string =  __('common.in_stock', { count: stock })
-                        let price_string = (keys > 0) ? `${keys} key ${metals} ref`:`${metals} ref`;
+                        let price_string = trade.list_price(item.sell, item.bptf_data.update_key_price);
                         let craft = ''
                         let name = item.bp_sku
                         if(['unusualifier', 'strange filter', 'tool kit', 'chemistry set'].some((typ) => item.type.toLowerCase().includes(typ))){
@@ -303,17 +296,10 @@ const show = (res, reset, resolve, reject) => {
                         if(typeof item.buy != 'number' || typeof item.sell != 'number' || (item.sell / item.buy) > 30 || item.sell > 100000*100){
                             continue
                         }
-                        let keys = Math.floor(item.sell / item.bptf_data.update_key_price);
-                        let metals = trade.round_ref(((item.sell / item.bptf_data.update_key_price) - keys) * item.bptf_data.update_key_price);
-                        
-                        if(metals >= item.bptf_data.update_key_price && item.bptf_data.update_key_price != 0){
-                            metals = trade.round_ref(metals - item.bptf_data.update_key_price)
-                            keys ++
-                        }
 
                         let stock = Number(item.stock?.items_length) || 0
                         let stock_string =  __('common.in_stock', { count: stock })
-                        let price_string = (keys > 0) ? `${keys} key ${metals} ref`:`${metals} ref`
+                        let price_string = trade.list_price(item.sell, item.bptf_data.update_key_price)
                         let craft = ''
                         let name = item.bp_sku
                         if(['unusualifier', 'strange filter', 'tool kit', 'chemistry set'].some((typ) => item.type.toLowerCase().includes(typ))){

@@ -27,8 +27,7 @@ const base_name = (info) => {
 
 // 110.11 ref with a key at 60 ref -> "1 key, 50.11 ref"
 const price_words = (ref, key_price) => {
-    const keys = key_price > 0 ? Math.floor(ref / key_price) : 0
-    const metal = trade.round_ref(ref - keys * key_price)
+    const { keys, metal } = trade.key_split(ref, key_price)
     const key_text = `${keys} ${keys == 1 ? 'key' : 'keys'}`
     if(keys > 0){ return metal > 0 ? `${key_text}, ${metal} ref` : key_text }
     return `${metal} ref`

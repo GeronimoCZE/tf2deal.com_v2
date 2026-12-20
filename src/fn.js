@@ -219,13 +219,30 @@ const class_names = (classes, __) => {
   return list.map((c) => CLASSES.includes(c) ? __('classes.' + c.toLowerCase()) : c)
 }
 
-// Price as the item pages and the item list show it: "2 key 10.33 ref" or "10.33 ref" (public/js/plugins/items.js)
-const list_price_text = (ref, key_price) => {
+// A price in ref as whole keys and metal, at the key price it was priced with (public/js/plugins/trade.js key_split
+// does the same in the browser). item_manager saves prices in ref rounded to scrap, so a price of whole keys comes back
+// a little off: 285 keys at 65.385 ref is saved as 18634.66 and 216 keys as 14123.22. Split as they are, those read
+// "284 key 65.33 ref" and "216 key 0.06 ref" where backpack.tf says 285 and 216 keys. So metal within KEY_SNAP of a
+// whole key counts as that key, and with keys a remainder under it is no metal. Under a key, half-scrap items keep
+// their 0.055 ref.
+const KEY_SNAP = 0.1
+const key_split = (ref, key_price) => {
   const key = Number(key_price) || 0
-  const value = Number(ref) || 0
-  let keys = key > 0 ? Math.floor(value / key) : 0
-  let metal = Number(round_ref(value - keys * key).toFixed(3))
-  if (key > 0 && metal >= key) { metal = Number(round_ref(metal - key).toFixed(3)); keys++ }
+  const value = Math.max(0, Number(ref) || 0)
+  if (!(key > 0)) return { keys: 0, metal: Number(round_ref(value).toFixed(3)) }
+  let keys = Math.floor(value / key)
+  let rest = value - keys * key
+  if (key - rest < KEY_SNAP) { keys++; rest = 0 } else if (keys > 0 && rest < KEY_SNAP) rest = 0
+  // with keys, metal comes in whole scraps (0.11 at least)
+  const metal = (keys > 0 && rest > 0) ? Math.max(round_ref(rest), 0.11) : round_ref(rest)
+  return { keys, metal: Number(metal.toFixed(3)) }
+}
+
+// Price as the item pages and the item list show it: "2 key 10.33 ref", "285 keys" or "10.33 ref"
+// (public/js/plugins/trade.js list_price)
+const list_price_text = (ref, key_price) => {
+  const { keys, metal } = key_split(ref, key_price)
+  if (keys > 0 && metal === 0) return `${keys} ${keys === 1 ? 'key' : 'keys'}`
   return keys > 0 ? `${keys} key ${metal} ref` : `${metal} ref`
 }
 
@@ -295,10 +312,7 @@ const render_markdown = (md, fallback_alt = '') => {
 // "2 keys 10.33 ref" from a price in refined metal
 const price_text = (ref, key_price) => {
   if (typeof ref !== 'number' || !(ref > 0)) return ''
-  if (!(key_price > 0)) return `${Number(round_ref(ref).toFixed(3))} ref`
-  let keys = Math.floor(ref / key_price)
-  let metal = Number(round_ref(ref - keys * key_price).toFixed(3))
-  if (metal >= key_price) { metal = Number((metal - key_price).toFixed(2)); keys++ }
+  const { keys, metal } = key_split(ref, key_price)
   if (keys === 0) return `${metal} ref`
   return `${keys} ${keys === 1 ? 'key' : 'keys'}${metal > 0 ? ` ${metal} ref` : ''}`
 }
@@ -433,6 +447,7 @@ export {
   faq_json_ld,
   item_type_text,
   class_names,
+  key_split,
   list_price_text,
   price_history_rows
 }
