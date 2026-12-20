@@ -1,4 +1,4 @@
-import { round_ref } from './trade.js'
+import { round_ref, key_split } from './trade.js'
 
 // Item page "Sales": how many copies the bots sold each day (bars) and the most common price that day (line).
 // The data is the item's trade_history (each killstreak tier has its own), one entry per day, written after each UTC
@@ -20,8 +20,7 @@ const svg = (name, attrs = {}) => {
 
 // 75.33 ref with a key at 60.11 -> "1 key 15.22 ref"
 const price_text = (ref, key) => {
-    const keys = (key > 0 && ref >= key) ? Math.floor(ref / key) : 0
-    const metal = round_ref(ref - keys * key)
+    const { keys, metal } = key_split(ref, key)
     if (!keys) { return `${metal} ref` }
     return `${keys} ${keys == 1 ? 'key' : 'keys'}${metal > 0 ? ` ${metal} ref` : ''}`
 }

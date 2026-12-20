@@ -1300,6 +1300,28 @@ const metal_value = (ref, half) => half
     ? Number((round_ref(Math.max(ref - HALF_SCRAP, 0), 'nearest') + HALF_SCRAP).toFixed(3))
     : round_ref(ref, 'nearest');
 
+// One item's price in ref as whole keys and metal, at the key price it was priced with (fn.js key_split on the server).
+// Prices are saved in ref rounded to scrap, so whole keys come back a little off (285 keys at 65.385 ref = 18634.66):
+// metal within KEY_SNAP of a whole key counts as that key, and with keys a remainder under it is no metal, so the
+// price reads "285 keys" like on backpack.tf, not "284 key 65.33 ref". Under a key, half-scrap items keep 0.055.
+const KEY_SNAP = 0.1;
+const key_split = (ref, key_price) => {
+    const key = Number(key_price) || 0;
+    const value = Math.max(0, Number(ref) || 0);
+    if(!(key > 0)){ return { keys: 0, metal: round_ref(value) }; }
+    let keys = Math.floor(value / key);
+    let rest = value - keys * key;
+    if(key - rest < KEY_SNAP){ keys++; rest = 0; } else if(keys > 0 && rest < KEY_SNAP){ rest = 0; }
+    return { keys, metal: (keys > 0 && rest > 0) ? Math.max(round_ref(rest, 'nearest'), 0.11) : round_ref(rest) };
+}
+
+// "2 key 10.33 ref", "285 keys" or "10.33 ref": the price text of the item pages and /items cards (fn.js list_price_text)
+const list_price = (ref, key_price) => {
+    const { keys, metal } = key_split(ref, key_price);
+    if(keys > 0 && metal == 0){ return `${keys} ${keys == 1 ? 'key' : 'keys'}`; }
+    return (keys > 0) ? `${keys} key ${metal} ref` : `${metal} ref`;
+}
+
 // the line under the trade buttons that says why the trade can't be sent yet ('' = nothing to say)
 const set_trade_note = (text) => {
     const el = document.querySelector('#trade-note');
@@ -1545,12 +1567,7 @@ const trade_price = (item_obj, asset, field) => {
 }
 
 // 110.11 ref -> "1 key 50 ref" (the price text used on the item page)
-const price_text = (ref) => {
-    const key = (typeof itemKey == 'number' && itemKey > 0) ? itemKey : 0;
-    const keys = key ? Math.floor(ref / key) : 0;
-    const metal = round_ref(ref - keys * key);
-    return (keys > 0) ? `${keys} key ${metal} ref` : `${metal} ref`;
-}
+const price_text = (ref) => list_price(ref, (typeof itemKey == 'number' && itemKey > 0) ? itemKey : 0);
 
 // ---------------------------------------------------------------------------
 // Item stacking
@@ -3383,35 +3400,14 @@ const item_tooltip = async (state, item, party) => {
 
                         if((typeof itemDesc.buy == "number" || typeof itemDesc.sell == "number") && typeof itemDesc?.bptf_data?.update_key_price == "number"){
                             const key_price = itemDesc.bptf_data.update_key_price;
-                            if(party.includes('site')){
-                                const sell = trade_price(itemDesc, Item, 'sell');
-                                let keys_raw = sell / key_price;
-                                let keys = Math.trunc(keys_raw)
-                                let refs = (keys_raw > 0) ? round_ref(sell - (Math.trunc(keys_raw) * key_price)) : round_ref(sell);
-                    
-                                if(keys == 0 || !keys){
-                                    tooltip.querySelector('.item-desc .desc_price .key_price').style.display = 'none';
-                                    tooltip.querySelector('.item-desc .desc_price .ref_price #ref_amount').textContent = refs;    
-                                } else {
-                                    tooltip.querySelector('.item-desc .desc_price .key_price').style.display = 'block';
-                                    tooltip.querySelector('.item-desc .desc_price .key_price #key_amount').textContent = keys;
-                                    tooltip.querySelector('.item-desc .desc_price .ref_price #ref_amount').textContent = refs;    
-                                }
-                            } else if (party.includes('user')){
-                                const buy = trade_price(itemDesc, Item, 'buy');
-
-                                let keys_raw = buy / key_price;
-                                let keys = Math.trunc(keys_raw)
-                                let refs = (keys_raw > 0) ? round_ref(buy - (Math.trunc(keys_raw) * key_price)) : round_ref(buy);
-                    
-                                if(keys == 0 || !keys){
-                                    tooltip.querySelector('.item-desc .desc_price .key_price').style.display = 'none';
-                                    tooltip.querySelector('.item-desc .desc_price .ref_price #ref_amount').textContent = refs;    
-                                } else {
-                                    tooltip.querySelector('.item-desc .desc_price .key_price').style.display = 'block';
-                                    tooltip.querySelector('.item-desc .desc_price .key_price #key_amount').textContent = keys;
-                                    tooltip.querySelector('.item-desc .desc_price .ref_price #ref_amount').textContent = refs;    
-                                }
+                            if(party.includes('site') || party.includes('user')){
+                                // the visitor buys a bot's copy at our sell price, and sells us theirs at our buy price
+                                const { keys, metal } = key_split(trade_price(itemDesc, Item, party.includes('site') ? 'sell' : 'buy'), key_price);
+                                tooltip.querySelector('.item-desc .desc_price .key_price').style.display = keys > 0 ? 'block' : 'none';
+                                tooltip.querySelector('.item-desc .desc_price .key_price #key_amount').textContent = keys > 0 ? keys : '';
+                                // whole keys: "285 keys", without "0 ref"
+                                tooltip.querySelector('.item-desc .desc_price .ref_price').style.display = (keys > 0 && metal == 0) ? 'none' : 'block';
+                                tooltip.querySelector('.item-desc .desc_price .ref_price #ref_amount').textContent = metal;
                             }
                         } else {
                             tooltip.querySelector('.item-desc .desc_price .key_price').style.display = 'none';
@@ -3866,7 +3862,7 @@ export {
     item_tooltip, render_items, tooltip_item, item_details,
     setBot, set_filter, pick_filter, apply_filters, reset_filters, search, item_to_trade, single_item_to_trade, clear_single_items, clear_items, round_ref,
     group_assets, stack_sig,
-    ks_tiers, ks_name, single_price, price_text, painted_entry, painted_list,
+    ks_tiers, ks_name, single_price, price_text, key_split, list_price, painted_entry, painted_list,
     create_trade, check_trade,
     UserTrade, SiteTrade, ItemTrade,
     tradeoffer, tradeOfferConnection,

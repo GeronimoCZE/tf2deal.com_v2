@@ -1,4 +1,4 @@
-import { round_ref, item_tooltip } from './trade.js'
+import { item_tooltip, list_price } from './trade.js'
 import { render_trade } from './trades_render.js'
 
 // Profile tabs: Trades, Wishlist, Giveaways, Tickets. Each view calls one load_* function.
@@ -18,13 +18,7 @@ const api = async (url, body) => {
     }
 }
 
-const price_text = (ref, key_price) => {
-    if(typeof ref != 'number' || !(key_price > 0)){ return '' }
-    let keys = Math.floor(ref / key_price)
-    let metal = round_ref(ref - keys * key_price)
-    if(metal >= key_price){ metal = round_ref(metal - key_price); keys++ }
-    return (keys > 0) ? `${keys} key ${metal} ref` : `${metal} ref`
-}
+const price_text = (ref, key_price) => (typeof ref != 'number' || !(key_price > 0)) ? '' : list_price(ref, key_price)
 
 const date_text = (ms) => new Date(ms).toLocaleDateString(TD_LANG)
 const datetime_text = (ms) => new Date(ms).toLocaleString(TD_LANG)
