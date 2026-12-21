@@ -196,11 +196,11 @@ const item_alt = (item) => {
   return (quality && quality !== 'Unique' && !name.includes(quality.replace(' Weapon', ''))) ? `${name} (${quality})` : name
 }
 
-// An unusual effect's picture from backpack.tf, drawn behind the item's own picture. Only an effect id above 0 has one
-// (0 or none = no effect, no picture). backpack.tf's own address (Nikolas 2026-12-21: "just use backpack images with
-// their url"; the old api.backpack.tf address only redirects there). The same rule is effect_pic in
-// public/js/plugins/trade.js and admin.js. Sizes backpack.tf has: 94, 188, 380.
-const EFFECT_PICTURES = 'https://backpack.tf/images/440/particles/'
+// An unusual effect's picture (backpack.tf's, the site's own copy: service/effect_pictures.js), drawn behind the item's
+// own picture. Only an effect id above 0 has one (0 or none = no effect, no picture). Browsers don't show backpack.tf's
+// address inside our pages (tried 2026-12-21). The same rule is effect_pic in public/js/plugins/trade.js and admin.js.
+// Sizes: 94, 188, 380.
+const EFFECT_PICTURES = '/img/particles/'
 const effect_pic = (effectID, size = 94) => {
   const id = Number(effectID)
   return (Number.isInteger(id) && id > 0) ? `${EFFECT_PICTURES}${id}_${size}x${size}.png` : ''

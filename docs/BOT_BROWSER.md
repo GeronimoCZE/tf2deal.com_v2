@@ -35,6 +35,10 @@ extension in the extensions page, then load the new `tf2deal-bot-browser` folder
 Version 1.2.0 (2026-11-20) closes the bot's window when you log out of tf2deal.com or lock the admin panel. The site
 only hands a bot's login to 1.2.0 or newer: with an older one, "Open in Edge" asks you to update it first.
 
+Version 1.3.0 (2026-12-21) also downloads backpack.tf's unusual effect pictures for the site, when you click
+**Get N pictures** on Admin → Overview. It only fetches `backpack.tf/images/440/particles/` pictures, and only for
+tf2deal.com admin pages. See [EFFECT_PICTURES.md](EFFECT_PICTURES.md).
+
 ## How it works
 
 1. "Open in Chrome" / "Open in Edge" asks the site for the bot's web login (`POST /api/admin/bot_browser/login`, admin session only).

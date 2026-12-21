@@ -38,6 +38,7 @@ import * as flips from './service/flips.js'
 import * as item_lists from './service/item_lists.js'
 import * as copy_details from './service/copy_details.js'
 import * as kit_pictures from './service/kit_pictures.js'
+import * as effect_pictures from './service/effect_pictures.js'
 import * as memory from './service/memory.js'
 import * as crawlers from './service/crawlers.js'
 import * as categories from './service/categories.js'
@@ -237,6 +238,8 @@ app.get('/:file.txt', indexnow.key_file) // the IndexNow key file, when INDEXNOW
 // Fonts and images rarely change, so browsers keep them for a month (give a changed picture a new name); everything
 // else is checked on each visit
 app.use('/font', express.static(path.join(__dirname, 'public/font'), { maxAge: '30d' }))
+// unusual effect pictures: the site's own copies of backpack.tf's (service/effect_pictures.js)
+app.get('/img/particles/:file', effect_pictures.handler)
 app.use('/img', express.static(path.join(__dirname, 'public/img'), { maxAge: '30d' }))
 // pictures uploaded in the admin panel (service/uploads.js): named by their content, so they never change
 app.use('/uploads', express.static(uploads.dir(), { maxAge: '365d', immutable: true, index: false, dotfiles: 'deny' }))

@@ -39,6 +39,13 @@ While you work on the styles, `npm run dev` also rebuilds the CSS whenever a `.s
   `npm install`) and is kept in `cache/og` in the site folder (`OG_CACHE_DIR=...` in `src/config/.env` to keep it
   somewhere else). Without the package, link previews show the prize's own picture.
 
+## Unusual effect pictures
+
+The effect pictures behind unusual items are copies of backpack.tf's, kept by the site in `cache/effects`
+(`EFFECTS_DIR=...` in `src/config/.env` to keep them somewhere else). backpack.tf refuses the server, so the copies come
+from your browser: Admin → Overview → "Unusual effect pictures" → **Get N pictures** (needs the admin extension 1.3.0).
+See [EFFECT_PICTURES.md](EFFECT_PICTURES.md).
+
 ## Giveaway announcements (optional)
 
 When you start a giveaway, the site can post it on your Steam group and your Facebook Page, and remove both posts
