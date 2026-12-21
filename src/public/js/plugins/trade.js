@@ -1345,11 +1345,10 @@ export const item_alt = (name, qualityID) => {
 // item's picture from the database
 export const copy_image = (copy, fallback) => copy?.icon_url ? img_prefix + copy.icon_url : fallback
 
-// An unusual effect's picture behind the item's picture: backpack.tf's, from the site's own copy (browsers can't show
-// backpack.tf's pictures on other sites any more: src/service/effect_pictures.js). Only an effect id above 0 has one
-// (0 or none = no effect, no picture, so the tile keeps its quality glow: scss/partials/_quality.scss). Same rule as
-// effect_pic in src/fn.js. Sizes: 94, 188, 380.
-const EFFECT_PICTURES = '/img/particles/'
+// An unusual effect's picture from backpack.tf, behind the item's picture: only an effect id above 0 has one (0 or none =
+// no effect, no picture, so the tile keeps its quality glow: scss/partials/_quality.scss). backpack.tf's own address,
+// not api.backpack.tf (that one only redirects there). Same rule as effect_pic in src/fn.js. Sizes: 94, 188, 380.
+const EFFECT_PICTURES = 'https://backpack.tf/images/440/particles/'
 export const effect_pic = (effectID, size = 94) => {
     const id = Number(effectID)
     return (Number.isInteger(id) && id > 0) ? `${EFFECT_PICTURES}${id}_${size}x${size}.png` : ''
