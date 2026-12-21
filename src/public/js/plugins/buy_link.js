@@ -19,7 +19,7 @@ const bot_label = (copy) => {
 const copy_html = (copy, i, several) => {
     const tag = several ? 'button' : 'div'
     const attrs = several ? 'type="button" role="radio" aria-checked="false"' : ''
-    const effect = copy.effectID > 0 ? ` style="background-image: url('https://api.backpack.tf/images/440/particles/${Number(copy.effectID)}_94x94.png')"` : ''
+    const effect = trade.effect_style(copy.effectID)
     const bot = bot_label(copy)
     return `
         <${tag} class="bl-item" data-i="${i}" ${attrs}>

@@ -54,7 +54,7 @@ const item_card = (sku, doc, __, lurl) => {
   const buy = doc.sell > 0 ? fn.price_text(doc.sell, key) : ''  // the reader buys at our sell price
   const sell = doc.buy > 0 && doc.status == 1 ? fn.price_text(doc.buy, key) : ''
   const quality = QUALITY_VAR[Number(doc.qualityID)] || 'unique'
-  const effect = Number(doc.effectID) > 0 ? ` style="background-image: url(https://api.backpack.tf/images/440/particles/${Number(doc.effectID)}_94x94.png)"` : ''
+  const effect = fn.effect_bg(doc.effectID) ? ` style="${fn.effect_bg(doc.effectID)}"` : ''
   return `<a class="pb-item" href="${href}" style="--pb-q: var(--q-${quality})">` +
     `<span class="pb-item-pic"${effect}>${doc.image ? `<img src="${src_of(doc.image)}" alt="${esc(doc.bp_sku)}" loading="lazy" decoding="async">` : ''}</span>` +
     `<span class="pb-item-body"><strong translate="no">${esc(doc.bp_sku)}</strong>` +

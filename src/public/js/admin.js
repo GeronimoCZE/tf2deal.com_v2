@@ -4,6 +4,11 @@
 (() => {
     const esc = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
     const when = (ms) => ms ? new Date(ms).toLocaleString() : ''
+    // an unusual's effect picture behind its own picture (same rule as effect_pic in js/plugins/trade.js)
+    const effect_style = (effectID) => {
+        const id = Number(effectID)
+        return (Number.isInteger(id) && id > 0) ? ` style="background-image: url('/img/particles/${id}_94x94.png')"` : ''
+    }
 
     const api = async (url, body) => {
         const options = (body === undefined) ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
@@ -149,7 +154,7 @@
 
     // one tile of the prize picker
     const prize_tile = (i) => `<button type="button" class="gw-pick" data-bot="${esc(i.bot)}" data-assetid="${esc(i.assetid)}" title="${esc(i.name)}">
-        <img class="q-${esc(i.qualityID ?? 6)}" src="${esc(i.image || '/img/group-icon.png')}" alt="" loading="lazy" ${Number(i.effectID) > 0 ? `style="background-image:url(https://api.backpack.tf/images/440/particles/${Number(i.effectID)}_94x94.png)"` : ''}>
+        <img class="q-${esc(i.qualityID ?? 6)}" src="${esc(i.image || '/img/group-icon.png')}" alt="" loading="lazy"${effect_style(i.effectID)}>
         <span class="gw-pick-name">${esc(i.name)}</span>
         <span class="gw-pick-meta">${esc(i.botName || i.bot)}${i.priced === false ? ' · <span class="admin-tag">unpriced</span>' : ''}${i.onBank ? ' · <span class="admin-tag">bank</span>' : ''}</span>
     </button>`

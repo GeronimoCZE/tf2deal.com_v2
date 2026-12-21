@@ -1345,6 +1345,20 @@ export const item_alt = (name, qualityID) => {
 // item's picture from the database
 export const copy_image = (copy, fallback) => copy?.icon_url ? img_prefix + copy.icon_url : fallback
 
+// An unusual effect's picture behind the item's picture: backpack.tf's, from the site's own copy (browsers can't show
+// backpack.tf's pictures on other sites any more: src/service/effect_pictures.js). Only an effect id above 0 has one
+// (0 or none = no effect, no picture, so the tile keeps its quality glow: scss/partials/_quality.scss). Same rule as
+// effect_pic in src/fn.js. Sizes: 94, 188, 380.
+const EFFECT_PICTURES = '/img/particles/'
+export const effect_pic = (effectID, size = 94) => {
+    const id = Number(effectID)
+    return (Number.isInteger(id) && id > 0) ? `${EFFECT_PICTURES}${id}_${size}x${size}.png` : ''
+}
+// for a style attribute: background-image: url(...); ('' without an effect)
+export const effect_bg = (effectID, size = 94) => effect_pic(effectID, size) ? `background-image: url('${effect_pic(effectID, size)}');` : ''
+// the whole attribute, with its leading space: <div class="item"${effect_style(id)}>
+export const effect_style = (effectID, size = 94) => effect_pic(effectID, size) ? ` style="${effect_bg(effectID, size)}"` : ''
+
 // Small marks in the corner of a copy's tile: Halloween spells and strange parts, side by side when it has both
 // (styles: scss/partials/_tile_marks.scss). The tooltip and the item window name them.
 export const marks_html = (spell, part) => (spell || part)
@@ -1919,7 +1933,7 @@ const render_items = async (party, items, page, change, fetched_all_pages) => {
                 let item_image = copy_image(asset, item_desc.image);
 
                 const ks_class = (asset?.ks > 0) ? `ks${asset?.ks}`:"";
-                grid.append($(`<div class="item q-${item_desc?.qualityID} ${craftable} ${ks_class}" data-assetid="${asset.a}" data-quality="${item_desc?.qualityID}" data-effect="${item_desc?.effectID}" data-name="${item_desc.bp_sku}" data-bp_sku="${create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks)}" data-type="${item_desc?.type}" data-price="${single_price(asset, true)}" data-classes="${classes}" data-tradable="1" style="background-image: url('https://api.backpack.tf/images/440/particles/${item?.effectID}_94x94.png')"><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks), item_desc?.qualityID)}">${copy_marks(asset)}${kit_pic(item_desc?.kit_image)}</div>`)   )
+                grid.append($(`<div class="item q-${item_desc?.qualityID} ${craftable} ${ks_class}" data-assetid="${asset.a}" data-quality="${item_desc?.qualityID}" data-effect="${item_desc?.effectID}" data-name="${item_desc.bp_sku}" data-bp_sku="${create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks)}" data-type="${item_desc?.type}" data-price="${single_price(asset, true)}" data-classes="${classes}" data-tradable="1"${effect_style(item_desc?.effectID)}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks), item_desc?.qualityID)}">${copy_marks(asset)}${kit_pic(item_desc?.kit_image)}</div>`)   )
             }         
         }
 
@@ -1943,7 +1957,7 @@ const render_items = async (party, items, page, change, fetched_all_pages) => {
 
             const ks_class = (asset?.ks > 0) ? `ks${asset?.ks}`:"";
             if(item_desc){
-                grid.append($(`<div class="item q-${item_desc?.qualityID} ${craftable} ${ks_class}" data-assetid="${asset.a}" data-bot="${asset.ownerId}" data-quality="${item_desc?.qualityID}" data-effect="${item_desc?.effectID}" data-name="${item_desc.bp_sku}" data-bp_sku="${create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks)}" data-type="${item_desc?.type}" data-price="${single_price(asset, false)}" data-classes="${classes}" data-tradable="1" style="background-image: url('https://api.backpack.tf/images/440/particles/${item?.effectID}_94x94.png')"><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks), item_desc?.qualityID)}">${copy_marks(asset)}${kit_pic(item_desc?.kit_image)}</div>`)   )
+                grid.append($(`<div class="item q-${item_desc?.qualityID} ${craftable} ${ks_class}" data-assetid="${asset.a}" data-bot="${asset.ownerId}" data-quality="${item_desc?.qualityID}" data-effect="${item_desc?.effectID}" data-name="${item_desc.bp_sku}" data-bp_sku="${create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks)}" data-type="${item_desc?.type}" data-price="${single_price(asset, false)}" data-classes="${classes}" data-tradable="1"${effect_style(item_desc?.effectID)}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks), item_desc?.qualityID)}">${copy_marks(asset)}${kit_pic(item_desc?.kit_image)}</div>`)   )
             }
         }
 
@@ -2060,7 +2074,7 @@ const render_items = async (party, items, page, change, fetched_all_pages) => {
                     const ks_class = (rep?.ks > 0) ? `ks${rep?.ks}`:"";
                     const stacked_class = (remaining > 1) ? "stacked" : "";
                     const badge = (remaining > 1) ? `<div class="stack-count">${remaining}</div>` : "";
-                    const bg_style = (item.effectID > 0) ? `style="background-image: url('https://api.backpack.tf/images/440/particles/${item?.effectID}_94x94.png')"` : "";
+                    const bg_style = effect_style(item?.effectID);
                     const sig = stack_sig(rep, item.bp_sku);
 
                     const item_el = $(`<div class="item q-${item?.qualityID} ${craftable} ${(remaining === 0) ? 'in-trade':''} ${ks_class} ${stacked_class}" data-assetids="${all_ids.join(',')}" data-stock="${all_ids.length}" data-stack-sig="${sig}" data-classid="${item?.classid}" data-bot="${rep?.ownerId || ''}" data-quality="${item?.qualityID}" data-effect="${item.effectID > 0 ? item?.effectID : 'null'}" data-name="${item.bp_sku}" data-bp_sku="${create_sku(item?.bp_sku, item.qualityID, rep?.f, rep?.ks)}" data-type="${item?.type}" data-price="${trade_price(item, rep, 'sell')}" data-classes="${classes}" data-tradable="1" ${bg_style}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item?.bp_sku, item.qualityID, rep?.f, rep?.ks), item?.qualityID)}">${copy_marks(rep)}${kit_pic(item?.kit_image)}${badge}</div>`)
@@ -2094,7 +2108,7 @@ const render_items = async (party, items, page, change, fetched_all_pages) => {
                     const ks_class = (rep?.ks > 0) ? `ks${rep?.ks}`:"";
                     const stacked_class = (remaining > 1) ? "stacked" : "";
                     const badge = (remaining > 1) ? `<div class="stack-count">${remaining}</div>` : "";
-                    const bg_style = (item.effectID > 0) ? `style="background-image: url('https://api.backpack.tf/images/440/particles/${item?.effectID}_94x94.png')"` : "";
+                    const bg_style = effect_style(item?.effectID);
                     const sig = stack_sig(rep, item.bp_sku);
 
                     // a killstreak copy counts against its tier's own stock (copy_stock)

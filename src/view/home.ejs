@@ -154,7 +154,7 @@
                         <ul class="home-popular-list">
                             <% info.popular.forEach((card) => { %>
                             <li><a class="item_card q-<%= card.qualityID %>" href="<%= lurl('/items/' + encodeURIComponent(card.bp_sku)) %>">
-                                <img src="<%= card.image %>" alt="<%= item_alt(card) %>" loading="lazy" width="96" height="96"<% if (card.effectID > 0) { %> style="background-image: url(https://api.backpack.tf/images/440/particles/<%= card.effectID %>_94x94.png);"<% } %>><% if (card.kit_image) { %><img class="kit-pic" src="<%= card.kit_image %>" alt="" loading="lazy" decoding="async"><% } %>
+                                <img src="<%= card.image %>" alt="<%= item_alt(card) %>" loading="lazy" width="96" height="96"<% if (effect_bg(card.effectID)) { %> style="<%= effect_bg(card.effectID) %>"<% } %>><% if (card.kit_image) { %><img class="kit-pic" src="<%= card.kit_image %>" alt="" loading="lazy" decoding="async"><% } %>
                                 <span class="name" translate="no"><%= card.name %></span>
                                 <span class="price"><%= card.price %></span>
                             </a></li>
@@ -184,7 +184,7 @@
                         </div>
                     </section>
                     <section class="promo-unusuals">
-                        <img class="sec-img-2  lazy-fade" onload="this.classList.add('loaded')" loading="lazy" style="background-image: url('https://api.backpack.tf/images/440/particles/14_380x380.png'); background-repeat: no-repeat; background-size: cover;" src="https://community.akamai.steamstatic.com/economy/image/fWFc82js0fmoRAP-qOIPu5THSWqfSmTELLqcUywGkijVjZULUrsm1j-9xgEPaQRACCTyuSxRgcfyMuKJCes_l9sn4pUbjjc5wFF6bbLlZGdlIgCUBaUOD6Ri8A3pUSIzuJM7VdHgrr4FKgvr55yGbee5wgK2nw/360fx360f" alt="<%= __('js.alt.unusual_item') %>">
+                        <img class="sec-img-2  lazy-fade" onload="this.classList.add('loaded')" loading="lazy" style="<%= effect_bg(14, 380) %> background-repeat: no-repeat; background-size: cover;" src="https://community.akamai.steamstatic.com/economy/image/fWFc82js0fmoRAP-qOIPu5THSWqfSmTELLqcUywGkijVjZULUrsm1j-9xgEPaQRACCTyuSxRgcfyMuKJCes_l9sn4pUbjjc5wFF6bbLlZGdlIgCUBaUOD6Ri8A3pUSIzuJM7VdHgrr4FKgvr55yGbee5wgK2nw/360fx360f" alt="<%= __('js.alt.unusual_item') %>">
                         <div class="text">
                         <h2><%= __('home.unusuals_title') %></h2>
                         <p><%= __('home.unusuals_text') %></p>

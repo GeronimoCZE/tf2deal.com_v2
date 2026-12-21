@@ -60,10 +60,20 @@ const picture = async (src) => {
     }
 }
 
+// the unusual effect: the site's own copy of backpack.tf's picture (service/effect_pictures.js), the biggest it has,
+// else backpack.tf's
+const effects_dir = path.resolve(process.env.EFFECTS_DIR || path.join(root, 'cache', 'effects'))
+const effect_picture = async (id) => {
+    if (!(Number.isInteger(id) && id > 0)) return null
+    for (const size of [380, 188, 94]) {
+        try { return await loadImage(await fs.promises.readFile(path.join(effects_dir, `${id}_${size}x${size}.png`))) } catch (error) { }
+    }
+    return await picture(`https://backpack.tf/images/440/particles/${id}_380x380.png`) || await picture(`https://backpack.tf/images/440/particles/${id}_188x188.png`)
+}
+
 const [item, particles, logo] = await Promise.all([
     data.image ? picture(data.image) : null,
-    // the unusual effect: backpack.tf's big picture, else its small one (the one the site shows)
-    data.effect > 0 ? picture(`https://backpack.tf/images/440/particles/${data.effect}_380x380.png`).then((p) => p || picture(`https://api.backpack.tf/images/440/particles/${data.effect}_94x94.png`)) : null,
+    effect_picture(Number(data.effect)),
     picture('/img/logotype.png')
 ])
 

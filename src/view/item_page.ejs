@@ -50,7 +50,7 @@
                                     Item Overview
                                 </div> -->
                                 <div class="image-box q-<%= info.item?.qualityID %>">
-                                    <img src="<%= info.item?.image_large?.replace(/^http:\/\//i, 'https://') %>" alt="<%= item_alt(info.item) %>" class="image" fetchpriority="high" effect-id="<%= info.item?.effectID %>">
+                                    <img src="<%= info.item?.image_large?.replace(/^http:\/\//i, 'https://') %>" alt="<%= item_alt(info.item) %>" class="image" fetchpriority="high"<% if (effect_bg(info.item?.effectID, 188)) { %> style="<%= effect_bg(info.item?.effectID, 188) %>"<% } %>>
                                     <%# a Kit Fabricator: the Kit it makes, in the picture's bottom left corner (service/kit_pictures.js) %>
                                     <% if (info.item?.kit_image) { %><img class="kit-pic" src="<%= info.item.kit_image %>" alt="" decoding="async"><% } %>
                                     <div class="btns">
@@ -212,14 +212,14 @@
                             <div class="item_content collection">
                                 <ul class="collection-list">
                                 <% info.collection.items.forEach((row) => { %>
-                                    <% const effect_bg = Number(row.effectID) > 0 ? `background-image: url(https://api.backpack.tf/images/440/particles/${Number(row.effectID)}_94x94.png);` : '' %>
+                                    <% const row_effect = effect_bg(row.effectID) %>
                                     <%# the item's name, and which version of it the row opens ("Factory New", "Strange") %>
                                     <% const sku = String(row.bp_sku), base = String(row.name || '') %>
                                     <% const version = base && sku.includes(base) && sku != base ? sku.replace(base, ' ').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim() : '' %>
                                     <% const title = version || sku == base ? base : sku %>
                                     <li class="collection-row<%= row.current ? ' current' : '' %><%= row.grade ? ' g-' + row.grade : '' %>">
                                         <% if (row.current) { %><div class="collection-item" aria-current="page"><% } else { %><a class="collection-item" href="<%= lurl('/items/' + encodeURIComponent(row.bp_sku)) %>"><% } %>
-                                            <img src="<%= row.image %>" alt="<%= item_alt(row) %>" loading="lazy" class="collection-img"<% if (effect_bg) { %> style="<%= effect_bg %>"<% } %>>
+                                            <img src="<%= row.image %>" alt="<%= item_alt(row) %>" loading="lazy" class="collection-img"<% if (row_effect) { %> style="<%= row_effect %>"<% } %>>
                                             <span class="collection-text">
                                                 <span class="collection-name" translate="no" title="<%= sku %>"><%= title %></span>
                                                 <% if (row.grade || version || row.current || row.paint_of_item || row.stock > 0) { %>
@@ -249,7 +249,7 @@
                                         <% info.result.sameName.forEach((item) => { %>
                                             <a href="<%= lurl('/items/' + encodeURIComponent(item.bp_sku)) %>" class="item_card q-<%= item.qualityID %>">
                                                 <div class="item-name" translate="no"><%= item.bp_sku %></div>
-                                                <img src="<%= item.image %>" alt="<%= item_alt(item) %>" loading="lazy" class="item-image" style="background-image: url(https://api.backpack.tf/images/440/particles/<%= item.effectID %>_94x94.png);"><% if (item.kit_image) { %><img class="kit-pic" src="<%= item.kit_image %>" alt="" loading="lazy" decoding="async"><% } %>
+                                                <img src="<%= item.image %>" alt="<%= item_alt(item) %>" loading="lazy" class="item-image"<% if (effect_bg(item.effectID)) { %> style="<%= effect_bg(item.effectID) %>"<% } %>><% if (item.kit_image) { %><img class="kit-pic" src="<%= item.kit_image %>" alt="" loading="lazy" decoding="async"><% } %>
                                                 <div class="item-data">
                                                     <div class="stock"><%= __('item.in_stock', { count: item.stock?.cur || 0 }) %></div>
                                                     <div class="price"><%= item.price %></div>
@@ -271,7 +271,7 @@
                                         <% info.result.sameEffect.forEach((item) => { %>
                                             <a href="<%= lurl('/items/' + encodeURIComponent(item.bp_sku)) %>" class="item_card q-<%= item.qualityID %>">
                                                 <div class="item-name" translate="no"><%= item.bp_sku %></div>
-                                                <img src="<%= item.image %>" alt="<%= item_alt(item) %>" loading="lazy" class="item-image" style="background-image: url(https://api.backpack.tf/images/440/particles/<%= item.effectID %>_94x94.png);"><% if (item.kit_image) { %><img class="kit-pic" src="<%= item.kit_image %>" alt="" loading="lazy" decoding="async"><% } %>
+                                                <img src="<%= item.image %>" alt="<%= item_alt(item) %>" loading="lazy" class="item-image"<% if (effect_bg(item.effectID)) { %> style="<%= effect_bg(item.effectID) %>"<% } %>><% if (item.kit_image) { %><img class="kit-pic" src="<%= item.kit_image %>" alt="" loading="lazy" decoding="async"><% } %>
                                                 <div class="item-data">
                                                     <div class="stock"><%= __('item.in_stock', { count: item.stock?.cur || 0 }) %></div>
                                                     <div class="price"><%= item.price %></div>
@@ -293,7 +293,7 @@
                                         <% info.result.sameTypeQuality.forEach((item) => { %>
                                             <a href="<%= lurl('/items/' + encodeURIComponent(item.bp_sku)) %>" class="item_card q-<%= item.qualityID %>">
                                                 <div class="item-name" translate="no"><%= item.bp_sku %></div>
-                                                <img src="<%= item.image %>" alt="<%= item_alt(item) %>" loading="lazy" class="item-image" style="background-image: url(https://api.backpack.tf/images/440/particles/<%= item.effectID %>_94x94.png);"><% if (item.kit_image) { %><img class="kit-pic" src="<%= item.kit_image %>" alt="" loading="lazy" decoding="async"><% } %>
+                                                <img src="<%= item.image %>" alt="<%= item_alt(item) %>" loading="lazy" class="item-image"<% if (effect_bg(item.effectID)) { %> style="<%= effect_bg(item.effectID) %>"<% } %>><% if (item.kit_image) { %><img class="kit-pic" src="<%= item.kit_image %>" alt="" loading="lazy" decoding="async"><% } %>
                                                 <div class="item-data">
                                                     <div class="stock"><%= __('item.in_stock', { count: item.stock?.cur || 0 }) %></div>
                                                     <div class="price"><%= item.price %></div>
@@ -428,10 +428,7 @@
                 }
             }
 
-            // quality, type, classes, prices, stock, price history and similar items come from the server
-            if($('img.image').attr('effect-id') != "0"){
-                $('img.image').attr('style', `background-image: url(https://api.backpack.tf/images/440/particles/${$('img.image').attr('effect-id')}_188x188.png);`)
-            }
+            // quality, type, classes, prices, stock, price history, similar items and the unusual effect picture come from the server
 
             // "show older prices": three more rows per click
             $('.change_table .row.more').on('click', function(){
