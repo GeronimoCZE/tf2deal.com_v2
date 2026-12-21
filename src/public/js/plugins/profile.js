@@ -1,4 +1,4 @@
-import { item_tooltip, list_price } from './trade.js'
+import { item_tooltip, list_price, effect_pic } from './trade.js'
 import { render_trade } from './trades_render.js'
 
 // Profile tabs: Trades, Wishlist, Giveaways, Tickets. Each view calls one load_* function.
@@ -27,7 +27,7 @@ const datetime_text = (ms) => new Date(ms).toLocaleString(TD_LANG)
 const topic_text = (title) => { const key = 'tickets.topics.' + String(title).toLowerCase().replace(/[^a-z]+/g, '_'); const t = __(key); return t == key ? title : t }
 const message_box = (html) => `<div class="profile-message">${html}</div>`
 
-const particle_bg = (effectID) => (effectID > 0) ? `url(https://api.backpack.tf/images/440/particles/${Number(effectID)}_94x94.png)` : 'none'
+const particle_bg = (effectID) => effect_pic(effectID) ? `url('${effect_pic(effectID)}')` : 'none'
 
 /* ========================= TRADES ========================= */
 

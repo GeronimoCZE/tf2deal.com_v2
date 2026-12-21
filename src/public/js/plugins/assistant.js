@@ -88,7 +88,7 @@ const answer_html = (text) => {
 const STEAM_IMG = /^https:\/\/[a-z0-9.-]+\.(steamstatic\.com|akamaihd\.net|steamcommunity\.com|steampowered\.com)\//i
 const picture = (card) => {
     const src = typeof card.image == 'string' && STEAM_IMG.test(card.image) ? card.image : ''
-    const effect = Number(card.effectID) > 0 ? ` style="background-image: url(https://api.backpack.tf/images/440/particles/${Number(card.effectID)}_94x94.png)"` : ''
+    const effect = trade.effect_style(card.effectID)
     return src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async"${effect}>` : ''
 }
 const quality = (card) => /^\d{1,2}$/.test(String(card.qualityID)) ? ` q-${card.qualityID}` : ''

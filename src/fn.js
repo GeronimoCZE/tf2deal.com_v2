@@ -196,6 +196,20 @@ const item_alt = (item) => {
   return (quality && quality !== 'Unique' && !name.includes(quality.replace(' Weapon', ''))) ? `${name} (${quality})` : name
 }
 
+// An unusual effect's picture (backpack.tf's, from the site's own copy: service/effect_pictures.js), drawn behind the
+// item's own picture. Only an effect id above 0 has one (0 or none = no effect, no picture). The same rule is
+// effect_pic in public/js/plugins/trade.js and admin.js. Sizes: 94, 188, 380.
+const EFFECT_PICTURES = '/img/particles/'
+const effect_pic = (effectID, size = 94) => {
+  const id = Number(effectID)
+  return (Number.isInteger(id) && id > 0) ? `${EFFECT_PICTURES}${id}_${size}x${size}.png` : ''
+}
+// the CSS for a style attribute: background-image: url(...); or '' without an effect
+const effect_bg = (effectID, size = 94) => {
+  const url = effect_pic(effectID, size)
+  return url ? `background-image: url('${url}');` : ''
+}
+
 // item type -> translation key under item_types (the same list as itemAttr.Types in partials/head.ejs)
 const TYPE_KEYS = {
   'cosmetic': 'cosmetic', 'taunt': 'taunt', 'action': 'action', 'crate': 'crate', 'tool': 'tool',
@@ -420,6 +434,8 @@ const slugify = (text) => String(text || '')
 
 export {
   res_data,
+  effect_pic,
+  effect_bg,
   user_cookie,
   trade_offer_obj,
   round_ref,

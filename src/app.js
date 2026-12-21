@@ -38,6 +38,7 @@ import * as flips from './service/flips.js'
 import * as item_lists from './service/item_lists.js'
 import * as copy_details from './service/copy_details.js'
 import * as kit_pictures from './service/kit_pictures.js'
+import * as effect_pictures from './service/effect_pictures.js'
 import * as memory from './service/memory.js'
 import * as crawlers from './service/crawlers.js'
 import * as categories from './service/categories.js'
@@ -237,6 +238,8 @@ app.get('/:file.txt', indexnow.key_file) // the IndexNow key file, when INDEXNOW
 // Fonts and images rarely change, so browsers keep them for a month (give a changed picture a new name); everything
 // else is checked on each visit
 app.use('/font', express.static(path.join(__dirname, 'public/font'), { maxAge: '30d' }))
+// unusual effect pictures: the site's own copies of backpack.tf's (service/effect_pictures.js)
+app.get('/img/particles/:file', effect_pictures.handler)
 app.use('/img', express.static(path.join(__dirname, 'public/img'), { maxAge: '30d' }))
 // pictures uploaded in the admin panel (service/uploads.js): named by their content, so they never change
 app.use('/uploads', express.static(uploads.dir(), { maxAge: '365d', immutable: true, index: false, dotfiles: 'deny' }))
@@ -245,6 +248,7 @@ app.use(express.static(path.join(__dirname,'public'), { setHeaders: static_heade
 app.locals.site_url = fn.site_url
 app.locals.site_version = site_version // pages and the socket both carry it; a tab older than the server offers a reload
 app.locals.item_alt = fn.item_alt // alt text of item pictures: item_alt(item)
+app.locals.effect_bg = fn.effect_bg // an unusual's effect picture behind its own: style="<%= effect_bg(item.effectID) %>"
 // the item category pages (/items?quality=Unusual, ...), linked from the footer of every page: [{ name, path }], the path
 // without the language (views/partials/footer.ejs adds it with lurl)
 app.locals.item_categories = categories.CATEGORIES.map((c) => ({ name: c.name, path: categories.path_of(c), param: c.param }))
@@ -888,6 +892,7 @@ inventory_value.start(); // Admin -> Inventory value: what the bots hold, measur
 flips.start(); // Admin -> Flips: each copy the bots sold against what they paid for it, every 2 minutes
 copy_details.start(); // remembers the details (paint, spells, parts, killstreaker) of the bots' copies for finished trades
 kit_pictures.start(); // the Kit each Kit Fabricator makes, as a small picture on the fabricator's (service/kit_pictures.js)
+effect_pictures.start(); // stores backpack.tf's unusual effect pictures on the site (service/effect_pictures.js)
 memory.start(); // gives memory the site no longer uses back to the server (service/memory.js)
 item_lists.start(); // stock counts on /items between full reads of the item list (service/item_lists.js stock pass)
 crawlers.start(); // reads the crawlers' published address lists, then once a day (service/crawlers.js)

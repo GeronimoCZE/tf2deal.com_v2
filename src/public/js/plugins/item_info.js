@@ -95,7 +95,7 @@ const open = (item_el, party) => {
     const price = info.not_buying ? __('item_info.not_buying') : (info.price > 0 ? price_words(info.price, info.key_price) : '')
     const bot = info.party == 'site' && info.owner ? (info.bot_name || info.owner) : ''
     const effect = info.effectID > 0 && info.effect ? `<span class="ii-effect">★ ${esc(info.effect)}</span>` : ''
-    const thumb_bg = info.effectID > 0 ? ` style="background-image: url('https://api.backpack.tf/images/440/particles/${Number(info.effectID)}_94x94.png')"` : ''
+    const thumb_bg = trade.effect_style(info.effectID)
 
     const inspect = info.inspect
         ? `<a class="ii-inspect" href="${esc(info.inspect)}" rel="noopener">${esc(__('item_info.inspect'))}</a>`

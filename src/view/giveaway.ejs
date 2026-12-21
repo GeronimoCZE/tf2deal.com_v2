@@ -18,7 +18,7 @@
                      <% if (live) { %>data-end="<%= g.end %>" data-min="<%= p.min %>" data-count="<%= p.count %>" data-page="<%= lurl('/giveaway/' + g.number) %>"<% } %>>
                 <section class="gw-hero <%= live ? '' : 'is-over' %>">
                   <div class="gw-showcase">
-                    <img class="item-image q-<%= g.item.qualityID %>" src="<%= g.item.image || '/img/group-icon.png' %>" style="background-image: <%= g.item.effectID > 0 ? `url(https://api.backpack.tf/images/440/particles/${g.item.effectID}_94x94.png)` : 'none' %>;" alt="<%= item_alt(g.item) %>">
+                    <img class="item-image q-<%= g.item.qualityID %>" src="<%= g.item.image || '/img/group-icon.png' %>" style="<%= effect_bg(g.item.effectID) %>" alt="<%= item_alt(g.item) %>">
                   </div>
 
                   <div class="gw-info">
@@ -162,7 +162,7 @@
                   <% } %>
                   <% for (const old of (info?.history || [])) { %>
                     <article class="old-giveaway <%= g && String(old._id) == String(g._id) ? 'is-shown' : '' %>">
-                      <img class="q-<%= old.item.qualityID %>" src="<%= old.item.image || '/img/group-icon.png' %>" style="background-image: <%= old.item.effectID > 0 ? `url(https://api.backpack.tf/images/440/particles/${old.item.effectID}_94x94.png)` : 'none' %>;" loading="lazy" alt="<%= item_alt(old.item) %>">
+                      <img class="q-<%= old.item.qualityID %>" src="<%= old.item.image || '/img/group-icon.png' %>" style="<%= effect_bg(old.item.effectID) %>" loading="lazy" alt="<%= item_alt(old.item) %>">
                       <h3 class="name" translate="no"><% if (old.number) { %><a href="<%= lurl('/giveaway/' + old.number) %>"><%= old.item.bp_sku %></a><% } else { %><%= old.item.bp_sku %><% } %></h3>
                       <div class="winner">
                         <% if (old.winner?.steamid) { %>
