@@ -7,7 +7,7 @@
     // an unusual's effect picture behind its own picture (same rule as effect_pic in js/plugins/trade.js)
     const effect_style = (effectID) => {
         const id = Number(effectID)
-        return (Number.isInteger(id) && id > 0) ? ` style="background-image: url('/img/particles/${id}_94x94.png')"` : ''
+        return (Number.isInteger(id) && id > 0) ? ` style="background-image: url('https://backpack.tf/images/440/particles/${id}_94x94.png')"` : ''
     }
 
     const api = async (url, body) => {
