@@ -10,20 +10,34 @@
 // Unique is most of the shop, so its glow is the faintest: the rarer qualities are the ones that stand out.
 // ============================================================================
 
-// --q: the quality colour (the glow); --q-name: the same hue made readable as text on the page (dark themes here,
-// the White theme below); --q-weight: how strong the glow is next to the other qualities
-.q-0{ --q: #B2B2B2; --q-name: #c9c9c9; }
-.q-1{ --q: var(--q-genuine); --q-name: #6fbf7f; }
-.q-3{ --q: var(--q-vintage); --q-name: #7f9fd6; }
-.q-5{ --q: var(--q-unusual); --q-name: #b77fe0; }
-.q-6{ --q: var(--q-unique); --q-name: #f2d24b; --q-weight: .5; }
-.q-7{ --q: var(--q-community); --q-name: #8cc96a; }
-.q-8{ --q: #A50F79; --q-name: #e062bd; }
-.q-9{ --q: var(--q-self-made); --q-name: #8cc96a; }
-.q-11{ --q: var(--q-strange); --q-name: #e8834b; }
-.q-13{ --q: var(--q-haunted); --q-name: #38f3ab; }
-.q-14{ --q: var(--q-collectors); --q-name: #e05555; }
-.q-15{ --q: var(--q-decorated); --q-name: #f2f2f2; }
+// --q: the quality colour (the glow); --q-name: the same hue made readable as text on the page; --q-weight: how strong
+// the glow is next to the other qualities. The readable colours are tokens (--qn-*) so that the filters' quality
+// options, which carry their colour inline (views/items.ejs, views/trade.ejs), follow the theme too.
+:root{
+    --qn-normal: #c9c9c9;
+    --qn-genuine: #6fbf7f;
+    --qn-vintage: #7f9fd6;
+    --qn-unusual: #b77fe0;
+    --qn-unique: #f2d24b;
+    --qn-community: #8cc96a;
+    --qn-valve: #e062bd;
+    --qn-strange: #e8834b;
+    --qn-haunted: #38f3ab;
+    --qn-collectors: #e05555;
+    --qn-decorated: #f2f2f2;
+}
+.q-0{ --q: #B2B2B2; --q-name: var(--qn-normal); }
+.q-1{ --q: var(--q-genuine); --q-name: var(--qn-genuine); }
+.q-3{ --q: var(--q-vintage); --q-name: var(--qn-vintage); }
+.q-5{ --q: var(--q-unusual); --q-name: var(--qn-unusual); }
+.q-6{ --q: var(--q-unique); --q-name: var(--qn-unique); --q-weight: .5; }
+.q-7{ --q: var(--q-community); --q-name: var(--qn-community); }
+.q-8{ --q: #A50F79; --q-name: var(--qn-valve); }
+.q-9{ --q: var(--q-self-made); --q-name: var(--qn-community); }
+.q-11{ --q: var(--q-strange); --q-name: var(--qn-strange); }
+.q-13{ --q: var(--q-haunted); --q-name: var(--qn-haunted); }
+.q-14{ --q: var(--q-collectors); --q-name: var(--qn-collectors); }
+.q-15{ --q: var(--q-decorated); --q-name: var(--qn-decorated); }
 
 // the glow's strength at its centre
 :root{
@@ -33,17 +47,17 @@
 body.theme-white{
     --q-glow: 30%;
     --q-glow-hover: 44%;
-    .q-0{ --q-name: #5c5c5c; }
-    .q-1{ --q-name: #3b6b47; }
-    .q-3{ --q-name: #3b5687; }
-    .q-5{ --q-name: #6e3e96; }
-    .q-6{ --q-name: #866a00; }
-    .q-7, .q-9{ --q-name: #3f7a22; }
-    .q-8{ --q-name: #8e0c68; }
-    .q-11{ --q-name: #a84e1c; }
-    .q-13{ --q-name: #11845a; }
-    .q-14{ --q-name: #a00000; }
-    .q-15{ --q-name: #4a4c57; }
+    --qn-normal: #5c5c5c;
+    --qn-genuine: #3b6b47;
+    --qn-vintage: #3b5687;
+    --qn-unusual: #6e3e96;
+    --qn-unique: #866a00;
+    --qn-community: #3f7a22;
+    --qn-valve: #8e0c68;
+    --qn-strange: #a84e1c;
+    --qn-haunted: #11845a;
+    --qn-collectors: #a00000;
+    --qn-decorated: #4a4c57;
 }
 
 @function q-glow($at, $size, $strength){

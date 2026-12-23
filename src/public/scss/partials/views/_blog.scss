@@ -39,7 +39,7 @@
                 display: inline-block;
                 margin-top: .6rem;
                 font-size: 15px;
-                color: #b88ef7;
+                color: var(--link, var(--violet));
             }
         }
     }
@@ -47,7 +47,7 @@
         display: flex;
         justify-content: space-between;
         margin: 1.5rem 0;
-        a{ color: #b88ef7; font-size: 17px; }
+        a{ color: var(--link, var(--violet)); font-size: 17px; }
     }
     // a post (view/blog_page.ejs): one 720px text column; pictures can go wider, the feature cover goes edge to edge,
     // the guide layout puts its contents list beside the text

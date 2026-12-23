@@ -242,7 +242,20 @@
     "popular_all": "Tous les objets",
     "categories_label": "Catégories d'objets",
     "kicker_trades": "En direct",
-    "kicker_popular": "En stock maintenant"
+    "kicker_popular": "En stock maintenant",
+    "hero_lead": "Nos bots d'échange Steam achètent, vendent et échangent des objets Team Fortress 2 avec vous à toute heure. Choisissez les objets, l'offre d'échange arrive en quelques secondes.",
+    "status_label": "Échanges",
+    "stat_online_now": "{count} sur le site en ce moment",
+    "popular_empty": "Les bots refont leur stock en ce moment.",
+    "how_kicker": "Comment ça marche",
+    "how_1_title": "Connectez-vous via Steam",
+    "how_1": "Ajoutez une fois votre URL d'échange Steam pour que les bots sachent où envoyer l'offre.",
+    "how_2_title": "Choisissez les objets",
+    "how_3_title": "Acceptez l'offre sur Steam",
+    "how_3": "Un bot envoie l'offre en quelques secondes. Vérifiez les objets, puis acceptez-la sur Steam.",
+    "catalogue_kicker": "Le catalogue",
+    "faq_kicker": "Aide",
+    "faq_more_html": "Les réponses aux questions qu'on nous pose le plus. Autre chose ? <a href=\"{url}\">Ouvrez un ticket</a>."
   },
   "filters": {
     "none": "Aucun",
@@ -293,7 +306,13 @@
     "your_order": "Votre demande d'échange",
     "timeout_title": "Accès temporairement bloqué !",
     "timeout_text": "Modifier les attributs HTML 'data-' est interdit et entraîne un blocage temporaire des échanges.",
-    "timeout_ends": "Fin du blocage :"
+    "timeout_ends": "Fin du blocage :",
+    "you_give": "Vous donnez",
+    "you_get": "Vous recevez",
+    "your_inventory": "Votre inventaire",
+    "bot_stock": "Stock de nos bots",
+    "add_hint": "Cliquez sur un objet de l’un des inventaires pour l’ajouter à l’échange. Cliquez dessus ici pour le retirer.",
+    "signin_hint": "Connectez-vous via Steam pour voir votre inventaire et ajouter vos objets à l’échange."
   },
   "js": {
     "common": {
@@ -315,7 +334,7 @@
     },
     "profile": {
       "no_trades_html": "Vous n'avez pas encore échangé avec nous. <a href=\"{url}\">Commencer à échanger</a>",
-      "wishlist_empty_html": "Votre liste de souhaits est vide. Ouvrez un objet et cliquez sur <b>&#10084; Liste de souhaits</b> pour l'enregistrer ici.",
+      "wishlist_empty_html": "Votre liste de souhaits est vide. Ouvrez un objet et cliquez sur <b>Liste de souhaits</b> pour l'enregistrer ici.",
       "no_longer_listed": "Plus référencé",
       "remove_from_wishlist": "Retirer de la liste de souhaits",
       "removed": "Retiré",
@@ -466,8 +485,8 @@
     },
     "item": {
       "unusual_effect": "Effet Unusual : {name}",
-      "wishlisted": "✓ Dans vos souhaits",
-      "wishlist": "❤ Liste de souhaits",
+      "wishlisted": "Dans vos souhaits",
+      "wishlist": "Liste de souhaits",
       "wishlist_removed": "Objet retiré de la liste de souhaits.",
       "wishlist_remove_failed": "Impossible de retirer l'objet de la liste de souhaits.",
       "too_many_items": "Trop d'objets",
@@ -782,7 +801,7 @@
   "item": {
     "inactive": "Objet inactif",
     "inactive_hint": "Vous ne pouvez acheter cet objet que s'il est en stock.",
-    "wishlist": "❤ Liste de souhaits",
+    "wishlist": "Liste de souhaits",
     "classes": "Classes",
     "killstreak_tier": "Niveau de killstreak :",
     "paint": "Peinture :",
@@ -822,7 +841,9 @@
     "faq_stock_no": "Pas pour le moment. Il revient en stock quand quelqu'un en vend un à nos bots.",
     "faq_sold_q": "{name} se vend-il souvent ?",
     "faq_sold_a": "Nos bots en ont vendu {count} au cours des 30 derniers jours.",
-    "breadcrumb": "Fil d'Ariane"
+    "breadcrumb": "Fil d'Ariane",
+    "buy_for": "Acheter pour",
+    "sell_for": "Vendre pour"
   },
   "giveaway": {
     "current": "Concours en cours",
@@ -1205,6 +1226,11 @@
       "today_trades": {
         "title": "Derniers échanges : tous ceux d'aujourd'hui",
         "text": "Les derniers échanges de la page d'accueil montrent maintenant chaque échange du jour, le plus récent en haut, l'un sous l'autre. Appuyez sur Afficher 5 de plus pour remonter toute la journée."
+      },
+      "redesign": {
+        "title": "TF2Deal redessiné",
+        "text": "Chaque page a été redessinée autour de l'échange. La page d'échange est désormais un seul comptoir : vos objets, l'échange et notre stock côte à côte, avec le prix sous chaque objet. Les pages d'objet montrent d'un coup d'œil ce qu'un objet coûte et ce que nous en payons, et la liste des objets, la page d'accueil et chaque thème ont reçu le même soin. Tout fonctionne comme avant.",
+        "button": "Ouvrir la page d'échange"
       }
     }
   },

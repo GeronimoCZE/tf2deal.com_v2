@@ -282,14 +282,24 @@ addEventListener('DOMContentLoaded', (event) => {
         })
     })
 
+    // the home page's latest trades load when the list comes near the screen (a little before it shows), also on
+    // screens tall enough to show it without any scrolling
+    const tradesEL = document.querySelector('.last-trades .trades')
+    const load_latest_trades = () => {
+        if (last_trades || !tradesEL) return
+        last_trades = true
+        init_latest_trades(tradesEL.closest('.last-trades'))
+    }
+    if (tradesEL && 'IntersectionObserver' in window) {
+        const watch = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) { watch.disconnect(); load_latest_trades() }
+        }, { rootMargin: '400px 0px' })
+        watch.observe(tradesEL)
+    }
     document.addEventListener('scroll', async function(e){
         if(TD_PATH == "/"){
             trade.item_tooltip('hide')
-            const tradesEL = document.querySelector('.last-trades .trades')
-            if (isInViewport(tradesEL) && !last_trades){
-                last_trades = true;
-                init_latest_trades(tradesEL.closest('.last-trades'))
-            }
+            if (tradesEL && isInViewport(tradesEL)) load_latest_trades()
         }
     })
     

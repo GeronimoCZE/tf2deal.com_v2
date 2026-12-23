@@ -242,7 +242,20 @@
     "popular_all": "Todos os itens",
     "categories_label": "Categorias de itens",
     "kicker_trades": "Ao vivo",
-    "kicker_popular": "Em estoque agora"
+    "kicker_popular": "Em estoque agora",
+    "hero_lead": "Nossos bots de troca da Steam compram, vendem e trocam itens de Team Fortress 2 com você a qualquer hora. Escolha os itens e a oferta de troca chega em segundos.",
+    "status_label": "Trocas",
+    "stat_online_now": "{count} no site agora",
+    "popular_empty": "Os bots estão repondo o estoque agora.",
+    "how_kicker": "Como funciona",
+    "how_1_title": "Entre com a Steam",
+    "how_1": "Adicione sua URL de troca da Steam uma vez, para os bots saberem para onde enviar a oferta.",
+    "how_2_title": "Escolha os itens",
+    "how_3_title": "Aceite a oferta na Steam",
+    "how_3": "Um bot envia a oferta de troca em segundos. Confira os itens e aceite na Steam.",
+    "catalogue_kicker": "O catálogo",
+    "faq_kicker": "Ajuda",
+    "faq_more_html": "As respostas para o que mais nos perguntam. Outra dúvida? <a href=\"{url}\">Abra um ticket de suporte</a>."
   },
   "filters": {
     "none": "Nenhum",
@@ -293,7 +306,13 @@
     "your_order": "Seu pedido de troca",
     "timeout_title": "Você recebeu um bloqueio temporário!",
     "timeout_text": "Modificar os atributos HTML 'data-' é proibido e resulta em um bloqueio temporário de trocas.",
-    "timeout_ends": "Seu bloqueio termina em:"
+    "timeout_ends": "Seu bloqueio termina em:",
+    "you_give": "Você dá",
+    "you_get": "Você recebe",
+    "your_inventory": "Seu inventário",
+    "bot_stock": "Estoque dos nossos bots",
+    "add_hint": "Clique em um item de qualquer inventário para adicioná-lo à troca. Clique nele aqui para tirá-lo.",
+    "signin_hint": "Entre pela Steam para ver seu inventário e adicionar seus itens à troca."
   },
   "js": {
     "common": {
@@ -315,7 +334,7 @@
     },
     "profile": {
       "no_trades_html": "Você ainda não fez trocas conosco. <a href=\"{url}\">Começar a trocar</a>",
-      "wishlist_empty_html": "Sua lista de desejos está vazia. Abra qualquer item e clique em <b>&#10084; Lista de desejos</b> para salvá-lo aqui.",
+      "wishlist_empty_html": "Sua lista de desejos está vazia. Abra qualquer item e clique em <b>Lista de desejos</b> para salvá-lo aqui.",
       "no_longer_listed": "Não está mais listado",
       "remove_from_wishlist": "Remover da lista de desejos",
       "removed": "Removido",
@@ -466,8 +485,8 @@
     },
     "item": {
       "unusual_effect": "Efeito Unusual: {name}",
-      "wishlisted": "✓ Na lista de desejos",
-      "wishlist": "❤ Lista de desejos",
+      "wishlisted": "Na lista de desejos",
+      "wishlist": "Lista de desejos",
       "wishlist_removed": "Item removido da lista de desejos.",
       "wishlist_remove_failed": "Falha ao remover o item da lista de desejos.",
       "too_many_items": "Itens demais",
@@ -782,7 +801,7 @@
   "item": {
     "inactive": "Item inativo",
     "inactive_hint": "Você só pode comprar este item se houver estoque.",
-    "wishlist": "❤ Lista de desejos",
+    "wishlist": "Lista de desejos",
     "classes": "Classes",
     "killstreak_tier": "Nível de killstreak:",
     "paint": "Tinta:",
@@ -822,7 +841,9 @@
     "faq_stock_no": "Agora não. Volta ao estoque quando alguém vende um para os nossos bots.",
     "faq_sold_q": "Com que frequência {name} é vendido?",
     "faq_sold_a": "Nossos bots venderam {count} nos últimos 30 dias.",
-    "breadcrumb": "Trilha de navegação"
+    "breadcrumb": "Trilha de navegação",
+    "buy_for": "Comprar por",
+    "sell_for": "Vender por"
   },
   "giveaway": {
     "current": "Sorteio atual",
@@ -1205,6 +1226,11 @@
       "today_trades": {
         "title": "Últimas trocas: todas as de hoje",
         "text": "As últimas trocas na página inicial agora mostram cada troca feita hoje, a mais recente no topo, uma abaixo da outra. Toque em Mostrar mais 5 para percorrer o dia inteiro."
+      },
+      "redesign": {
+        "title": "O TF2Deal de cara nova",
+        "text": "Todas as páginas foram redesenhadas em torno da troca. A página de troca agora é uma única mesa: seus itens, a troca e o nosso estoque lado a lado, com o preço embaixo de cada item. As páginas de item mostram de relance quanto um item custa e quanto pagamos por ele, e a lista de itens, a página inicial e todos os temas receberam o mesmo cuidado. Tudo funciona como antes.",
+        "button": "Abrir a página de troca"
       }
     }
   },

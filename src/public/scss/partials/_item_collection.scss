@@ -1,41 +1,24 @@
-// The item page's TF2 collection (view/item_page.ejs, routes/router.js): a "Collection" line in the item's data and,
+// The item page's TF2 collection (view/item_page.ejs, routes/router.js): a "Collection" cell in the item's data and,
 // further down, the collection's items as a dense list like TF2's own collection tooltip: each item once, highest
-// grade first, the grade as a coloured edge (the item tiles' quality edge, turned on its side) and as a word.
+// grade first. The grade shows as a soft glow of its colour behind the picture and as a coloured word (no edge stripes).
 .item-page{
-    .desc.collection{
-        max-width: 17rem;
-        .val a{
-            display: inline;
-            color: var(--violet);
-            text-decoration: underline;
-            text-underline-offset: .15rem;
-            &:hover{ color: var(--ink); }
-        }
-    }
+    .item-header.collection{ align-items: baseline; }
 
-    .item-header.collection{
-        align-items: baseline;
-        gap: .2rem .7rem;
-        .collection-count{
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 400;
-            color: var(--ink-3);
-        }
-    }
-
+    .item_content.collection{ padding: .5rem; }
     .collection-list{
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
-        gap: .4rem;
+        grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
+        gap: 2px;
+        margin: 0;
+        padding: 0;
         list-style: none;
+        @include lt-sm{ grid-template-columns: minmax(0, 1fr); }
     }
     .collection-row{
         display: block;
+        min-width: 0;
         margin: 0;
         padding: 0;
-        min-width: 0;
-
         &.g-civilian{ --grade: #B0C3D9; --grade-text: #B0C3D9; }
         &.g-freelance{ --grade: #5E98D9; --grade-text: #7fb0e6; }
         &.g-mercenary{ --grade: #4B69FF; --grade-text: #8197ff; }
@@ -46,78 +29,60 @@
     .collection-item{
         position: relative;
         display: grid;
-        grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+        grid-template-columns: 3.5rem minmax(0, 1fr) auto;
         align-items: center;
-        gap: .75rem;
-        padding: .45rem .75rem .45rem .6rem;
+        gap: .85rem;
+        padding: .5rem .75rem .5rem .5rem;
         border-radius: var(--r-md);
-        background: var(--tile);
         color: var(--ink);
-        transition: background 150ms ease;
-        // the grade
-        &::before{
-            content: '';
-            position: absolute;
-            left: 0;
-            top: .55rem;
-            bottom: .55rem;
-            width: 3px;
-            border-radius: 0 2px 2px 0;
-            background: var(--grade, transparent);
-        }
+        text-decoration: none;
+        transition: background var(--t-fast) var(--ease);
     }
     a.collection-item{
-        &:hover{ background: var(--tile-hover); }
-        &:focus-visible{ outline: 2px solid var(--violet); outline-offset: 2px; }
+        &:hover{ background: var(--surface-2); }
+        &:focus-visible{ outline: 2px solid var(--amber); outline-offset: -2px; }
     }
-    // the item this page is about: lighter, with an edge, and not a link
-    .collection-row.current .collection-item{
-        background: var(--surface-3);
-        outline: 1px solid var(--line-strong);
-        outline-offset: -1px;
-    }
+    // the item this page is about: on a lighter ground, and not a link
+    .collection-row.current .collection-item{ background: var(--surface-3); }
     .collection-img{
         display: block;
-        width: 3.25rem;
-        height: 3.25rem;
+        width: 3.5rem;
+        height: 3.5rem;
         object-fit: contain;
-        background-size: cover; // an unusual effect behind the picture
+        border-radius: var(--r-sm);
+        background: radial-gradient(closest-side, color-mix(in srgb, var(--grade, transparent) 34%, transparent), transparent), var(--tile);
+        background-size: cover; // an unusual's effect behind the picture
         background-position: center;
     }
-    .collection-text{
-        display: flex;
-        flex-direction: column;
-        gap: .15rem;
-        min-width: 0;
-    }
+    .collection-text{ display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
     .collection-name{
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
-        font-size: 14px;
-        line-height: 1.3;
         color: var(--ink);
+        font-size: .875rem;
+        font-weight: 600;
+        line-height: 1.3;
         overflow-wrap: anywhere;
     }
     .collection-meta{
         display: flex;
         flex-wrap: wrap;
         gap: 0 .6rem;
-        font-size: 12.5px;
-        line-height: 1.35;
         color: var(--ink-3);
+        font-size: .78125rem;
+        line-height: 1.35;
     }
-    .collection-grade{
-        color: var(--grade-text, var(--ink-3));
-        font-weight: 600;
-    }
+    .collection-grade{ color: var(--grade-text, var(--ink-3)); font-weight: 650; }
     .collection-here{ color: var(--ink-2); }
-    .collection-stock{ color: #70B04A; }
+    .collection-stock{ color: var(--stock-yes); }
     .collection-price{
-        font-size: 14px;
         color: var(--ink);
+        font-size: .875rem;
+        font-weight: 650;
         white-space: nowrap;
         text-align: right;
+        @include figures;
     }
 }

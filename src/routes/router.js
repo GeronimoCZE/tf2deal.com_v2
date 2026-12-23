@@ -42,18 +42,32 @@ const home_popular = async () => {
     kit_image: item.kit_image || null,
     qualityID: item.qualityID,
     effectID: Number(item.effectID) || 0,
+    stock: Number(item.stock?.items_length) || 0,
     price: fn.list_price_text(item.sell, item.bptf_data.update_key_price)
   }))
 }
-// the category pages the home page links to (service/categories.js), in this order
-const HOME_CATEGORIES = ['Unusual', 'Strange', 'Decorated', 'Cosmetic', 'Taunt', 'War Paint', 'Tool', 'Crate']
-  .map((value) => categories.CATEGORIES.find((c) => c.value === value))
+// the category pages the home page links to (service/categories.js), in this order, each with one real item's picture
+// (Steam's item icons) and the quality colour of its glow
+const STEAM_ICON = 'https://media.steampowered.com/apps/440/icons/'
+const STEAM_ECON = 'https://community.cloudflare.steamstatic.com/economy/image/'
+const HOME_CATEGORY_LOOK = {
+  Unusual: { quality: 5, image: STEAM_ICON + 'unusualifier.f84395e47b1321524ab85c591fa2c213ea5fe031.png' },
+  Strange: { quality: 11, image: STEAM_ICON + 'c_blackbox.073b328b6c73b6e9c34145d53e74d2e13d5edeb6.png' },
+  Decorated: { quality: 15, image: STEAM_ECON + 'fWFc82js0fmoRAP-qOIPu5THSWqfSmTELLqcUywGkijVjZULUrsm1j-9xgEMaQkUTxr2vTx8mMnvA-aHAfQ_ktk664MayTdinxVwPffiZghuZgHPUPUPD6cF4w3tG3Z8v5QzV4XuobgDfF3q5oPBMuF9Y4xFSZTYCfWFZ1__7xk81qVbLpPapzSvg3pBAL-zcw/360fx360f' },
+  Cosmetic: { quality: 6, image: STEAM_ICON + 'sum25_mann_hour.a4fc0058e11fc50702ba682b7038d10165bff2c3.png' },
+  Taunt: { quality: 6, image: STEAM_ICON + 'taunt_rps.7e720af90d50ede3347b0718514dfd4f1b6e1b0f.png' },
+  'War Paint': { quality: 15, image: STEAM_ECON + 'fWFc82js0fmoRAP-qOIPu5THSWqfSmTELLqcUywGkijVjZULUrsm1j-9xgEMaQkUTxr2vTx8mMnvA-aHAfQ_ktk664MayTdinxVwPffmYGRYexDHDPkLD6MF4w3tG3R8u5RiV4Tk8e8FKwq654PPOrN5YY1KScXWX_7SYAD9uR08hPJUL5KB9DSvg3prvNfAWQ/165x165' },
+  Tool: { quality: 6, image: STEAM_ECON + 'fWFc82js0fmoRAP-qOIPu5THSWqfSmTELLqcUywGkijVjZULUrsm1j-9xgEJbQQaTRrhswdGkNjnA_aJGt8Mmsgy4N5UjW5uwAd4ZrDlMmI1J1zGWPYNCqY7ol-_XiRmv587VdHvrr0CL13uqsKYZJhWvX8I/360fx360f' },
+  Crate: { quality: 6, image: STEAM_ICON + 'weapons_case_summer2026.a8c02a93cfff62bad2684c4ee9d851cd3e9f244c.png' }
+}
+const HOME_CATEGORIES = Object.keys(HOME_CATEGORY_LOOK)
+  .map((value) => ({ ...categories.CATEGORIES.find((c) => c.value === value), ...HOME_CATEGORY_LOOK[value] }))
 
 const home = async (req, res, next) => {
   if(req.path == '/'){
     const fp_data = app.fp_data;
     const [trades_today, trades_total, pure_keys, popular] = await Promise.all([stats.trades_today(fp_data.trades), stats.trades_total(), stats.pure_keys(), home_popular()]);
-    const home_categories = HOME_CATEGORIES.map((c) => ({ name: c.name, url: req.lurl(categories.path_of(c)) }))
+    const home_categories = HOME_CATEGORIES.map((c) => ({ name: c.name, url: req.lurl(categories.path_of(c)), image: c.image, quality: c.quality }))
 
     const json_ld = fn.faq_json_ld(req.__) // the FAQ at the bottom of the page
 

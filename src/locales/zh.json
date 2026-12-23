@@ -242,7 +242,20 @@
     "popular_all": "全部物品",
     "categories_label": "物品分类",
     "kicker_trades": "实时",
-    "kicker_popular": "现有库存"
+    "kicker_popular": "现有库存",
+    "hero_lead": "我们的 Steam 交易机器人全天候与你买卖和交换《军团要塞2》物品。选好物品，几秒钟内就会收到交易报价。",
+    "status_label": "交易",
+    "stat_online_now": "{count} 人在线",
+    "popular_empty": "机器人正在补货。",
+    "how_kicker": "如何运作",
+    "how_1_title": "通过 Steam 登录",
+    "how_1": "添加一次你的 Steam 交易链接，机器人就知道把报价发到哪里。",
+    "how_2_title": "挑选物品",
+    "how_3_title": "在 Steam 上接受报价",
+    "how_3": "机器人会在几秒内发送交易报价。核对其中的物品，然后在 Steam 上接受。",
+    "catalogue_kicker": "物品目录",
+    "faq_kicker": "帮助",
+    "faq_more_html": "这里是交易者最常问的问题。还有别的问题？<a href=\"{url}\">提交支持工单</a>。"
   },
   "filters": {
     "none": "无",
@@ -293,7 +306,13 @@
     "your_order": "你的交易订单",
     "timeout_title": "你已被暂时限制交易！",
     "timeout_text": "禁止修改 HTML 的“data-”属性，否则将被暂时限制交易。",
-    "timeout_ends": "限制结束时间："
+    "timeout_ends": "限制结束时间：",
+    "you_give": "你给出",
+    "you_get": "你得到",
+    "your_inventory": "你的库存",
+    "bot_stock": "我们机器人的库存",
+    "add_hint": "点击任一库存中的物品即可加入交易，在这里再点击它即可移出。",
+    "signin_hint": "通过 Steam 登录即可查看你的库存，并把你的物品加入交易。"
   },
   "js": {
     "common": {
@@ -315,7 +334,7 @@
     },
     "profile": {
       "no_trades_html": "你还没有和我们交易过。<a href=\"{url}\">开始交易</a>",
-      "wishlist_empty_html": "你的愿望单是空的。打开任意物品并点击 <b>&#10084; 愿望单</b>，即可将其保存到这里。",
+      "wishlist_empty_html": "你的愿望单是空的。打开任意物品并点击 <b>愿望单</b>，即可将其保存到这里。",
       "no_longer_listed": "已下架",
       "remove_from_wishlist": "从愿望单中移除",
       "removed": "已移除",
@@ -466,8 +485,8 @@
     },
     "item": {
       "unusual_effect": "Unusual 特效：{name}",
-      "wishlisted": "✓ 已加入愿望单",
-      "wishlist": "❤ 愿望单",
+      "wishlisted": "已加入愿望单",
+      "wishlist": "愿望单",
       "wishlist_removed": "物品已从愿望单中移除。",
       "wishlist_remove_failed": "从愿望单中移除物品失败。",
       "too_many_items": "物品过多",
@@ -781,7 +800,7 @@
   "item": {
     "inactive": "非活跃物品",
     "inactive_hint": "仅在有库存时才能购买此物品。",
-    "wishlist": "❤ 愿望单",
+    "wishlist": "愿望单",
     "classes": "兵种",
     "killstreak_tier": "连杀等级：",
     "paint": "油漆：",
@@ -821,7 +840,9 @@
     "faq_stock_no": "目前没有。有人把它卖给我们的机器人后就会重新有货。",
     "faq_sold_q": "{name} 卖得多吗？",
     "faq_sold_a": "过去 30 天我们的机器人卖出了 {count} 件。",
-    "breadcrumb": "面包屑导航"
+    "breadcrumb": "面包屑导航",
+    "buy_for": "购买价",
+    "sell_for": "出售价"
   },
   "giveaway": {
     "current": "当前抽奖",
@@ -1204,6 +1225,11 @@
       "today_trades": {
         "title": "最新交易：今天的全部交易",
         "text": "首页的最新交易现在按时间从新到旧逐条列出今天的每一笔交易。不断点击“再显示 5 条”即可浏览当天的所有交易。"
+      },
+      "redesign": {
+        "title": "TF2Deal 全新设计",
+        "text": "每个页面都围绕交易重新设计。交易页面现在是一张桌面：你的物品、本次交易和我们的库存并排显示，每件物品下方都标有价格。物品页面一眼就能看到物品的售价和我们的收购价，物品列表、首页和所有主题也都经过同样的打磨。所有功能照常使用。",
+        "button": "打开交易页面"
       }
     }
   },

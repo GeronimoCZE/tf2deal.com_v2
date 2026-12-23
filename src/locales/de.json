@@ -242,7 +242,20 @@
     "popular_all": "Alle Items",
     "categories_label": "Item-Kategorien",
     "kicker_trades": "Live",
-    "kicker_popular": "Jetzt auf Lager"
+    "kicker_popular": "Jetzt auf Lager",
+    "hero_lead": "Unsere Steam-Tradebots kaufen, verkaufen und tauschen rund um die Uhr Team-Fortress-2-Items mit dir. Wähle die Items aus, und das Tauschangebot kommt in Sekunden.",
+    "status_label": "Handel",
+    "stat_online_now": "{count} gerade auf der Seite",
+    "popular_empty": "Die Bots füllen gerade ihren Bestand auf.",
+    "how_kicker": "So funktioniert's",
+    "how_1_title": "Über Steam anmelden",
+    "how_1": "Hinterlege einmal deine Steam-Trade-URL, damit die Bots wissen, wohin das Angebot geht.",
+    "how_2_title": "Items auswählen",
+    "how_3_title": "Angebot auf Steam annehmen",
+    "how_3": "Ein Bot schickt das Tauschangebot in Sekunden. Prüfe die Items darin und nimm es dann auf Steam an.",
+    "catalogue_kicker": "Der Katalog",
+    "faq_kicker": "Hilfe",
+    "faq_more_html": "Antworten auf die häufigsten Fragen. Etwas anderes? <a href=\"{url}\">Support-Ticket öffnen</a>."
   },
   "filters": {
     "none": "Keine",
@@ -293,7 +306,13 @@
     "your_order": "Dein Trade-Auftrag",
     "timeout_title": "Du wurdest vorübergehend gesperrt!",
     "timeout_text": "Das Ändern von HTML-'data-'-Attributen ist verboten und führt zu einer vorübergehenden Trade-Sperre.",
-    "timeout_ends": "Deine Sperre endet:"
+    "timeout_ends": "Deine Sperre endet:",
+    "you_give": "Du gibst",
+    "you_get": "Du bekommst",
+    "your_inventory": "Dein Inventar",
+    "bot_stock": "Bestand unserer Bots",
+    "add_hint": "Klicke auf einen Gegenstand in einem der Inventare, um ihn zum Handel hinzuzufügen. Klicke ihn hier an, um ihn wieder herauszunehmen.",
+    "signin_hint": "Melde dich über Steam an, um dein Inventar zu sehen und deine Gegenstände zum Handel hinzuzufügen."
   },
   "js": {
     "common": {
@@ -315,7 +334,7 @@
     },
     "profile": {
       "no_trades_html": "Du hast noch nicht mit uns getauscht. <a href=\"{url}\">Jetzt tauschen</a>",
-      "wishlist_empty_html": "Deine Wunschliste ist leer. Öffne ein beliebiges Item und klicke auf <b>&#10084; Wunschliste</b>, um es hier zu speichern.",
+      "wishlist_empty_html": "Deine Wunschliste ist leer. Öffne ein beliebiges Item und klicke auf <b>Wunschliste</b>, um es hier zu speichern.",
       "no_longer_listed": "Nicht mehr gelistet",
       "remove_from_wishlist": "Von der Wunschliste entfernen",
       "removed": "Entfernt",
@@ -466,8 +485,8 @@
     },
     "item": {
       "unusual_effect": "Unusual-Effekt: {name}",
-      "wishlisted": "✓ Auf Wunschliste",
-      "wishlist": "❤ Wunschliste",
+      "wishlisted": "Auf Wunschliste",
+      "wishlist": "Wunschliste",
       "wishlist_removed": "Item von der Wunschliste entfernt.",
       "wishlist_remove_failed": "Das Item konnte nicht von der Wunschliste entfernt werden.",
       "too_many_items": "Zu viele Items",
@@ -781,7 +800,7 @@
   "item": {
     "inactive": "Inaktives Item",
     "inactive_hint": "Du kannst dieses Item nur kaufen, wenn es auf Lager ist.",
-    "wishlist": "❤ Wunschliste",
+    "wishlist": "Wunschliste",
     "classes": "Klassen",
     "killstreak_tier": "Killstreak-Stufe:",
     "paint": "Farbe:",
@@ -821,7 +840,9 @@
     "faq_stock_no": "Gerade nicht. Es ist wieder da, sobald jemand eins an unsere Bots verkauft.",
     "faq_sold_q": "Wie oft wird {name} verkauft?",
     "faq_sold_a": "Unsere Bots haben in den letzten 30 Tagen {count} Stück verkauft.",
-    "breadcrumb": "Brotkrümelnavigation"
+    "breadcrumb": "Brotkrümelnavigation",
+    "buy_for": "Kaufen für",
+    "sell_for": "Verkaufen für"
   },
   "giveaway": {
     "current": "Aktuelles Gewinnspiel",
@@ -1204,6 +1225,11 @@
       "today_trades": {
         "title": "Letzte Trades: alle Trades von heute",
         "text": "Die letzten Trades auf der Startseite zeigen jetzt jeden Trade von heute, den neuesten oben, einen unter dem anderen. Mit „5 weitere anzeigen“ gehst du den ganzen Tag zurück."
+      },
+      "redesign": {
+        "title": "TF2Deal im neuen Design",
+        "text": "Jede Seite wurde rund ums Traden neu gestaltet. Die Trade-Seite ist jetzt ein einziger Tisch: deine Items, der Trade und unser Bestand nebeneinander, mit dem Preis unter jedem Item. Item-Seiten zeigen auf einen Blick, was ein Item kostet und was wir dafür zahlen, und die Item-Liste, die Startseite und alle Designs haben dieselbe Sorgfalt bekommen. Alles funktioniert wie bisher.",
+        "button": "Zur Trade-Seite"
       }
     }
   },

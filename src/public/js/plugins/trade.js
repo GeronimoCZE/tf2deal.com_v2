@@ -1322,6 +1322,19 @@ const list_price = (ref, key_price) => {
     return (keys > 0) ? `${keys} key ${metal} ref` : `${metal} ref`;
 }
 
+// The price under an inventory tile, short enough for one line of a small tile: "10.44 ref", "1 key", "2.15 keys".
+// From a key up it is written in keys (to two decimals), under a key in metal, like the totals of the trade slip.
+const tile_price = (ref, key_price) => {
+    const value = Number(ref) || 0;
+    if(!(value > 0)){ return ''; }
+    const key = Number(key_price) || 0;
+    if(key > 0 && value >= key - KEY_SNAP){
+        const keys = Math.round(value / key * 100) / 100;
+        return `<span class="tile-price">${keys} ${keys == 1 ? 'key' : 'keys'}</span>`;
+    }
+    return `<span class="tile-price">${round_ref(value)} ref</span>`;
+}
+
 // the line under the trade buttons that says why the trade can't be sent yet ('' = nothing to say)
 const set_trade_note = (text) => {
     const el = document.querySelector('#trade-note');
@@ -1677,33 +1690,7 @@ const get_removable_ids = (trade, item_el) => {
     return read_assetids(item_el).filter(id => iit_ids.includes(id));
 };
 
-(function inject_stack_styles(){
-    if(document.getElementById('stack-styles')) return;
-    const style = document.createElement('style');
-    style.id = 'stack-styles';
-    // stack badge; the quantity picker is styled in scss/partials/_modals.scss
-    style.textContent = `
-        .item.stacked { position: relative; }
-        .item .stack-count {
-            position: absolute;
-            bottom: 3px;
-            right: 3px;
-            min-width: 18px;
-            box-sizing: border-box;
-            text-align: center;
-            background: rgba(8, 12, 40, 0.86);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: #fff;
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 1;
-            padding: 3px 6px;
-            border-radius: 999px;
-            pointer-events: none;
-        }
-    `;
-    document.head.appendChild(style);
-})();
+// the stack badge (.stack-count) is styled in scss/workshop/_base.scss; the quantity picker in scss/partials/_modals.scss
 
 // Opens the select_items modal (declared in main.js's `modals`, reusing the
 // same .modal_overlay .modal shell tradeOfferConnection drives) letting the
@@ -1932,7 +1919,7 @@ const render_items = async (party, items, page, change, fetched_all_pages) => {
                 let item_image = copy_image(asset, item_desc.image);
 
                 const ks_class = (asset?.ks > 0) ? `ks${asset?.ks}`:"";
-                grid.append($(`<div class="item q-${item_desc?.qualityID} ${craftable} ${ks_class}" data-assetid="${asset.a}" data-quality="${item_desc?.qualityID}" data-effect="${item_desc?.effectID}" data-name="${item_desc.bp_sku}" data-bp_sku="${create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks)}" data-type="${item_desc?.type}" data-price="${single_price(asset, true)}" data-classes="${classes}" data-tradable="1"${effect_style(item_desc?.effectID)}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks), item_desc?.qualityID)}">${copy_marks(asset)}${kit_pic(item_desc?.kit_image)}</div>`)   )
+                grid.append($(`<div class="item q-${item_desc?.qualityID} ${craftable} ${ks_class}" data-assetid="${asset.a}" data-quality="${item_desc?.qualityID}" data-effect="${item_desc?.effectID}" data-name="${item_desc.bp_sku}" data-bp_sku="${create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks)}" data-type="${item_desc?.type}" data-price="${single_price(asset, true)}" data-classes="${classes}" data-tradable="1"${effect_style(item_desc?.effectID)}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks), item_desc?.qualityID)}">${copy_marks(asset)}${kit_pic(item_desc?.kit_image)}${tile_price(single_price(asset, true), typeof itemKey == "number" ? itemKey : 0)}</div>`)   )
             }         
         }
 
@@ -1956,7 +1943,7 @@ const render_items = async (party, items, page, change, fetched_all_pages) => {
 
             const ks_class = (asset?.ks > 0) ? `ks${asset?.ks}`:"";
             if(item_desc){
-                grid.append($(`<div class="item q-${item_desc?.qualityID} ${craftable} ${ks_class}" data-assetid="${asset.a}" data-bot="${asset.ownerId}" data-quality="${item_desc?.qualityID}" data-effect="${item_desc?.effectID}" data-name="${item_desc.bp_sku}" data-bp_sku="${create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks)}" data-type="${item_desc?.type}" data-price="${single_price(asset, false)}" data-classes="${classes}" data-tradable="1"${effect_style(item_desc?.effectID)}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks), item_desc?.qualityID)}">${copy_marks(asset)}${kit_pic(item_desc?.kit_image)}</div>`)   )
+                grid.append($(`<div class="item q-${item_desc?.qualityID} ${craftable} ${ks_class}" data-assetid="${asset.a}" data-bot="${asset.ownerId}" data-quality="${item_desc?.qualityID}" data-effect="${item_desc?.effectID}" data-name="${item_desc.bp_sku}" data-bp_sku="${create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks)}" data-type="${item_desc?.type}" data-price="${single_price(asset, false)}" data-classes="${classes}" data-tradable="1"${effect_style(item_desc?.effectID)}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item_desc?.bp_sku, item_desc.qualityID, asset?.f, asset?.ks), item_desc?.qualityID)}">${copy_marks(asset)}${kit_pic(item_desc?.kit_image)}${tile_price(single_price(asset, false), typeof itemKey == "number" ? itemKey : 0)}</div>`)   )
             }
         }
 
@@ -2076,7 +2063,7 @@ const render_items = async (party, items, page, change, fetched_all_pages) => {
                     const bg_style = effect_style(item?.effectID);
                     const sig = stack_sig(rep, item.bp_sku);
 
-                    const item_el = $(`<div class="item q-${item?.qualityID} ${craftable} ${(remaining === 0) ? 'in-trade':''} ${ks_class} ${stacked_class}" data-assetids="${all_ids.join(',')}" data-stock="${all_ids.length}" data-stack-sig="${sig}" data-classid="${item?.classid}" data-bot="${rep?.ownerId || ''}" data-quality="${item?.qualityID}" data-effect="${item.effectID > 0 ? item?.effectID : 'null'}" data-name="${item.bp_sku}" data-bp_sku="${create_sku(item?.bp_sku, item.qualityID, rep?.f, rep?.ks)}" data-type="${item?.type}" data-price="${trade_price(item, rep, 'sell')}" data-classes="${classes}" data-tradable="1" ${bg_style}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item?.bp_sku, item.qualityID, rep?.f, rep?.ks), item?.qualityID)}">${copy_marks(rep)}${kit_pic(item?.kit_image)}${badge}</div>`)
+                    const item_el = $(`<div class="item q-${item?.qualityID} ${craftable} ${(remaining === 0) ? 'in-trade':''} ${ks_class} ${stacked_class}" data-assetids="${all_ids.join(',')}" data-stock="${all_ids.length}" data-stack-sig="${sig}" data-classid="${item?.classid}" data-bot="${rep?.ownerId || ''}" data-quality="${item?.qualityID}" data-effect="${item.effectID > 0 ? item?.effectID : 'null'}" data-name="${item.bp_sku}" data-bp_sku="${create_sku(item?.bp_sku, item.qualityID, rep?.f, rep?.ks)}" data-type="${item?.type}" data-price="${trade_price(item, rep, 'sell')}" data-classes="${classes}" data-tradable="1" ${bg_style}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item?.bp_sku, item.qualityID, rep?.f, rep?.ks), item?.qualityID)}">${copy_marks(rep)}${kit_pic(item?.kit_image)}${badge}${tile_price(trade_price(item, rep, 'sell'), item?.bptf_data?.update_key_price || key_value)}</div>`)
 
                     if(page < 1){
                         grid.append(item_el)
@@ -2114,7 +2101,7 @@ const render_items = async (party, items, page, change, fetched_all_pages) => {
                     const held = copy_stock(item, rep?.ks);
                     const overstocked = (held.cur + in_trade_against(item, held.key).length >= held.limit) ? 'over-stocked':''
 
-                    const item_el = $(`<div class="item q-${item?.qualityID} ${craftable} ${(remaining === 0) ? 'in-trade':''} ${ks_class} ${stacked_class} ${overstocked}" data-assetids="${all_ids.join(',')}" data-stock="${all_ids.length}" data-stack-sig="${sig}" data-ks="${Number(rep?.ks) || 0}" data-classid="${item?.classid}" data-quality="${item?.qualityID}" data-effect="${item.effectID > 0 ? item?.effectID : 'null'}" data-name="${item.bp_sku}" data-bp_sku="${create_sku(item?.bp_sku, item.qualityID, rep?.f, rep?.ks)}" data-type="${item?.type}" data-price="${trade_price(item, rep, 'buy')}" data-classes="${classes}" data-tradable="1" ${bg_style}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item?.bp_sku, item.qualityID, rep?.f, rep?.ks), item?.qualityID)}">${copy_marks(rep)}${kit_pic(item?.kit_image)}${badge}</div>`)
+                    const item_el = $(`<div class="item q-${item?.qualityID} ${craftable} ${(remaining === 0) ? 'in-trade':''} ${ks_class} ${stacked_class} ${overstocked}" data-assetids="${all_ids.join(',')}" data-stock="${all_ids.length}" data-stack-sig="${sig}" data-ks="${Number(rep?.ks) || 0}" data-classid="${item?.classid}" data-quality="${item?.qualityID}" data-effect="${item.effectID > 0 ? item?.effectID : 'null'}" data-name="${item.bp_sku}" data-bp_sku="${create_sku(item?.bp_sku, item.qualityID, rep?.f, rep?.ks)}" data-type="${item?.type}" data-price="${trade_price(item, rep, 'buy')}" data-classes="${classes}" data-tradable="1" ${bg_style}><img class="item-img lazy-fade" onload="this.classList.add('loaded')" src="${item_image}" loading="lazy" alt="${item_alt(create_sku(item?.bp_sku, item.qualityID, rep?.f, rep?.ks), item?.qualityID)}">${copy_marks(rep)}${kit_pic(item?.kit_image)}${badge}${tile_price(trade_price(item, rep, 'buy'), item?.bptf_data?.update_key_price || key_value)}</div>`)
 
                     if(page < 1){
                         grid.append(item_el)

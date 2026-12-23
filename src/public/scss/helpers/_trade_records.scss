@@ -1,301 +1,160 @@
 // Finished trade records: the home page "Latest trades" and Profile -> Trades (shared with @extend, so the CSS is written once).
-// Markup comes from public/js/plugins/trades_render.js
+// Markup comes from public/js/plugins/trades_render.js: .trade > .heading (.time-ago) + .content (.user-side, .trade-icon,
+// .bot-side), each side a .side-label and a .grid of item tiles.
+// Workshop redesign: a ruled ledger, one trade per line. When it happened in the left margin, then what the trader gave,
+// an arrow, and what our bot gave. No box around each trade: the hairline between lines is enough.
 %trade-records {
     display: block;
     position: relative;
     min-height: 7rem;
-    .info   {
+    border-top: 1px solid var(--line);
+    // a message instead of trades (none today yet, the list failed to load)
+    .info{
         display: block;
         position: relative;
-        background: var(--surface-2);
-        border-radius: var(--r-md);
-        color: var(--ink-2);
-        width: calc(100% - 2rem);
         margin: 1rem 0;
-        padding: 1rem;
+        padding: 1.5rem 1rem;
+        border: 1px dashed var(--line-strong);
+        border-radius: var(--r-lg);
+        color: var(--ink-3);
+        font-size: .9375rem;
+        line-height: 1.5;
         text-align: center;
-        font-size: 1rem;
     }
     .trade{
-        display: block;
+        display: grid;
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+        column-gap: 1rem;
         position: relative;
-        background: var(--surface-2);
-        border-radius: var(--r-md);
-        width: calc(100% - 2rem);
-        margin: 0 0 .75rem 0;
-        padding: .75rem 1rem 1rem 1rem;
-        &:last-child{
-            margin-bottom: 0;
-        }
-        &.skeleton {
-            background: linear-gradient(
-                90deg,
-                rgba(var(--tint-rgb), 0.05) 25%,
-                rgba(var(--tint-rgb), 0.16) 50%,
-                rgba(var(--tint-rgb), 0.05) 75%
-            );
-            background-size: 200% 100%;
-            animation: shimmer 1.8s infinite linear;
-            .user-side,
-            .bot-side{
-                vertical-align: middle !important;
+        width: auto;
+        margin: 0;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--line);
+        background: none;
+        border-radius: 0;
+        &[hidden]{ display: none; }
+        // a trade that just happened fades in on top of the list
+        &.trade-new{ animation: tradeArrive 600ms var(--ease) both; }
+        // while loading: one quiet bar where the trade will be
+        &.skeleton{
+            min-height: 5.25rem;
+            .heading, .content{ visibility: hidden; }
+            &::after{
+                content: "";
+                position: absolute;
+                inset: 1rem 0;
+                border-radius: var(--r-md);
+                background: linear-gradient(90deg, rgba(var(--tint-rgb), .04) 25%, rgba(var(--tint-rgb), .09) 50%, rgba(var(--tint-rgb), .04) 75%);
+                background-size: 200% 100%;
+                animation: tradeShimmer 1.6s infinite linear;
             }
         }
-        &.skeleton:nth-child(1) { animation-delay: 0s; }
-        &.skeleton:nth-child(2) { animation-delay: 0.2s; }
-        &.skeleton:nth-child(3) { animation-delay: 0.4s; }
-        &.skeleton:nth-child(4) { animation-delay: 0.6s; }
-        @keyframes shimmer {
-            100% {
-                background-position: -200% 0;
-            }
-        }
-        // when, and what it was worth: a plain line above the two sides
+        // when: in the left margin, lined up from trade to trade
         .heading{
-            display: flex;
-            flex-wrap: wrap;
-            gap: .25rem 1rem;
-            margin: 0 0 .5rem .25rem;
-            .time-ago,
-            .trade-value{
+            display: block;
+            margin: 0;
+            padding-top: .15rem;
+            .time-ago, .trade-value{
                 display: block;
-                width: fit-content;
                 color: var(--ink-3);
-                font-size: .9rem;
-                &:empty{
-                    display: none;
-                }
+                font-size: .8125rem;
+                line-height: 1.35;
+                @include figures;
+                &:empty{ display: none; }
             }
         }
         .content{
-            display: block;
-            position: relative;
-            width: 100%;
-            height: fit-content;
-            // narrower screens: both sides stay next to each other with a small arrow between them, so a trade
-            // reads as one row (proximity) instead of two stacked boxes, and five trades fit on a phone screen
-            @media screen and (max-width: 1000px) {
-                display: grid;
-                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-                align-items: stretch;
-                gap: .4rem;
-            }
-            .user-side,
-            .bot-side{
-                display: inline-block;
-                vertical-align: top;
-                position: relative;
-                width: calc(45% - 0.5rem);
-                height: fit-content;
-                padding: .5rem;
-                border-radius: var(--r-md);
-                background: var(--well);
-                @media screen and (max-width: 1000px) {
-                   display: block;
-                   width: auto;
-                   min-width: 0;
-                }
-                // whose side it is, each after the same person icon: "User" (or "You" on the profile), and the bot's Steam name linked to its profile ("Site bot" when unknown)
-                .side-label{
-                    display: flex;
-                    align-items: center;
-                    gap: .45rem;
-                    min-height: 1.35rem;   // the person icon's height
-                    margin: .1rem 0 .35rem .3rem;
-                    color: var(--ink-2);
-                    font-size: .82rem;
-                    line-height: 1.2;
-                    @include lt-sm{
-                        gap: .3rem;
-                        min-height: 1.1rem;
-                        margin: 0 0 .25rem .1rem;
-                        font-size: .72rem;
-                    }
-                    .side-icon{
-                        display: inline-flex;
-                        flex: none;
-                        align-items: center;
-                        justify-content: center;
-                        width: 1.35rem;
-                        height: 1.35rem;
-                        border-radius: 50%;
-                        background: var(--tile);
-                        color: var(--ink-2);
-                        @include lt-sm{
-                            width: 1.1rem;
-                            height: 1.1rem;
-                        }
-                        .icon{
-                            font-size: .75rem !important;
-                            line-height: 1;
-                            @include lt-sm{ font-size: .62rem !important; }
-                        }
-                    }
-                    .side-name{
-                        min-width: 0;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                        white-space: nowrap;
-                    }
-                    // the bot's Steam name, linked to its Steam profile: colour change only on hover
-                    a.side-name{
-                        color: var(--ink-2);
-                        text-decoration: none;
-                        transition: color 150ms ease-in-out;
-                        &:hover, &:focus-visible{
-                            color: var(--ink);
-                        }
-                    }
-                }
-                .grid{
             display: grid;
-            height: auto;
-            flex-basis: calc(100% - 10px);
-            padding: 5px;
-            justify-content: left;
-            grid-template-columns: repeat(auto-fill , 5.3rem);
-            grid-auto-rows: 5.3rem; 
-            column-gap: .5rem;
-            row-gap: .5rem;
-            @include lt-sm{
-                padding: 2px;
-                grid-template-columns: repeat(auto-fill, 3.4rem);
-                grid-auto-rows: 3.4rem;
-                gap: .35rem;
-            }
-
-            .pure{
+            grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr);
+            align-items: start;
+            gap: 0 .5rem;
+            width: auto;
+            .user-side, .bot-side{
                 display: block;
-                position: relative;
-                background: var(--tile);
-                border: 1px solid transparent;
-                border-radius: 5px;
-                cursor: default;
-                transition: 150ms ease-in-out;
-
-                &:hover{
-                }
-                &[class*="hdn"]{
-                    display: none;
-                }
-                *{
-                    pointer-events: none;
-                }
-                img{
-                    position: relative;
-                    display: block;
-                    width: 80%;
-                    margin: 10% auto;
-                }
-                .pure-count{
-                    display: block;
-                    position: absolute;
-                    font-size: 14px !important;
-                    bottom: 1px;
-                    left: 5px;
-                    @include lt-sm{ font-size: 12px !important; }
-                }
+                min-width: 0;
+                width: auto;
+                padding: 0;
+                background: none;
+                border-radius: 0;
             }
-            .item{
-                display: block;
-                position: relative;
-                background: var(--tile);
-                border: 2px solid transparent;
-                border-radius: 5px;
-                cursor: default;
-                background-size: contain;
-                background-repeat: no-repeat;
-                transition: 150ms ease-in-out;
-                &:hover{
-                    background-color: var(--tile-hover);
-                    background-size: contain;
-                    background-repeat: no-repeat;
+            // whose side it is: "User" (or "You" on the profile), and the bot's Steam name linked to its profile
+            .side-label{
+                display: flex;
+                align-items: center;
+                gap: .4rem;
+                min-height: 1.25rem;
+                margin: 0 0 .45rem 0;
+                color: var(--ink-3);
+                font-size: .8125rem;
+                font-weight: 500;
+                line-height: 1.2;
+                .side-icon{
+                    display: inline-flex;
+                    flex: none;
+                    align-items: center;
+                    justify-content: center;
+                    width: 1.25rem;
+                    height: 1.25rem;
+                    border-radius: 50%;
+                    background: var(--surface-2);
+                    color: var(--ink-3);
+                    .icon{ font-size: .7rem !important; line-height: 1; }
                 }
-                &.false{
-                    cursor: default;
-                    opacity: .5;
+                .side-name{
+                    min-width: 0;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
                 }
-                // a link to the item's page (trades_render.js)
-                &[href]{
-                    cursor: pointer;
-                    color: inherit;
+                a.side-name{
+                    color: var(--ink-2);
                     text-decoration: none;
+                    transition: color var(--t) var(--ease);
+                    &:hover, &:focus-visible{ color: var(--ink); }
                 }
-                &.invisible-item{
-                    display: block;
-                    pointer-events: none !important;
-                    border: none !important;
-                    background: none !important;
-                    opacity: 1;
-                    cursor: default !important;
-                    border-radius: 50% 50% 50% 50% !important;
-                    img{
-                        width: 50%;
-                        margin: 25% auto;
-                        display: block;
-                        animation: rotate 2.5s linear forwards infinite !important;
-                        filter: opacity(.6) !important;
-                        @keyframes rotate {
-                            0%{
-                                transform: rotate(0);
-                            }
-                            100%{
-                                transform: rotate(360deg);
-                            }
-                        }
-                    }
-                }
-                &.c-0{
-                    border-style: dashed !important;
-                }
-                &[class*="hdn"]{
-                    display: none;
-                }
-                &[class*="over-stocked"]{
-                    cursor: default;
-                    opacity: .45;
-                }
-                *{
-                    pointer-events: none;
-                }
-                img{
-                    position: relative;
-                    display: block;
-                    width: 64.63px;
-                    height: 64.63px;
-                    margin: 10% auto;
-                    @include lt-sm{ width: 80%; height: auto; }
-                }
-                &.non-craftable{
-                    /* border-style: dashed !important; */
-                }
-                &[class*="in-trade"]{
-                    cursor: default;
-                    opacity: .65;
-                    border: 2px solid var(--line-strong) !important;
-                }
-            }}
             }
             .trade-icon{
-                display: inline-block;
-                vertical-align: middle !important;
-                position: relative;
-                width: 7%;
-                height: 100%;
-                padding: 1rem 0;
-                margin: auto 0;
-                text-align: center;
-                @media screen and (max-width: 1000px) {
-                    display: flex;
-                    align-items: center;
-                    width: auto;
-                    padding: 0;
-                }
-                span{
-                    display: block;
-                    font-size: 2rem !important;
-                    @media screen and (max-width: 1000px) { font-size: 1.25rem !important; }
-                }
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: auto;
+                height: auto;
+                margin: 0;
+                padding: 0;
+                padding-top: 1.7rem;
+                color: var(--ink-3);
+                span{ display: block; font-size: 1.1rem !important; }
+            }
+        }
+        .grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 3.5rem);
+            grid-auto-rows: 3.5rem;
+            gap: .375rem;
+            padding: 0;
+            justify-content: start;
+            .pure, .item{
+                @extend %item-tile;
+                cursor: default;
+            }
+            .item[href]{ cursor: pointer; }
+        }
+    }
+    @keyframes tradeArrive { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes tradeShimmer { 100% { background-position: -200% 0; } }
+
+    // narrow columns: the time goes on its own line above the trade
+    @media screen and (max-width: 760px){
+        .trade{
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: .4rem;
+            padding: .85rem 0;
+            .content{ grid-template-columns: minmax(0, 1fr) 1.25rem minmax(0, 1fr); gap: 0 .35rem; }
+            .content .trade-icon{ padding-top: 1.6rem; span{ font-size: .9rem !important; } }
+            .grid{
+                grid-template-columns: repeat(auto-fill, 3rem);
+                grid-auto-rows: 3rem;
+                gap: .3rem;
             }
         }
     }

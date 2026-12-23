@@ -242,7 +242,20 @@
     "popular_all": "All items",
     "categories_label": "Item categories",
     "kicker_trades": "Live",
-    "kicker_popular": "In stock now"
+    "kicker_popular": "In stock now",
+    "hero_lead": "Our Steam trade bots buy, sell and swap Team Fortress 2 items with you around the clock. Pick the items, and the trade offer arrives in seconds.",
+    "status_label": "Trading",
+    "stat_online_now": "{count} on the site now",
+    "popular_empty": "The bots are restocking right now.",
+    "how_kicker": "How it works",
+    "how_1_title": "Sign in through Steam",
+    "how_1": "Add your Steam trade URL once, so the bots know where to send your offer.",
+    "how_2_title": "Pick the items",
+    "how_3_title": "Accept the offer on Steam",
+    "how_3": "A bot sends the trade offer within seconds. Check the items in it, then accept it in Steam.",
+    "catalogue_kicker": "The catalogue",
+    "faq_kicker": "Help",
+    "faq_more_html": "The answers to what traders ask us most. Something else? <a href=\"{url}\">Open a support ticket</a>."
   },
   "filters": {
     "none": "None",
@@ -293,7 +306,13 @@
     "your_order": "Your Trade Order",
     "timeout_title": "You have been timed out!",
     "timeout_text": "Modifying HTML 'data-' attributes is prohibited and will lead to a trade timeout.",
-    "timeout_ends": "Your timeout ends:"
+    "timeout_ends": "Your timeout ends:",
+    "you_give": "You give",
+    "you_get": "You get",
+    "your_inventory": "Your inventory",
+    "bot_stock": "Our bots’ stock",
+    "add_hint": "Click an item in either inventory to add it to the trade. Click it here to take it out.",
+    "signin_hint": "Sign in through Steam to see your inventory and add your items to the trade."
   },
   "js": {
     "common": {
@@ -315,7 +334,7 @@
     },
     "profile": {
       "no_trades_html": "You haven't traded with us yet. <a href=\"{url}\">Start trading</a>",
-      "wishlist_empty_html": "Your wishlist is empty. Open any item and press <b>&#10084; Wishlist</b> to save it here.",
+      "wishlist_empty_html": "Your wishlist is empty. Open any item and press <b>Wishlist</b> to save it here.",
       "no_longer_listed": "No longer listed",
       "remove_from_wishlist": "Remove from wishlist",
       "removed": "Removed",
@@ -466,8 +485,8 @@
     },
     "item": {
       "unusual_effect": "Unusual Effect: {name}",
-      "wishlisted": "✓ Wishlisted",
-      "wishlist": "❤ Wishlist",
+      "wishlisted": "Wishlisted",
+      "wishlist": "Wishlist",
       "wishlist_removed": "Item removed from the wishlist.",
       "wishlist_remove_failed": "Failed to remove the item from the wishlist.",
       "too_many_items": "Too many items",
@@ -781,7 +800,7 @@
   "item": {
     "inactive": "Inactive Item",
     "inactive_hint": "You can only buy this item if stocked.",
-    "wishlist": "❤ Wishlist",
+    "wishlist": "Wishlist",
     "classes": "Classes",
     "killstreak_tier": "Killstreak Tier:",
     "paint": "Paint:",
@@ -821,7 +840,9 @@
     "faq_stock_no": "Not right now. It comes back when someone sells one to our bots.",
     "faq_sold_q": "How often does {name} sell?",
     "faq_sold_a": "Our bots sold {count} in the last 30 days.",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "buy_for": "Buy for",
+    "sell_for": "Sell for"
   },
   "giveaway": {
     "current": "Current giveaway",
@@ -1204,6 +1225,11 @@
       "today_trades": {
         "title": "Latest trades: every trade from today",
         "text": "Latest trades on the home page now lists every trade made today, newest on top, one under the other. Keep pressing Show 5 more to go back through the whole day."
+      },
+      "redesign": {
+        "title": "A redesigned TF2Deal",
+        "text": "Every page has been redrawn around trading. The trade page is one desk now: your items, the trade and our stock side by side, with the price under every item. Item pages show what an item costs and what we pay at a glance, and the item list, the home page and every theme got the same care. Everything works as before.",
+        "button": "Open the trade page"
       }
     }
   },

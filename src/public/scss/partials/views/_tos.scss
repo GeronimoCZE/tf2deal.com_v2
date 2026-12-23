@@ -1,59 +1,43 @@
+// Terms of service and the cookie policy (views/terms_of_service.ejs, views/cookies.ejs): a reading column, the
+// numbered sections in the section heading style, the text at a comfortable measure.
 .tos-ps{
-    max-width: 920px !important;
-    margin: 0 auto;
+    @include ws-container(46rem);
+    padding-top: 2.5rem !important;
+    padding-bottom: 4rem !important;
+    font-size: 1rem;
 
     h1{
         @include page-title;
-        margin: 1.5rem 0 1.5rem 0;
+        margin: 0 0 .75rem 0;
     }
     h2{
         @include section-title;
-        padding: .5rem 0;
-        margin: 0;
+        margin: 0 0 .6rem 0;
+        padding: 0;
     }
-
-    p, li {
-        margin-bottom: 10px;
-        line-height: 1.55;
+    p, li{
+        margin: 0 0 .75rem 0;
         color: var(--ink-2);
+        font-size: 1rem;
+        line-height: 1.7;
     }
-    ul {
-        margin-top: 10px;
-        margin-left: 20px;
-        padding-left: 20px;
+    ul{
+        margin: .5rem 0 .75rem 0;
+        padding-left: 1.25rem;
+        li::marker{ color: var(--ink-3); }
     }
-    .section {
-        margin-bottom: 30px;
-        font-size: 1.05rem;
-        h2{
-            display: block;
-            position: relative;
-            &::after{
-                content: "";
-                position: absolute;
-                display: block;
-                z-index: 1;
-                pointer-events: none;
-                user-select: none;
-                height: 1.2rem;
-                border-radius: 0 0 0 4px;
-                width: .7rem;
-                left: 0rem;
-                top: 3rem;
-                border-bottom: 1px solid var(--line-strong);
-                border-left: 1px solid var(--line-strong);
-                @media screen and (max-width: 980px) {
-                    display: none;
-                }
-            }
-        }
-        p{
-            margin-top: 10px;
-            padding-left: 20px;
-        }
+    .section{
+        margin: 0 0 2.25rem 0;
+        h2{ position: relative; display: block; }
+        p{ margin-top: 0; padding-left: 0; }
     }
     a{
-        display: inline-block;
-        color: var(--violet);
+        display: inline;
+        color: var(--link, var(--violet));
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+        text-underline-offset: .2em;
+        &:hover{ text-decoration-color: currentColor; }
     }
+    strong, b{ color: var(--ink); font-weight: 650; }
 }

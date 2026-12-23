@@ -1,107 +1,116 @@
-/* ---------- the visitor's own looks: Midnight black, White and Nebula (service/season.js THEMES) ---------- */
-// Picked in the theme menu or the settings dialog; they stay the same all year (TF2 events don't change them) and the
-// home page keeps the normal cabin picture. They work like the seasons in _seasons.scss: they swap the colours of
-// _design.scss and leave the layout alone. No aurora, no moving page background (Nebula has a still sky of its own).
+// ============================================================================
+// VISITOR THEMES (service/season.js THEMES; body.theme-*), Workshop redesign 2026-12
+// Picked in the theme menu or the settings dialog; they stay the same all year. Each one is a whole set of the tokens
+// in helpers/_design.scss (page, boxes, item slots, ink, accent, the green button, stock colours, footer), so every
+// component follows without rules of its own; the few rules after the tokens are what a theme does differently.
+// Boxes stay solid in every theme (plain UI): nothing of a picture or sky shows through text.
+// ============================================================================
 
 body.theme-midnight::before, body.theme-white::before{ display: none; }
-body.theme-midnight, body.theme-white{
-    animation: none !important;
-    background-size: auto;
-}
+body.theme-midnight, body.theme-white, body.theme-nebula{ animation: none !important; }
 
 // ========================= MIDNIGHT BLACK =========================
-// A true black page (dark screens, OLED phones) with grey boxes and the logo purple as the only colour.
+// True black for dark rooms and OLED phones: neutral greys without the workshop's warmth, and one accent, the logo's
+// lavender, where the normal look has its lamplight (kickers, the page you're on, picked items, focus).
 body.theme-midnight{
     --ink: #ededf2;
-    --ink-2: rgba(232, 232, 240, 0.78);
-    --ink-3: rgba(232, 232, 240, 0.56);
+    --ink-2: #c4c4cc;
+    --ink-3: #8f8f99;
+    --page: #000000;
+    --page-rgb: 0, 0, 0;
     --tint-rgb: 255, 255, 255;
     --surface: #0d0d10;
-    --surface-2: rgba(255, 255, 255, 0.045);
-    --surface-3: rgba(255, 255, 255, 0.085);
-    --line: rgba(255, 255, 255, 0.07);
+    --surface-2: #16161a;
+    --surface-3: #202026;
+    --line: rgba(255, 255, 255, 0.075);
     --line-strong: rgba(255, 255, 255, 0.18);
-    --tile: #151519;
-    --tile-hover: #1e1e24;
-    --well: #060608;
-    --dialog: #121216;
+    --tile: #141418;
+    --tile-hover: #1d1d23;
+    --well: #050506;
+    --dialog: #111114;
     --scrim: rgba(0, 0, 0, 0.84);
     --brand-muted: #241e3e;
     --brand-muted-hover: #30285a;
-    --green-muted: rgb(30, 100, 43);
-    --season-bar: #000;
-    --nav-card: #0d0d10;
+    --amber: #b8a2ff;
+    --violet: #b8a2ff;
+    --violet-2: #b8a2ff;
+    --link: #b8a2ff;
+    --go: #2a7d3e;
+    --go-hover: #31904a;
+    --green-muted: #1e642b;
+    --stock-yes: #7ccf8e;
+    --danger: #d65a50;
+    --season-bar: #000000;
+    --nav-card: #111114;
+    --foo-bg: #050506;
+    --foo-band: #0b0b0d;
+    --foo-credits: #000000;
     background: #000;
-
-    header .nav-wrapper, #site-nav .nav-wrapper{ background: #000 !important; }
-    footer{ background-color: #070709 !important; }
-    .item__btn, .total-value, a.view-items-btn{
-        --surface-2: #111115;
-        --surface-3: #18181d;
-    }
-    .item__btn.active:hover{ background: rgb(41, 145, 40) !important; }
-    .btn.trade-btn:not(.ready){ background: #0e1a17 !important; }
-    .trade-status.online{ background: #0e1a17 !important; }
-    .trade-status.offline{ background: #1d1214 !important; }
-    .about-ps .info-div{ background: #1a1216; }
-    #user-filters, #site-filters{ background: #19191e !important; } // the toolbars over the trade inventories
 }
 
 // ========================= WHITE =========================
-// A light page for daylight: white boxes on a pale grey page, dark ink, the logo purple for the main actions.
+// Daylight: white boxes on a cool pale page, dark ink, the logo purple as the accent and for links. Item slots are a
+// shade darker than their panel so they still read as slots. The home picture stays a night window (below).
 body.theme-white{
     color-scheme: light;
     --ink: #15172b;
-    --ink-2: rgba(21, 23, 43, 0.8);
-    --ink-3: rgba(21, 23, 43, 0.6);
+    --ink-2: #3f4257;
+    --ink-3: #626579;
+    --page: #eef0f5;
+    --page-rgb: 238, 240, 245;
     --tint-rgb: 79, 53, 229;
     --surface: #ffffff;
-    --surface-2: rgba(79, 53, 229, 0.05);
-    --surface-3: rgba(79, 53, 229, 0.1);
-    --line: rgba(16, 18, 48, 0.09);
+    --surface-2: #f3f3f8;
+    --surface-3: #e9e8f5;
+    --line: rgba(16, 18, 48, 0.1);
     --line-strong: rgba(16, 18, 48, 0.24);
-    --tile: #ffffff;
-    --tile-hover: #f4f2ff;
-    --well: #f0f1f6;
+    --tile: #f2f3f7;
+    --tile-hover: #e8e6fb;
+    --well: #f4f5f9;
     --dialog: #ffffff;
     --scrim: rgba(18, 20, 44, 0.45);
     --brand-muted: #e8e4fc;
     --brand-muted-hover: #dcd5fb;
+    --amber: #5536d6;
     --violet: #5536d6;
     --violet-2: #7a3fd9;
-    --green-muted: #23883a;
-    --link: #3d5fb8;
+    --link: #4429c2;
+    --go: #23883a;
+    --go-hover: #1d7631;
+    --green-muted: #1d7631;
+    --stock-yes: #217a33;
+    --stock-no: #626579;
+    --danger: #b8283a;
     --season-bar: #ffffff;
     --nav-card: #ffffff;
-    --q-decorated: #c4c7d3;                 // the Decorated edge: near white on the dark page, a light grey here
-    background: #eef0f5;
-    color: var(--ink) !important;
-
-    header .nav-wrapper, #site-nav .nav-wrapper{ background: #ffffff !important; color: var(--ink) !important; }
-    footer{ background-color: #ffffff !important; color: var(--ink-2); }
-    .theme-swatch{ border-color: rgba(16, 18, 48, 0.16); }
+    --foo-bg: #ffffff;
+    --foo-band: #f6f7fa;
+    --foo-credits: #eef0f5;
+    --q-decorated: #c4c7d3;                 // the Decorated glow: near white on the dark page, a light grey here
+    --slot: rgba(16, 18, 48, 0.035);        // an item card's picture slot
+    background: var(--page);
+    color: var(--ink);
 }
 
 // ========================= NEBULA =========================
 // A deep-space sky: violet and magenta gas upper left, a blue band across, teal filaments lower right, and stardust.
-// The sky is one still picture fixed behind the page (img/themes/nebula-sky*.webp, painted for this theme: it stays
-// put while the page scrolls over it); js/stardust.js adds a canvas of stars that drift slowly and fade in and out.
-// Readable on purpose: every pixel of the picture is kept under a relative luminance of 0.05, so the lightest text
-// tokens below keep at least 4.5:1 on the open sky, and every box is solid (nothing of the sky shows through text).
-// Each page's content sits on a solid sheet of deep indigo (--sheet, below), so the page stands apart from the gas;
-// the nebula shows around the sheets, behind the home picture and between the sections.
-// Accents: the logo purple for the main buttons (as everywhere), stardust cyan for links and selected states.
+// The sky is one still picture fixed behind the page (img/themes/nebula-sky*.webp, painted for this theme);
+// js/stardust.js adds a canvas of stars that drift slowly and fade in and out. Every pixel of the picture is kept under
+// a relative luminance of 0.05, so the lightest text tokens keep at least 4.5:1 on the open sky. Each page's content
+// sits on a solid sheet of deep indigo (--sheet) so it stands apart from the gas. Accent: stardust cyan.
 body.theme-nebula{
     --ink: #f0eeff;
-    --ink-2: rgba(234, 230, 255, 0.84);
-    --ink-3: rgba(234, 230, 255, 0.72);     // hints stay readable on the brightest gas, not only in the boxes
-    --tint-rgb: 150, 124, 255;
+    --ink-2: #d9d4f5;
+    --ink-3: #b3abdb;                       // hints stay readable on the brightest gas, not only in the boxes
     --sheet: rgb(11, 8, 32);                // the page under the content: as dark as the darkest gas
-    --surface: rgb(20, 16, 52);             // boxes: a step lighter than the sheet, so they stand out on it
-    --surface-2: rgba(150, 124, 255, 0.07);
-    --surface-3: rgba(150, 124, 255, 0.13);
-    --line: rgba(255, 255, 255, 0.08);
-    --line-strong: rgba(255, 255, 255, 0.2);
+    --page: rgb(11, 8, 32);
+    --page-rgb: 11, 8, 32;
+    --tint-rgb: 150, 124, 255;
+    --surface: rgb(20, 16, 52);             // boxes: a step lighter than the sheet
+    --surface-2: rgb(27, 22, 66);
+    --surface-3: rgb(36, 29, 84);
+    --line: rgba(220, 210, 255, 0.09);
+    --line-strong: rgba(220, 210, 255, 0.22);
     --tile: rgb(31, 25, 80);
     --tile-hover: rgb(44, 36, 106);
     --well: rgb(8, 6, 27);
@@ -109,14 +118,29 @@ body.theme-nebula{
     --scrim: rgba(4, 2, 16, 0.84);
     --brand-muted: rgb(46, 32, 104);
     --brand-muted-hover: rgb(63, 44, 132);
-    --violet: #8ad8ff;                      // links, kicker, selected: the teal glow of the gas, as stardust cyan
-    --violet-2: #d8a2ff;                    // small accents (FAQ chevrons, footer headings): orchid
+    --amber: #8ad8ff;
+    --violet: #8ad8ff;
+    --violet-2: #d8a2ff;
     --link: #8ad8ff;
+    --go: #2a7d3e;
+    --go-hover: #31904a;
     --green-muted: rgb(30, 100, 43);
+    --stock-yes: #8fd36c;
+    --danger: #ff8a9a;
     --season-bar: rgb(10, 7, 30);
-    --nav-card: linear-gradient(180deg, rgb(24, 17, 60) 0%, rgb(12, 9, 34) 100%);
+    --nav-card: rgb(19, 14, 52);
+    --foo-bg: rgb(8, 6, 24);
+    --foo-band: rgb(13, 10, 36);
+    --foo-credits: rgb(5, 4, 16);
+    // quality names: lighter, to read on the deep indigo (Unusual purple and Vintage blue most of all)
+    --qn-genuine: #8fd6a0;
+    --qn-vintage: #a9c0f2;
+    --qn-unusual: #d2abf2;
+    --qn-unique: #ffd84a;
+    --qn-strange: #f3a677;
+    --qn-collectors: #f58c8c;
+    --qn-valve: #f08bd2;
     background: #070419;                    // under the picture: the overscroll, and before the picture has loaded
-    animation: none !important;
     background-size: auto;
 
     // the sky (the aurora's element): fixed, as tall as the screen with a phone's address bar hidden, so it never jumps
@@ -135,77 +159,31 @@ body.theme-nebula{
         animation: none;
     }
 
-    header .nav-wrapper, #site-nav .nav-wrapper{ background: var(--season-bar) !important; }
-    footer{ background-color: rgb(8, 6, 24) !important; }
-    .nav-signin, .login-request a[href="/auth/steam"]{ background: var(--brand-muted) !important; }
-    // tinted boxes that sit right on the sky (not in a panel): the same tints, solid
-    .item__btn, .total-value, a.view-items-btn{
-        --surface-2: rgb(24, 19, 62);
-        --surface-3: rgb(34, 27, 82);
-    }
-    .item__btn.active:hover{ background: rgb(41, 145, 40) !important; }
-    .btn.trade-btn:not(.ready){ background: rgb(14, 34, 50) !important; }
-    .trade-status.online{ background: rgb(14, 34, 50) !important; }
-    .trade-status.offline{ background: rgb(40, 20, 52) !important; }
-    .about-ps .info-div{ background: rgb(52, 22, 52); }
     // the page sheet: one solid, rounded sheet under each page's content, a little in from the screen's edges.
-    // Not under the home picture (the first section stays open sky), and not on the profile pages, which are one box
-    // already. border-box (beats the page-wide `*{box-sizing: unset !important}`): the sheet's
-    // padding stays inside the section's own width.
-    main .page-section:not(.home-ps-1):not(.profile-ps){
-        box-sizing: border-box !important;
+    // Not under the home picture (it stays open sky) and not on the profile pages, which are one box already.
+    main .page-section:not(.home-ps-1):not(.profile-ps), main.ws-home > .ws-section{
         width: calc(100% - 2rem);
-        margin-top: 1rem;
-        margin-bottom: 1.5rem;
-        padding: 2rem 2rem 2.25rem 2rem !important;
+        margin-top: 1rem !important;
+        margin-bottom: 1.5rem !important;
+        padding-top: 2rem !important;
+        padding-bottom: 2.25rem !important;
         background: var(--sheet);
         border-radius: 1.25rem;
         @media screen and (max-width: 677px){
             width: calc(100% - 1rem);
-            margin-top: .75rem;
-            margin-bottom: 1rem;
-            padding: 1.5rem 1rem 1.75rem 1rem !important;
+            margin-top: .75rem !important;
+            margin-bottom: 1rem !important;
+            padding-top: 1.5rem !important;
+            padding-bottom: 1.75rem !important;
             border-radius: 1rem;
         }
     }
-    // the end of the home page: the FAQ and the last call to trade in the middle of their sheet (no snowy tree and
-    // no snow ground under it: the sheet is the ground)
-    main .page-section.home-ps-3{ margin-top: 2rem !important; }
-    .home-ps-3{
-        .images{ display: none !important; }
-        .text-area{ width: 100%; max-width: 820px; margin: 0 auto; padding-bottom: 0; }
-    }
+    // the item list's toolbar sticks on the sheet's colour
+    .items-ps .filter-bar{ background: var(--sheet); }
     main .page-section.ticket-ps{ max-width: 44rem; } // the support form: a sheet as wide as the form
-    // the 404 and error pages: a small sheet that fits the message (the page's inline margins are for the open page)
-    main .page-section.e404{ max-width: 36rem; }
+    main .page-section.e404{ max-width: 36rem; }      // the 404 and error pages: a small sheet that fits the message
     .e404 .e404-text{ margin: 0 auto !important; padding: 0 !important; }
 }
-// Nebula: the texts drawn in a fixed grey, purple or quality colour that is too dim on the sky or the deep boxes
-// (measured against the pixels behind them: every text keeps at least 4.5:1, big text 3:1)
-body.theme-nebula{
-    .item-page{
-        .navigation{
-            a, .spoiler{ opacity: .72; }
-            .current-item{ opacity: 1; a{ opacity: .9; } } // "you are here" in the breadcrumb: brighter, not dimmer
-        }
-        // quality names in their colour, lightened enough to read on the sky (Unusual purple, Vintage blue, ...)
-        .desc .val[class*="q-"]{ color: color-mix(in srgb, var(--qual_col) 62%, #fff) !important; }
-        .desc .val.q-6{ color: #ffd84a !important; }
-        #wishlist-btn{ background: rgb(24, 19, 62) !important; &:hover{ background: rgb(34, 27, 82) !important; } } // solid: it lies over the item's picture
-    }
-    // quality names in the filters (coloured by the page itself): lighter here; Collector's red needs a little more
-    .fd-value[style*="color"], .filter-value[style*="color"]{ filter: brightness(1.45); }
-    .fd-value[style*="#AA0000"], .filter-value[style*="#AA0000"]{ filter: brightness(1.6); }
-    .stock.no, .stock.no span{ color: #ff9fae !important; }
-    .stock.yes, .stock.yes span, .item-data .stock:not(.no){ color: #8fd36c !important; }
-    // the settings dialog keeps the theme's deep indigo (the page-wide dialog rule paints every dialog near black)
-    dialog.site-settings{ background: var(--dialog) !important; &::backdrop{ background: var(--scrim); } }
-    .btn.clear-btn{ opacity: .9 !important; }
-    .page-section > p.updated, .tos-ps .updated{ color: var(--ink-3) !important; }
-    footer .copyrights span.text-block span a{ color: var(--violet) !important; &:hover{ color: #c4ecff !important; } }
-    .iziToast > .iziToast-body .iziToast-message{ color: rgba(0, 0, 0, 0.78); } // the pop-up messages (light boxes, dark text)
-}
-
 // phones and tall windows: the same sky painted upright (violet on top, blue in the middle, teal at the bottom)
 @media (max-aspect-ratio: 4/5){
     body.theme-nebula::before{ background-image: url("/img/themes/nebula-sky-tall.webp"); }
@@ -216,8 +194,7 @@ canvas.stardust{
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh;
-    height: 100lvh;
+    height: 100%;
     z-index: -1;
     pointer-events: none;
 }
@@ -226,7 +203,7 @@ canvas.stardust{
 .theme-swatch{
     &.theme-midnight{
         background: var(--sheen),
-            radial-gradient(circle at 70% 30%, rgba(184, 142, 247, 0.75), rgba(184, 142, 247, 0.12) 22%, rgba(184, 142, 247, 0) 40%),
+            radial-gradient(circle at 70% 30%, rgba(184, 162, 255, 0.8), rgba(184, 162, 255, 0.12) 22%, rgba(184, 162, 255, 0) 40%),
             linear-gradient(160deg, rgb(30, 30, 36), rgb(0, 0, 0) 60%);
     }
     &.theme-white{
@@ -245,88 +222,44 @@ canvas.stardust{
     }
 }
 
-// ---------- White: the parts that have their own light-on-dark colours ----------
-// (most of the site follows the tokens above; these were written for the dark page and get dark ink here)
+// ---------- White: the parts that stay dark, and the few light-on-dark leftovers ----------
 body.theme-white{
-    // the home picture stays a night scene: its section is a dark window with the normal look's (Lamplight's) colours
-    // inside (partials/_lamplight.scss)
+    // the home picture stays a night scene: its section is a dark window with the normal look's colours inside
     .home-ps-1{
         color-scheme: dark;
-        --ink: #f6efe6;
-        --ink-2: #d8cdc4;
-        --ink-3: #a99cae;
-        --tint-rgb: 190, 160, 255;
-        --surface: #211a2b;
-        --surface-2: #2c2238;
-        --surface-3: #3a2d49;
-        --line: rgba(246, 236, 255, 0.07);
-        --line-strong: rgba(246, 236, 255, 0.18);
-        --violet: #c3b0ff;
+        --ink: #f4eee5;
+        --ink-2: #cbc2b5;
+        --ink-3: #9e9586;
+        --page: #131210;
+        --page-rgb: 19, 18, 16;
+        --tint-rgb: 255, 214, 160;
+        --surface: #1b1a17;
+        --surface-2: #24221e;
+        --surface-3: #2d2a25;
+        --line: rgba(255, 236, 210, 0.08);
+        --line-strong: rgba(255, 236, 210, 0.17);
         --amber: #ffb547;
-        --brand-muted: #3b2f5c;
-        --brand-muted-hover: #4a3a72;
-        a.view-items-btn{ --surface-2: #261e31; --surface-3: #31263e; }
-        .trade-status.online{ background: #1d2a26 !important; }
-        .trade-status.offline{ background: #2e1a24 !important; }
-        background: #140e1b;
+        --violet: #f2c27a;
+        --link: #f2c27a;
+        --stock-yes: #7ccf8e;
+        --danger: #d0574a;
+        background: var(--page);
         color: var(--ink);
-        border-radius: var(--r-lg);
         overflow: hidden;
-        margin-top: .75rem !important;
-        padding-bottom: 1rem !important;
-        @media screen and (max-width: 760px){
-            margin-left: .6rem !important;
-            margin-right: .6rem !important;
-        }
     }
-
-    // menu bar
-    #site-nav{
-        .nav-links .link, .nav-links .community-label{ color: var(--ink-2) !important; }
-        .nav-links .link:hover, .nav-links .link:hover .community-label{ color: var(--ink) !important; }
-        .nav-links .link.active, .nav-links .link.active .community-label{ color: var(--violet) !important; }
-        .hamburger span{ background: var(--ink) !important; }
-        .lang-option.active, .theme-option.active,
-        .bottom-nav-items .dropdown-container > .dropdown .lang-option.active,
-        .bottom-nav-items .dropdown-container > .dropdown .theme-option.active{ background: var(--brand-muted) !important; color: var(--ink) !important; }
+    // the logo's "td" stays white on its violet square; the word goes dark
+    .theme-swatch{ border-color: rgba(16, 18, 48, 0.16); }
+    // the settings dialog (the page-wide dialog rule paints every dialog near black)
+    dialog.site-settings{ background: var(--dialog) !important; color: var(--ink); &::backdrop{ background: var(--scrim); } }
+    // the item tooltip stays a dark card (its quality colours are made for it)
+    .item-tooltip{
+        --ink: #ececf6;
+        --ink-2: rgba(226, 226, 244, 0.78);
+        --ink-3: rgba(226, 226, 244, 0.55);
+        --line: rgba(255, 255, 255, 0.07);
+        --qn-normal: #c9c9c9; --qn-genuine: #6fbf7f; --qn-vintage: #7f9fd6; --qn-unusual: #b77fe0; --qn-unique: #f2d24b;
+        --qn-community: #8cc96a; --qn-valve: #e062bd; --qn-strange: #e8834b; --qn-haunted: #38f3ab; --qn-collectors: #e05555; --qn-decorated: #f2f2f2;
     }
-    .trade-status-bar{
-        color: var(--ink-2) !important;
-        a{ color: var(--ink) !important; &:hover{ color: var(--violet) !important; } }
-        &.login{ color: #8c2219 !important; background: rgba(163, 58, 51, 0.12) !important; }
-    }
-
-    // item tiles (/items, item page, trade)
-    .item_card{
-        color: var(--ink-2) !important;
-        .item-name{ color: var(--ink-2) !important; }
-        .price{ color: var(--ink) !important; }
-        span.ks{ color: var(--ink-3) !important; }
-    }
-    .stock.no, .stock.no span{ color: #b8283a !important; }
-    .stock.yes, .stock.yes span, .item-data .stock:not(.no){ color: #2c7a1d !important; }
-    .filter-name > span, .filter-btn{ color: var(--ink-2) !important; }
-
-    // item page
-    .item-page{
-        .navigation a, .navigation .spoiler, .current-item a{ color: var(--ink-3) !important; }
-        .current-item a{ color: var(--ink) !important; }
-        .desc .name{ color: var(--ink-3) !important; }
-        .desc .val{ color: var(--ink-2) !important; }
-        // quality names in their colour, darkened enough to read on white
-        .desc .val[class*="q-"]{ color: color-mix(in srgb, var(--qual_col) 62%, #000) !important; }
-        .desc .val.q-15, .desc .val.q-0{ color: var(--ink) !important; }
-        .desc.effect .val{ color: #8a6d00 !important; }
-    }
-    .collection-row{
-        &.g-civilian .collection-grade{ color: #5d6f86; }
-        &.g-freelance .collection-grade{ color: #2f6cb3; }
-        &.g-mercenary .collection-grade{ color: #2f4ee0; }
-        &.g-commando .collection-grade{ color: #6a2fe0; }
-        &.g-assassin .collection-grade{ color: #a01cb3; }
-        &.g-elite .collection-grade{ color: #c0302f; }
-    }
-
     // the rating stars after a trade: grey until picked (the pale stars of the dark look vanish on white)
     .modal_overlay .rating-stars{
         .rate-star{ color: rgba(21, 23, 43, 0.2); }
@@ -334,41 +267,20 @@ body.theme-white{
         &:hover .rate-star{ color: rgba(21, 23, 43, 0.2); }
         .rate-star:hover, .rate-star:hover ~ .rate-star{ color: #f5b400; }
     }
-
-    // trade page
-    .no-items, .inventory-message{ color: var(--ink-3) !important; }
-    .key-section .amount, .ref-section .amount{ color: var(--ink) !important; }
-    .item__btn, .total-value{ --surface-2: #f5f4fc; --surface-3: #eeecfb; }
-    .btn.trade-btn:not(.ready){ color: #4f8a59 !important; background: #e3f0e5 !important; }
-
-    // the settings dialog (the page-wide dialog rule paints every dialog near black)
-    dialog.site-settings{ background: var(--dialog) !important; color: var(--ink); &::backdrop{ background: var(--scrim); } }
-    // quality names written in their colour by the page itself (filters on /items and the trade page): darker here
-    .fd-value[style*="color"], .filter-value[style*="color"]{ filter: brightness(0.56) saturate(1.3); }
-    // the item tooltip stays a dark card (its quality colours are made for it)
-    .item-tooltip{
-        --ink: #ececf6;
-        --ink-2: rgba(226, 226, 244, 0.78);
-        --ink-3: rgba(226, 226, 244, 0.55);
-        --line: rgba(255, 255, 255, 0.07);
+    .collection-row{
+        &.g-civilian{ --grade-text: #5d6f86; }
+        &.g-freelance{ --grade-text: #2f6cb3; }
+        &.g-mercenary{ --grade-text: #2f4ee0; }
+        &.g-commando{ --grade-text: #6a2fe0; }
+        &.g-assassin{ --grade-text: #a01cb3; }
+        &.g-elite{ --grade-text: #c0302f; }
     }
-
-    // home sections, about, error pages, footer
-    .home-ps-3 .images .snow-bottom{ background: #dde1eb; } // the snow under the tree: a shade darker than the page
-    .promo-skins{ --accent: #c2561c !important; }
-    .promo-unusuals{ --accent: #5b3fd6 !important; }
-    .promo-tools{ --accent: #8a6f00 !important; }
-    .e404-text .e404-heading{ color: #a77f00 !important; }
-    .about-ps .info-div, .info-div{
-        color: #8c2219 !important;
-        background: #fbe4e2 !important;
-        strong{ color: inherit !important; }
-    }
-    .page-section > p.updated{ color: var(--ink-3) !important; }
-    .cookie-table .row.head{ background: var(--brand-muted) !important; color: var(--ink) !important; }
-    footer{
-        .copyrights{ color: var(--ink-3) !important; &::after{ background: #f6f7fa !important; } }
-        .text-block span, .creator-credit, .creator-credit a{ color: var(--ink-3) !important; }
-        .text-block span a{ color: var(--violet) !important; }
-    }
+    .e404-text .e404-heading{ color: #5536d6 !important; }
+    // item pictures sit on light slots: the dark price strip of the dark looks becomes a pale one
+    .tile-price, .item .pure-count{ background: rgba(16, 18, 48, 0.06) !important; }
+    .item .stack-count{ background: rgba(21, 23, 43, 0.72); color: #fff; }
+    // toasts: a white card, so the icons and the close button keep their own dark drawing
+    .iziToast > .iziToast-body .iziToast-icon{ filter: opacity(.75); }
+    .iziToast > .iziToast-close{ filter: opacity(.6); }
+    .iziToast.iziToast-color-red .iziToast-title{ color: var(--danger) !important; }
 }

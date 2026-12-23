@@ -10,19 +10,23 @@
 
             <main>
                 <h1 class="sr-only"><%= __('trade.h1') %></h1>
-                <div class="page-section index-ps">
+                <%# The trade desk: the visitor's inventory on the left, the trade slip in the middle (what they give, what they
+                    get, the trade button), the bots' stock on the right. Under 900px one inventory at a time (the switch
+                    below the slip) and the trade button in a bar along the bottom of the screen. %>
+                <div class="page-section index-ps ws-trade" data-show="<%= user ? 'user' : 'site' %>">
 
                     <%- include('./partials/item_tooltip.ejs') %>
 
                     <% if(trade?.id) { %>
                         <%- trade?.id %>
                     <% } %>
-                    <div class="widget-wrapper">
+                    <div class="widget-wrapper" aria-label="<%= __('trade.your_order') %>" role="region">
                         <div class="items-in-trade">
                             <div class="items user-items" id="user-grid">
                                 <span class="no-items"><%= __('trade.no_items_user') %></span>
                             </div>
                             <div class="status-bar">
+                                <span class="slip-label"><%= __('trade.you_give') %></span>
                                 <div class="total-value">
                                     <div class="key-section">
                                         <div class="amount" id="user-key-total">0</div>
@@ -55,10 +59,16 @@
                                 <i class="icon icon-trash-can3"></i>
                                 <span class="trade-btn-span"><%= __('trade.remove_items') %></span>
                             </div>
+                            <%# phones: the bar along the bottom repeats the two totals next to the trade button (filled in below) %>
+                            <div class="dock-sum" aria-hidden="true">
+                                <span><small><%= __('trade.you_give') %></small><b data-sum="user"></b></span>
+                                <span><small><%= __('trade.you_get') %></small><b data-sum="site"></b></span>
+                            </div>
                         </div>
                         <div class="items-in-trade site">
                             <div class="status-bar">
-                                <div class="bots">&#9888; <%= __('trade.multiple_bots') %> </div>
+                                <span class="slip-label"><%= __('trade.you_get') %></span>
+                                <div class="bots"><%= __('trade.multiple_bots') %></div>
 
                                 <div class="total-value">
                                     <div class="key-section">
@@ -75,10 +85,17 @@
                                 <span class="no-items"><%= __('trade.no_items_site') %></span>
                             </div>
                         </div>
+                        <%# why the trade can't be sent yet, e.g. a half scrap left over (js/plugins/trade.js -> set_trade_note) %>
+                        <p class="trade-note" id="trade-note" role="status"></p>
+                        <p class="slip-hint"><%= __('trade.add_hint') %></p>
                     </div>
-                    <%# why the trade can't be sent yet, e.g. a half scrap left over (js/plugins/trade.js -> set_trade_note) %>
-                    <p class="trade-note" id="trade-note" role="status"></p>
-                    <div class="trade-inv-window user-window">
+                    <%# phones and small tablets: which inventory is on the screen %>
+                    <div class="inv-switch" role="tablist" aria-label="<%= __('trade.h1') %>">
+                        <button type="button" role="tab" data-show="user" id="inv-tab-user" aria-controls="inv-user" aria-selected="<%= user ? 'true' : 'false' %>"><%= __('trade.your_inventory') %></button>
+                        <button type="button" role="tab" data-show="site" id="inv-tab-site" aria-controls="inv-site" aria-selected="<%= user ? 'false' : 'true' %>"><%= __('trade.bot_stock') %></button>
+                    </div>
+                    <div class="trade-inv-window user-window" id="inv-user" role="region" aria-labelledby="inv-title-user">
+                        <h2 class="inv-title" id="inv-title-user"><%= __('trade.your_inventory') %></h2>
                         <div class="filters" id="user-filters">
                             <div class="filter-btn" id="filter-btn-user"><span class="icon icon-arrow_down"></span> <%= __('filters.filters') %></div>
                             <div class="filter-box hidden">
@@ -90,14 +107,14 @@
                                     <div class="filter-value"></div>
                                     <div class="filter-dropdown">
                                         <div class="fd-value none" data-value="None"><span class="icon icon-close"></span> <%= __('filters.none') %></div>
-                                        <div class="fd-value" data-value="Unique" style="color: #FFD700 !important;">Unique</div>
-                                        <div class="fd-value" data-value="Strange" style="color: #CF6A32 !important;">Strange</div>
-                                        <div class="fd-value" data-value="Unusual" style="color: #8650AC !important;">Unusual</div>
-                                        <div class="fd-value" data-value="Vintage" style="color: #476291 !important;">Vintage</div>
-                                        <div class="fd-value" data-value="Genuine" style="color: #4D7455 !important;">Genuine</div>
-                                        <div class="fd-value" data-value="Haunted" style="color: #38F3AB !important;">Haunted</div>
-                                        <div class="fd-value" data-value="Collector's" style="color: #AA0000 !important;">Collector's</div>
-                                        <div class="fd-value" data-value="Decorated" style="color: #FAFAFA !important;">Decorated</div>
+                                        <div class="fd-value" data-value="Unique" style="color: var(--qn-unique) !important;">Unique</div>
+                                        <div class="fd-value" data-value="Strange" style="color: var(--qn-strange) !important;">Strange</div>
+                                        <div class="fd-value" data-value="Unusual" style="color: var(--qn-unusual) !important;">Unusual</div>
+                                        <div class="fd-value" data-value="Vintage" style="color: var(--qn-vintage) !important;">Vintage</div>
+                                        <div class="fd-value" data-value="Genuine" style="color: var(--qn-genuine) !important;">Genuine</div>
+                                        <div class="fd-value" data-value="Haunted" style="color: var(--qn-haunted) !important;">Haunted</div>
+                                        <div class="fd-value" data-value="Collector's" style="color: var(--qn-collectors) !important;">Collector's</div>
+                                        <div class="fd-value" data-value="Decorated" style="color: var(--qn-decorated) !important;">Decorated</div>
                                     </div>
                                 </div>
                                 <div class="filter" filter="type" value="none">
@@ -196,33 +213,16 @@
                                 <div class="item-grid" id="user-item-grid">
                                     <!-- load items here -->
                                 </div>
-                                <script type="application/javascript">
-                                    /* make inv fetch client sided! => send data to server => process => render */
-                                    /* deploy cors-anywhere server */
-        
-                                    let user_inv_anim = document.querySelector('body > main > div > div.trade-inv-window.user-window > div.items > div.loading-items.user-el');
-        
-                                    $('#reload-btn').click(function(){
-                                        $(this).toggleClass('animate')
-                                        user_inv_anim.classList.toggle('hidden')
-                                        setTimeout(function(){
-                                            $('#reload-btn').toggleClass('animate')
-                                            user_inv_anim.classList.toggle('hidden')
-                                        }, 5000)
-                                    })
-                                </script>
                             <% } else { %>
-                                <%- include('./partials/login_btn.ejs') %>
-                                <style>
-                                    .user-window .items{
-                                        align-items: center !important;
-                                        justify-content: center !important;
-                                    }
-                                </style>
+                                <div class="inventory-signin">
+                                    <p><%= __('trade.signin_hint') %></p>
+                                    <%- include('./partials/login_btn.ejs') %>
+                                </div>
                             <% } %>
                         </div>
                     </div>
-                    <div class="trade-inv-window site-window">
+                    <div class="trade-inv-window site-window" id="inv-site" role="region" aria-labelledby="inv-title-site">
+                        <h2 class="inv-title" id="inv-title-site"><%= __('trade.bot_stock') %></h2>
                         <div class="filters" id="site-filters">
                             <div class="filter-btn" id="filter-btn-site"><span class="icon icon-arrow_down"></span> <%= __('filters.filters') %></div>
                             <div class="filter-box hidden">
@@ -234,14 +234,14 @@
                                     <div class="filter-value"></div>
                                     <div class="filter-dropdown">
                                         <div class="fd-value none" data-value="None"><span class="icon icon-close"></span> <%= __('filters.none') %></div>
-                                        <div class="fd-value" data-value="Unique" style="color: #FFD700 !important;">Unique</div>
-                                        <div class="fd-value" data-value="Strange" style="color: #CF6A32 !important;">Strange</div>
-                                        <div class="fd-value" data-value="Unusual" style="color: #8650AC !important;">Unusual</div>
-                                        <div class="fd-value" data-value="Vintage" style="color: #476291 !important;">Vintage</div>
-                                        <div class="fd-value" data-value="Genuine" style="color: #4D7455 !important;">Genuine</div>
-                                        <div class="fd-value" data-value="Haunted" style="color: #38F3AB !important;">Haunted</div>
-                                        <div class="fd-value" data-value="Collector's" style="color: #AA0000 !important;">Collector's</div>
-                                        <div class="fd-value" data-value="Decorated" style="color: #FAFAFA !important;">Decorated</div>
+                                        <div class="fd-value" data-value="Unique" style="color: var(--qn-unique) !important;">Unique</div>
+                                        <div class="fd-value" data-value="Strange" style="color: var(--qn-strange) !important;">Strange</div>
+                                        <div class="fd-value" data-value="Unusual" style="color: var(--qn-unusual) !important;">Unusual</div>
+                                        <div class="fd-value" data-value="Vintage" style="color: var(--qn-vintage) !important;">Vintage</div>
+                                        <div class="fd-value" data-value="Genuine" style="color: var(--qn-genuine) !important;">Genuine</div>
+                                        <div class="fd-value" data-value="Haunted" style="color: var(--qn-haunted) !important;">Haunted</div>
+                                        <div class="fd-value" data-value="Collector's" style="color: var(--qn-collectors) !important;">Collector's</div>
+                                        <div class="fd-value" data-value="Decorated" style="color: var(--qn-decorated) !important;">Decorated</div>
                                     </div>
                                 </div>
                                 <div class="filter" filter="type" value="none">
@@ -379,6 +379,44 @@
                     btn.classList.toggle('active')
                 })
             })
+
+            // phones and small tablets: one inventory at a time, picked with the switch under the trade slip
+            ;(() => {
+                const desk = document.querySelector('.ws-trade')
+                const tabs = desk?.querySelectorAll('.inv-switch [role="tab"]') || []
+                const show = (which, focus) => {
+                    desk.dataset.show = which
+                    tabs.forEach((tab) => {
+                        const on = tab.dataset.show == which
+                        tab.setAttribute('aria-selected', on ? 'true' : 'false')
+                        tab.tabIndex = on ? 0 : -1
+                        if (on && focus) tab.focus()
+                    })
+                }
+                tabs.forEach((tab) => {
+                    tab.addEventListener('click', () => show(tab.dataset.show))
+                    tab.addEventListener('keydown', (e) => {
+                        if (e.key != 'ArrowLeft' && e.key != 'ArrowRight') return
+                        e.preventDefault()
+                        show(tab.dataset.show == 'user' ? 'site' : 'user', true)
+                    })
+                })
+                if (desk) show(desk.dataset.show)
+
+                // the bar along the bottom of a phone screen repeats what each side is worth: "1 key 3.33 ref"
+                const sum = (side) => {
+                    const keys = Number(document.getElementById(side + '-key-total')?.textContent) || 0
+                    const ref = document.getElementById(side + '-ref-total')?.textContent?.trim() || '0.00'
+                    return (keys > 0 ? keys + ' ' + (keys == 1 ? 'key' : 'keys') + ' ' : '') + ref + ' ref'
+                }
+                const fill = () => document.querySelectorAll('.dock-sum [data-sum]').forEach((el) => { el.textContent = sum(el.dataset.sum) })
+                const watch = new MutationObserver(fill)
+                ;['user-key-total', 'user-ref-total', 'site-key-total', 'site-ref-total'].forEach((id) => {
+                    const el = document.getElementById(id)
+                    if (el) watch.observe(el, { childList: true, characterData: true, subtree: true })
+                })
+                fill()
+            })()
         </script>
         
         <%- include('./partials/footer.ejs') %>

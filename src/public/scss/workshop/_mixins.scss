@@ -1,0 +1,303 @@
+// Workshop redesign (2026-12): the shared building blocks. Imported right after helpers/_design.scss, so the older page
+// partials can use them in place of their own one-off rules.
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The item card: one item of the catalogue (/items, the home page's shelf, similar items, the wishlist).
+// A square slot with the picture and the quality glow (TF2's backpack tints a slot by its quality), the name in the
+// quality colour under it, then the stock and the price on one line, the price in tabular figures so prices line up
+// from card to card. The markup puts the name first (items.ejs, items.js, home.ejs), the card shows the picture first.
+// ---------------------------------------------------------------------------------------------------------------------
+@mixin ws-card($pad: .75rem) {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    box-sizing: border-box !important;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    padding: $pad $pad calc(#{$pad} - .05rem) $pad !important;
+    background: var(--tile);
+    border: 1px solid transparent !important;
+    border-radius: var(--r-lg) !important;
+    color: var(--ink-2) !important;
+    text-decoration: none !important;
+    isolation: isolate;
+    transition: background var(--t) var(--ease), border-color var(--t) var(--ease) !important;
+    &::before{ display: none !important; } // the glow is the picture's own background (below)
+    &:hover, &:focus-visible, &:target{
+        background: var(--tile-hover);
+        border-color: var(--line-strong) !important;
+        img.item-image, > img:first-of-type{ --glow: var(--q-glow-hover); }
+    }
+    &:focus-visible{ outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    // the slot: a square, the picture inside it at a steady size, the quality glow (or the unusual effect) behind it
+    img.item-image, > img:not(.kit-pic){
+        --glow: var(--q-glow);
+        order: 1;
+        display: block !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        height: auto !important;
+        max-width: none !important;
+        max-height: none !important;
+        aspect-ratio: 1 / 1;
+        margin: 0 !important;
+        padding: 12%;
+        object-fit: contain;
+        border-radius: var(--r-md);
+        background-color: var(--slot, rgba(0, 0, 0, 0.16));
+        background-image: radial-gradient(closest-side, color-mix(in srgb, var(--q, transparent) calc(var(--glow) * var(--q-weight, 1)), transparent), transparent);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        transform: none !important;
+        transition: background-image var(--t) var(--ease);
+    }
+    // a Kit Fabricator: the Kit it makes, small in the bottom left corner of the slot
+    img.kit-pic{
+        order: 1;
+        position: relative !important;
+        align-self: flex-start;
+        z-index: 1;
+        width: 28% !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+        margin: -30% 0 2% 4% !important;
+        transform: none !important;
+    }
+    .item-name, .name{
+        order: 2;
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+        width: auto !important;
+        height: 2.5em !important;
+        margin: .6rem 0 0 0 !important;
+        padding: 0 !important;
+        font-size: .875rem !important;
+        font-weight: 600;
+        line-height: 1.25 !important;
+        text-align: left !important;
+        overflow-wrap: anywhere;
+        color: var(--q-name, var(--ink)) !important;
+    }
+    span.ks{ display: none !important; } // the tier is in the name
+    .item-data{
+        order: 3;
+        display: flex !important;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .5rem;
+        width: auto !important;
+        height: auto !important;
+        margin: .55rem 0 0 0 !important;
+        padding: .5rem 0 0 0 !important;
+        border-top: 1px solid var(--line);
+        .stock{
+            display: block !important;
+            order: 2;
+            width: auto !important;
+            height: auto !important;
+            flex: none;
+            font-size: .75rem !important;
+            line-height: 1.3 !important;
+            text-align: right !important;
+            white-space: nowrap;
+            @include figures;
+            color: var(--stock-yes) !important;
+            &.no{ color: var(--stock-no) !important; }
+        }
+        .price{
+            display: block !important;
+            order: 1;
+            width: auto !important;
+            height: auto !important;
+            min-width: 0;
+            font-size: .9375rem !important;
+            font-weight: 700;
+            line-height: 1.3 !important;
+            letter-spacing: 0 !important;
+            text-align: left !important;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            @include figures;
+            color: var(--ink) !important;
+        }
+    }
+    // items the bots don't have right now: still there to look at, a little quieter
+    &.s_false{ opacity: 1 !important; img.item-image{ filter: saturate(.85); } }
+    // a narrow card (phones, the swipe shelf): the stock goes under the price, so the price is never cut
+    container-type: inline-size;
+    @container (max-width: 10.5rem){
+        .item-data{
+            flex-direction: column;
+            align-items: flex-start;
+            gap: .1rem;
+            .stock{ order: 2; text-align: left !important; }
+        }
+    }
+}
+
+// a grid of cards that fills the row: as many columns of at least $min as fit
+@mixin ws-card-grid($min: 10.5rem, $gap: .75rem) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(min(#{$min}, 100%), 1fr)) !important;
+    grid-auto-rows: auto !important;
+    gap: $gap !important;
+    justify-content: stretch !important;
+}
+
+// a quiet chip: filters, categories, tags
+@mixin ws-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 2.125rem;
+    padding: .3rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: transparent;
+    color: var(--ink-2);
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--t) var(--ease), border-color var(--t) var(--ease), color var(--t) var(--ease);
+    &:hover{ background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
+    &:focus-visible{ outline: 2px solid var(--amber); outline-offset: 2px; }
+}
+
+// the page's column: centred, as wide as $max, with the page gutter on both sides
+@mixin ws-container($max: var(--content)) {
+    box-sizing: border-box !important;
+    width: 100%;
+    max-width: calc(#{$max} + 2 * var(--gutter)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: var(--gutter) !important;
+    padding-right: var(--gutter) !important;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The item tile: one slot of an inventory (the trade page, trade records, the item page's lists). A square in the
+// tile colour with the quality glow behind the picture (partials/_quality.scss), a count in the bottom right corner
+// when it stands for more than one copy (or for an amount of keys or metal), marks in the top left (_tile_marks.scss).
+// The tile's size comes from its grid.
+// ---------------------------------------------------------------------------------------------------------------------
+%item-tile{
+    display: block;
+    position: relative;
+    box-sizing: border-box !important;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--tile);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), opacity var(--t) var(--ease);
+    &:hover{
+        background-color: var(--tile-hover);
+        border-color: var(--line-strong);
+    }
+    &:focus-visible{ outline: 2px solid var(--amber); outline-offset: 1px; }
+    *{ pointer-events: none; }
+    img{
+        position: absolute;
+        display: block;
+        inset: 11%;
+        width: 78%;
+        height: 78%;
+        margin: 0;
+        object-fit: contain;
+    }
+    .stack-count, .pure-count{
+        position: absolute;
+        right: 3px;
+        bottom: 3px;
+        left: auto;
+        min-width: 1.05rem;
+        box-sizing: border-box !important;
+        padding: 2px 4px;
+        border: none;
+        border-radius: var(--r-xs);
+        background: rgba(10, 9, 8, 0.78);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: .6875rem !important;
+        font-weight: 700;
+        line-height: 1.1;
+        text-align: center;
+        @include figures;
+    }
+}
+
+// Inventory tiles with the price under the picture (js/plugins/trade.js tile_price): the trade page's inventories and
+// slip, and the item page's Buy / Sell grid. Needs --price-strip on an ancestor. "In the trade" differs per page.
+@keyframes wsSpin{ to{ transform: rotate(360deg); } }
+@mixin ws-inv-tiles{
+    .item, .pure{
+        @extend %item-tile;
+        height: auto;
+        aspect-ratio: 1 / 1.24;
+        cursor: pointer;
+        img{
+            inset: 7% 12% auto 12%;
+            width: 76%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+        }
+        // the price, or the amount of keys / metal
+        .tile-price, .pure-count{
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            top: auto;
+            display: block;
+            min-width: 0;
+            height: var(--price-strip, 1.2rem);
+            padding: 0 3px;
+            border-radius: 0 0 var(--r-sm) var(--r-sm);
+            background: rgba(0, 0, 0, .22);
+            color: var(--ink-2);
+            font-family: var(--font-body);
+            font-size: .6875rem !important;
+            font-weight: 600;
+            line-height: var(--price-strip, 1.2rem);
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            @include figures;
+        }
+        .stack-count{ top: 3px; bottom: auto; right: 3px; }
+        img.kit-pic{ inset: auto auto calc(var(--price-strip, 1.2rem) + 3px) 3px !important; width: 34% !important; height: auto !important; aspect-ratio: 1 / 1; }
+        &:hover .tile-price, &:hover .pure-count{ color: var(--ink); }
+    }
+    // the bots have enough of these: can't be added
+    .item.over-stocked{ opacity: .38; cursor: not-allowed; }
+    .item.false{ opacity: .5; cursor: default; }
+    .item.other-bot{ opacity: .3; cursor: not-allowed; }
+    .item.c-0{ border-style: dashed; border-color: var(--line-strong); }
+    .item[class*="hdn"], .pure[class*="hdn"]{ display: none; }
+    // the spinner at the end of a list that loads more
+    .item.invisible-item{
+        pointer-events: none !important;
+        background: none !important;
+        border-color: transparent !important;
+        &::before{ display: none; }
+        img{ inset: 25% !important; width: 50% !important; opacity: .55; animation: wsSpin 2s linear infinite; }
+    }
+}
