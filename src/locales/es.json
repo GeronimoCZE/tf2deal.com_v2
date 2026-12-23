@@ -237,12 +237,19 @@
     "tools_link": "Ver todas las herramientas",
     "cta_title": "¿Listo para tradear?",
     "cta_text": "Elige tus objetos y nuestros bots te envían la oferta de intercambio en Steam.",
-    "hero_kicker": "Bots de trade de TF2 automáticos",
     "popular_title": "Objetos populares en stock",
     "popular_all": "Todos los objetos",
     "categories_label": "Categorías de objetos",
-    "kicker_trades": "En directo",
-    "kicker_popular": "En stock ahora"
+    "hero_lead": "Nuestros bots de intercambio automáticos de Steam compran, venden e intercambian objetos de Team Fortress 2 contigo a todas horas. Elige los objetos y la oferta llega en segundos.",
+    "status_label": "Intercambios",
+    "stat_online_now": "{count} en la web ahora",
+    "popular_empty": "Los bots están reponiendo existencias.",
+    "how_1_title": "Inicia sesión con Steam",
+    "how_1": "Añade una vez tu URL de intercambio de Steam para que los bots sepan adónde enviar la oferta.",
+    "how_2_title": "Elige los objetos",
+    "how_3_title": "Acepta la oferta en Steam",
+    "how_3": "Un bot envía la oferta en segundos. Revisa los objetos y acéptala en Steam.",
+    "faq_more_html": "Las respuestas a lo que más nos preguntan. ¿Otra cosa? <a href=\"{url}\">Abre un ticket de soporte</a>."
   },
   "filters": {
     "none": "Ninguno",
@@ -293,7 +300,13 @@
     "your_order": "Tu pedido de intercambio",
     "timeout_title": "¡Estás suspendido temporalmente!",
     "timeout_text": "Modificar los atributos HTML 'data-' está prohibido y conlleva una suspensión temporal del intercambio.",
-    "timeout_ends": "Tu suspensión termina:"
+    "timeout_ends": "Tu suspensión termina:",
+    "you_give": "Tú das",
+    "you_get": "Tú recibes",
+    "your_inventory": "Tu inventario",
+    "bot_stock": "Stock de nuestros bots",
+    "add_hint": "Haz clic en un objeto de cualquiera de los inventarios para añadirlo al intercambio. Haz clic en él aquí para quitarlo.",
+    "signin_hint": "Inicia sesión con Steam para ver tu inventario y añadir tus objetos al intercambio."
   },
   "js": {
     "common": {
@@ -315,7 +328,7 @@
     },
     "profile": {
       "no_trades_html": "Aún no has intercambiado con nosotros. <a href=\"{url}\">Empieza a intercambiar</a>",
-      "wishlist_empty_html": "Tu lista de deseados está vacía. Abre cualquier objeto y pulsa <b>&#10084; Deseados</b> para guardarlo aquí.",
+      "wishlist_empty_html": "Tu lista de deseados está vacía. Abre cualquier objeto y pulsa <b>Deseados</b> para guardarlo aquí.",
       "no_longer_listed": "Ya no está disponible",
       "remove_from_wishlist": "Quitar de la lista de deseados",
       "removed": "Eliminado",
@@ -466,8 +479,8 @@
     },
     "item": {
       "unusual_effect": "Efecto Unusual: {name}",
-      "wishlisted": "✓ En deseados",
-      "wishlist": "❤ Deseados",
+      "wishlisted": "En deseados",
+      "wishlist": "Deseados",
       "wishlist_removed": "Objeto eliminado de la lista de deseados.",
       "wishlist_remove_failed": "No se pudo eliminar el objeto de la lista de deseados.",
       "too_many_items": "Demasiados objetos",
@@ -781,7 +794,7 @@
   "item": {
     "inactive": "Objeto inactivo",
     "inactive_hint": "Solo puedes comprar este objeto si hay stock.",
-    "wishlist": "❤ Deseados",
+    "wishlist": "Deseados",
     "classes": "Clases",
     "killstreak_tier": "Nivel de killstreak:",
     "paint": "Pintura:",
@@ -821,7 +834,9 @@
     "faq_stock_no": "Ahora no. Vuelve a haber stock cuando alguien vende uno a nuestros bots.",
     "faq_sold_q": "¿Con qué frecuencia se vende {name}?",
     "faq_sold_a": "Nuestros bots vendieron {count} en los últimos 30 días.",
-    "breadcrumb": "Ruta de navegación"
+    "breadcrumb": "Ruta de navegación",
+    "buy_for": "Comprar por",
+    "sell_for": "Vender por"
   },
   "giveaway": {
     "current": "Sorteo actual",
@@ -953,7 +968,6 @@
     "bots_error": "No se pudieron cargar los datos de los bots. Prueba a recargar la página."
   },
   "keys": {
-    "kicker": "Banco de llaves",
     "h1": "Cambia llaves y metal",
     "lede": "Nuestros bots banco cambian Mann Co. Supply Crate Keys por Refined Metal y al revés, hasta {max} llaves por intercambio. Elige un bot y cuántas llaves, y acepta la oferta de Steam que te envía.",
     "we_sell_hint": "Lo que pagas por llave al comprar",
@@ -1083,7 +1097,6 @@
     "no_optional": "Por ahora TF2Deal.com no usa cookies opcionales."
   },
   "welcome": {
-    "kicker": "Encantados de conocerte",
     "title": "¡Bienvenido a TF2Deal!",
     "intro": "¡Gracias por pasarte! TF2Deal es una web de intercambios de TF2 que construyo en mi tiempo libre desde 2020, con un objetivo: intercambios justos y rápidos sin esperar a que nadie conteste. Nuestros bots están listos cuando tú lo estés, así que echa un vistazo.",
     "signature": "Nikolas, la persona detrás de TF2Deal",
@@ -1112,7 +1125,6 @@
     "go": "¡Vamos!"
   },
   "trade_url": {
-    "kicker": "Un último paso",
     "title": "Añade tu URL de intercambio de Steam",
     "intro": "¡Hola, {name}! Nuestros bots envían objetos mediante ofertas de intercambio de Steam, y tu URL de intercambio es cómo te encuentran. Solo les permite enviarte ofertas: tú sigues revisando y aceptando cada intercambio.",
     "step_open": "Abre los ajustes de ofertas de intercambio en Steam.",
@@ -1126,11 +1138,9 @@
     "sign_out": "Cerrar sesión"
   },
   "news": {
-    "kicker": "Novedad en TF2Deal",
     "link": "Novedades",
     "all": "Todas las novedades",
     "page": {
-      "kicker": "Actualizaciones de la web",
       "h1": "Novedades en TF2Deal",
       "intro": "Todas las funciones que hemos añadido a la web, de la más reciente a la más antigua, con el día y la hora en que llegaron.",
       "elsewhere_html": "Los sorteos están en la página {giveaway}, y las guías de trading y noticias de precios, en el {blog}.",
@@ -1204,6 +1214,11 @@
       "today_trades": {
         "title": "Últimos intercambios: todos los de hoy",
         "text": "Los últimos intercambios de la página principal ahora muestran cada intercambio de hoy, el más reciente arriba, uno debajo de otro. Pulsa Mostrar 5 más para recorrer todo el día."
+      },
+      "redesign": {
+        "title": "TF2Deal, rediseñado",
+        "text": "Todas las páginas se han rediseñado en torno al intercambio. La página de intercambio es ahora una sola mesa: tus objetos, el intercambio y nuestro stock uno al lado del otro, con el precio bajo cada objeto. Las páginas de objetos muestran de un vistazo cuánto cuesta un objeto y cuánto pagamos por él, y la lista de objetos, la página de inicio y todos los temas recibieron el mismo cuidado. Todo funciona como antes.",
+        "button": "Abrir el intercambio"
       }
     }
   },

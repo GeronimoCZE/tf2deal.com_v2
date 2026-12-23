@@ -1,63 +1,74 @@
+// About (views/about.ejs): a reading column. How to trade, the community, and the list of our bots.
 .about-ps{
-    max-width: 920px !important;
-    margin: 0 auto;
+    @include ws-container(52rem);
+    padding-top: 2.5rem !important;
+    padding-bottom: 4rem !important;
+    font-size: 1rem;
     h1{
         @include page-title;
-        margin: 1.5rem 0 1rem 0;
+        margin: 0 0 1rem 0;
     }
     h2{
         @include section-title;
-        margin: 2.5rem 0 .5rem 0;
+        margin: 3rem 0 .6rem 0;
     }
     .content{
-        font-size: 1.05rem;
-        line-height: 1.6;
         color: var(--ink-2);
+        font-size: 1rem;
+        line-height: 1.7;
+        p{ margin: 0 0 .75rem 0; }
         ol, ul{
-            margin: .75rem 0;
-            @include panel(.5rem 1.25rem .5rem 2.75rem);
-        }
-        a{
-            display: inline-block;
-            color: var(--violet);
-            code{
-                color: var(--violet);
-                background: var(--brand-muted);
-                padding: 0 .35rem;
-                border-radius: var(--r-sm);
-            }
+            margin: .75rem 0 0 0;
+            padding: 0;
+            list-style: none;
+            border-top: 1px solid var(--line);
         }
         li{
-            margin: .5rem 0;
-            a{
-                color: var(--violet);
-                font-weight: bold;
+            margin: 0;
+            padding: .7rem 0;
+            border-bottom: 1px solid var(--line);
+            a{ font-weight: 650; }
+        }
+        a{
+            display: inline;
+            color: var(--link, var(--violet));
+            text-decoration: none;
+            &:hover{ text-decoration: underline; text-underline-offset: .2em; }
+            code{
+                margin-right: .35rem;
+                padding: .1rem .4rem;
+                border-radius: var(--r-xs);
+                background: var(--surface-2);
+                color: var(--ink);
+                font-size: .875rem;
             }
         }
     }
+    // "Beware of impostors": a quiet note with a red dot, not a red box
     .info-div{
-        font-size: 1rem;
-        color: rgba(255, 255, 255, 0.72);
-        background: rgba(18, 4, 32, 0.907);
-        border: 1px solid transparent;
-        border-left: none;
-        border-top: none;
-        width: fit-content;
-        width: calc(100% - 2.5rem - 2px);
         display: block;
-        margin: 0 auto;
-        margin-top: 1rem;
-        padding: .75rem 1.25rem;
+        width: auto;
+        margin: 1rem 0 0 0;
+        padding: .85rem 1rem;
+        border: none;
         border-radius: var(--r-md);
+        background: var(--surface-2);
+        color: var(--ink-2);
+        font-size: .9375rem;
+        line-height: 1.55;
         text-align: left;
-        color: rgb(255, 214, 210);
-        background: rgba(163, 58, 51, 0.28);
-        border: 1px solid transparent;
+        strong{
+            color: var(--ink);
+            &::before{
+                content: "";
+                display: inline-block;
+                width: .5rem;
+                height: .5rem;
+                margin: 0 .5rem .1rem 0;
+                border-radius: 50%;
+                background: var(--danger);
+            }
+        }
     }
-
-    .bots-header{
-        padding: 0;
-        margin: 1rem 0;
-        padding-top: 1rem;
-    }
+    .bots-header{ margin: 0; padding: 0; }
 }

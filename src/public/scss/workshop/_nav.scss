@@ -1,0 +1,222 @@
+// Workshop redesign: the menu bar. A full-width bar on the page's own colour with a hairline under it, its contents on
+// the same column as the page; the links in Inter with an amber line under the page you're on; the search looks like
+// the field it opens; Steam sign-in is the only coloured button. Phones and small laptops keep the menu card of
+// partials/_nav_refresh.scss (opened with the menu button), restyled here.
+
+$ws-bar-h: 64px;
+
+#site-nav{
+    .nav-wrapper{
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: $ws-bar-h;
+        min-height: $ws-bar-h;
+        margin: 0 !important;
+        padding: 0 max(var(--gutter), calc((100% - var(--content)) / 2)) !important;
+        border: none !important;
+        border-bottom: 1px solid var(--line) !important;
+        border-radius: 0 !important;
+        align-items: center;
+    }
+    .nav-section.left{
+        padding: 0 !important;
+        margin-right: 1.5rem;
+        .logotype{
+            height: 1.85rem !important;
+            width: auto !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+        }
+        #nav_logotype{ display: flex; align-items: center; border-radius: var(--r-sm); }
+        #nav_logotype:focus-visible{ outline: 2px solid var(--amber); outline-offset: 4px; }
+    }
+}
+
+@media screen and (min-width: 1371px){
+    #site-nav{
+        .nav-section.right{
+            flex: 1;
+            align-items: center;
+            justify-content: space-between;
+            height: $ws-bar-h;
+            padding: 0 !important;
+        }
+        .site-navigation, .nav-links{ height: $ws-bar-h; margin: 0 !important; }
+        .nav-links{
+            gap: .25rem;
+            > .link{
+                display: flex !important;
+                align-items: center;
+                height: $ws-bar-h !important;
+                padding: 0 .75rem !important;
+                font-size: .9375rem !important;
+                font-weight: 600 !important;
+                letter-spacing: 0 !important;
+                line-height: 1 !important;
+                color: var(--ink-2) !important;
+                transition: color var(--t) var(--ease);
+                // the old top bar and glow of the active link
+                &::before, &::after{ display: none !important; }
+                .community-label{ color: inherit !important; }
+                &:hover, &:hover .community-label{ color: var(--ink) !important; }
+                // the page you're on: an amber line on the bar's bottom edge
+                &.active{
+                    color: var(--ink) !important;
+                    box-shadow: inset 0 -2px 0 var(--amber) !important;
+                    .community-label{ color: var(--ink) !important; }
+                }
+                &:focus-visible{ outline: 2px solid var(--amber); outline-offset: -6px; border-radius: var(--r-sm); }
+            }
+        }
+        .bottom-nav-items{
+            align-items: center;
+            gap: .5rem;
+            height: $ws-bar-h;
+        }
+        // the search: a field that opens the search window (Ctrl K)
+        .searchBar{
+            box-sizing: border-box !important;
+            width: 15.5rem !important;
+            height: 2.5rem !important;
+            margin: 0 .25rem 0 0 !important;
+            padding: 0 .4rem 0 .75rem !important;
+            gap: .55rem;
+            justify-content: flex-start !important;
+            border: 1px solid var(--line) !important;
+            border-radius: var(--r-md) !important;
+            background: var(--well) !important;
+            color: var(--ink-3) !important;
+            cursor: text;
+            transition: border-color var(--t) var(--ease);
+            .icon-search{ order: -1; font-size: .95rem; color: var(--ink-3); }
+            .search-short{ display: none !important; }
+            .search-label{ display: block !important; flex: 1; font-size: .875rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .key_shortcut{
+                margin: 0 !important;
+                padding: .15rem .4rem !important;
+                border: 1px solid var(--line) !important;
+                border-radius: var(--r-xs) !important;
+                background: var(--surface) !important;
+                color: var(--ink-3) !important;
+                font-family: var(--font-body) !important;
+                font-size: .6875rem !important;
+                font-weight: 600 !important;
+                line-height: 1.2 !important;
+            }
+            &:hover{ border-color: var(--line-strong) !important; }
+            &:focus-visible{ outline: 2px solid var(--amber); outline-offset: 2px; }
+        }
+        .nav-settings, .nav-bell{
+            width: 2.5rem !important;
+            height: 2.5rem !important;
+            margin: 0 !important;
+            border: 1px solid transparent !important;
+            border-radius: var(--r-md) !important;
+            background: transparent !important;
+            color: var(--ink-3) !important;
+            svg{ width: 1.2rem; height: 1.2rem; }
+            &:hover{ background: var(--surface-2) !important; color: var(--ink) !important; }
+        }
+        .nav-signin{
+            display: inline-flex !important;
+            align-items: center;
+            gap: .5rem;
+            height: 2.5rem;
+            box-sizing: border-box !important;
+            margin: 0 0 0 .25rem !important;
+            padding: 0 1rem !important;
+            border-radius: var(--r-md) !important;
+            font-size: .9375rem !important;
+            font-weight: 600 !important;
+            line-height: 1 !important;
+            white-space: nowrap;
+            transition: background var(--t) var(--ease);
+            .icon{ font-size: 1.15rem; }
+            &:focus-visible{ outline: 2px solid var(--amber); outline-offset: 2px; }
+        }
+        // signed in: the avatar and the name
+        .user-section{ margin: 0 0 0 .25rem !important; }
+        .user-avatar{
+            height: 2.5rem !important;
+            padding: 0 .5rem 0 .25rem !important;
+            border-radius: var(--r-md) !important;
+            background: transparent !important;
+            &:hover, &.open{ background: var(--surface-2) !important; }
+            img{ width: 2rem !important; height: 2rem !important; border-radius: var(--r-sm) !important; }
+        }
+    }
+}
+
+// the dropdown cards (Community, account, language, theme): the dialog surface, square-ish corners
+#site-nav{
+    .nav-links .link.dropdown.community > .dropdown,
+    .bottom-nav-items .dropdown-container > .dropdown{
+        border-radius: var(--r-lg) !important;
+        background: var(--nav-card, var(--dialog)) !important;
+        border: 1px solid var(--line-strong) !important;
+        a, .lang-option, .theme-option, ul > a{ border-radius: var(--r-md) !important; }
+        .lang-option.active, .theme-option.active{
+            background: var(--surface-3) !important;
+            color: var(--ink) !important;
+            &::after{ color: var(--amber) !important; }
+        }
+    }
+    .nav-links .link.dropdown.community > .dropdown a.true{ color: var(--amber) !important; }
+}
+
+// phones and small laptops: the bar with the logo, search and menu buttons, and the menu card under it
+@media screen and (max-width: 1370px){
+    #site-nav{
+        .nav-wrapper{
+            min-height: 56px;
+            height: 56px;
+            padding: 0 var(--gutter) !important;
+            background: var(--season-bar, var(--page)) !important;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+        .nav-section.left{ width: 100%; margin: 0; .logotype{ height: 1.7rem !important; } }
+        .nav-search-btn, .toggleButton, .nav-bell-mobile{
+            width: 2.5rem !important;
+            height: 2.5rem;
+            border-radius: var(--r-md) !important;
+            border-color: transparent !important;
+            background: var(--surface-2) !important;
+            &:hover{ background: var(--surface-3) !important; }
+        }
+        .toggleButton:has(.is-active){ background: var(--surface-3) !important; border-color: var(--line-strong) !important; }
+        .nav-section.right{
+            top: calc(100% + 6px) !important;
+            right: var(--gutter) !important;
+            border-radius: var(--r-lg) !important;
+            background: var(--nav-card, var(--dialog)) !important;
+        }
+        .searchBar{ border-radius: var(--r-md) !important; .icon-search{ color: var(--ink-3) !important; } }
+        .nav-links > .link{
+            border-radius: var(--r-md) !important;
+            font-size: 1rem !important;
+            &.active{ background: var(--surface-3) !important; box-shadow: inset 2px 0 0 var(--amber) !important; }
+        }
+        .nav-signin{
+            border-radius: var(--r-md) !important;
+            background: var(--brand) !important;
+            &:hover{ background: var(--brand-hover) !important; }
+        }
+    }
+    #body_overlay{ background: var(--scrim); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media screen and (max-width: 420px){
+    #site-nav .nav-section.right{ right: .5rem !important; }
+}
+
+// the settings window (language and look): the same surfaces, amber marks the picked ones
+dialog.site-settings{
+    border-radius: var(--r-lg);
+    .ss-head h2{ font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; }
+    .ss-section h3{ @include label; }
+    .ss-lang, .ss-theme{
+        &.active{ outline-color: var(--amber); &::after{ color: var(--amber); } }
+    }
+    .ss-theme.active::after{ color: #fff; }
+}

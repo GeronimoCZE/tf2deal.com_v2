@@ -31,6 +31,7 @@
 // This file imports nothing, so the check can read it without starting the site.
 
 export const NEWS = [
+  { key: 'redesign', date: '2026-12-23', href: '/trade', image: 'redesign', window: true },
   { key: 'assistant', date: '2026-11-27', action: 'assistant', requires: 'assistant', window: true },
   { key: 'today_trades', date: '2026-11-27', href: '/' },
   { key: 'giveaway_share', date: '2026-11-26', href: '/giveaway' },

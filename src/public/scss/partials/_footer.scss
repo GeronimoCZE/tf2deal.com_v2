@@ -1,327 +1,217 @@
+// The footer (views/partials/footer.ejs), Workshop redesign 2026-12.
+// On the page column like everything else: the brand (logo, social links, year) on the left, the site's links in four
+// columns on the right; under them every item category as a small directory on a band of its own shade; at the very
+// bottom the credits on one quiet line.
 footer{
-    flex: 1;
     display: block;
     position: relative;
-    background-color: rgb(1, 17, 41);
-    border-top: 1px solid var(--line);
-    margin: 0rem 0 0 0;
     z-index: 1;
+    margin: 0;
+    background-color: var(--foo-bg, var(--surface));
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
     .foo-content{
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        position: relative;    
-        max-width: calc(1380px - 2rem);
-        padding: 1.5rem 0 0 0;
-        margin: 0 auto;   
-        @media screen and (max-width: 1420px) {
-            flex-direction: column;
-            align-items: center;
+        @include ws-container;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+        grid-template-areas:
+            "brand links"
+            "browse browse"
+            "credits credits";
+        column-gap: 4rem;
+        padding-top: 3.5rem !important;
+        @media (max-width: 1100px){
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas: "links" "brand" "browse" "credits";
+            padding-top: 2.5rem !important;
         }
-        *{
-            width: fit-content;
-        }
-        // the item categories: a band of its own colour across the whole screen, under the site's links and logo and right
-        // above the black credit bar, so it reads as a part of its own. Inside, one row per group (quality, type,
-        // class) with the group's name in front, like a small directory; on phones the name goes above its links.
-        // Set apart by its background only (no outline): the theme's tint over the footer colour, so every theme and
-        // season gets its own shade (indigo on the normal navy, grey on Midnight, lavender on White, brown in summer,
-        // purple at Halloween); a theme can set --foo-band to pick another.
-        .foo-browse{
-            flex: 0 0 100%;
-            width: 100%;
-            position: relative;
-            isolation: isolate;
-            margin-top: 2.5rem;             // room between the site's links/logo and the band
-            padding: 2rem 0 2.25rem 0;
-            @media screen and (max-width: 980px) {
-                margin-top: 0;              // the logo row above already has its own room under it
-            }
-            @include lt-sm{
-                padding: 1.5rem 0 1.75rem 0;
-            }
-            // the colour reaches both edges of the screen (the footer's content stays 1380px wide)
-            &::before{
-                content: "";
-                position: absolute;
-                z-index: -1;
-                top: 0;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 100vw;
-                height: 100%;
-                background: var(--foo-band, rgba(var(--tint-rgb), 0.08));
-            }
-            .foo-browse-inner{
-                // as wide as its longest row and centred, like the link columns above; no side padding: the page's
-                // reset keeps box-sizing at content-box, so width plus padding would be wider than a phone, the
-                // max-width leaves the side gutter instead
-                width: fit-content;
-                max-width: calc(100% - 3rem);
-                margin: 0 auto;
-                display: grid;
-                grid-template-columns: max-content minmax(0, 1fr);
-                column-gap: 1.75rem;
-                row-gap: .2rem;
-                align-items: baseline;
-                @include lt-sm{
-                    width: calc(100% - 2rem);
-                    max-width: none;
-                    grid-template-columns: minmax(0, 1fr);
-                    row-gap: 0;
-                }
-            }
-            .foo-browse-heading{
-                grid-column: 1 / -1;
-                width: auto;
-                font-family: var(--font-heading);
-                font-size: 1.05rem;
-                font-weight: 700;
-                color: var(--ink);
-                margin-bottom: .55rem;
-                @include lt-sm{
-                    margin-bottom: .25rem;
-                }
-            }
-            .foo-browse-label{
-                width: auto;
-                font-size: 14px;
-                line-height: 1.35;
-                color: var(--ink-3);
-                @include lt-sm{
-                    margin-top: .7rem;
-                }
-            }
-            .foo-browse-list{
-                width: auto;
-                list-style: none;
-                margin: 0;
-                padding: 0;
-                display: flex;
-                flex-wrap: wrap;
-                column-gap: 1.35rem;
-                @include lt-sm{
-                    column-gap: 1.1rem;
-                }
-                li{
-                    margin: 0;
-                    padding: 0;
-                }
-                a{
-                    display: inline-block;
-                    padding: .3rem 0;         // a taller row is an easier target on a phone
-                    font-size: 15px;
-                    line-height: 1.35;
-                    color: var(--ink-2);
-                    transition: color 100ms ease-in;
-                    &:hover{
-                        color: var(--violet);
-                    }
-                }
-            }
-        }
-        // four link columns side by side (two by two on small screens)
-        .foo-links{
-            flex: 2;
-            padding: .5rem 1.5rem;
-            display: grid;
-            grid-template-columns: repeat(4, auto);
-            column-gap: 2.5rem;
-            justify-content: center;
-            align-items: start;
-            @media screen and (max-width: 980px) {
-                grid-template-columns: repeat(2, auto);
-                column-gap: 2rem;
-            }
-            @media screen and (max-width: 600px) {
-                padding: .5rem 0;
-                column-gap: 1rem;
-            }
-            .foo-links-column{
-                display: flex;
-                flex-direction: column;
-                padding: 1rem 0;
-                margin: 0;
-                width: fit-content;
-                // headings in plain text: the accent colour stays for things to click (von Restorff)
-                .foo-col-heading{
-                    font-family: var(--font-heading);
-                    font-size: 1.05rem;
-                    font-weight: 700;
-                    color: var(--ink);
-                    margin-bottom: .2rem;
-                }
-                // a taller row is an easier target on a phone (Fitts's law)
-                .foo-col-link{
-                    margin: 0;
-                    padding: .35rem 0;
-                    font-size: 16px;
-                    line-height: 1.35;
-                    color: var(--ink-2);
-                    transition: color 100ms ease-in;
-                    &:hover{
-                        color: var(--violet);
-                    }
-                }
-            }
-        }
-        .foo-credits{
-            flex: 1;
-            padding: .5rem 0.5rem;
+    }
+
+    // the site's links: four columns, a stencil label over each
+    .foo-links{
+        grid-area: links;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2rem 2rem;
+        padding: 0;
+        @include lt-sm{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+        .foo-links-column{
             display: flex;
             flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+            padding: 0;
+            margin: 0;
+        }
+        .foo-col-heading{
+            @include label;
+            margin: 0 0 .6rem 0;
+        }
+        .foo-col-link{
+            display: block;
+            margin: 0;
+            padding: .3rem 0;
+            color: var(--ink-2);
+            font-size: .9375rem;
+            line-height: 1.35;
+            transition: color var(--t) var(--ease);
+            &:hover, &:focus-visible{ color: var(--ink); }
+            &:focus-visible{ outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 2px; }
+        }
+    }
+
+    // the brand: logo, the social links, the year
+    .foo-credits{
+        grid-area: brand;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 0;
+        @media (max-width: 1100px){
+            flex-direction: row;
             flex-wrap: wrap;
-            justify-content: center;
             align-items: center;
-            @media screen and (max-width: 1420px) {
-                align-items: center;
-                flex-direction: row;
-            }
-            @media screen and (max-width: 980px) {
-                margin: 2.5rem 0;
-            }
-            a[href="/"], a.foo-logo{
-                img{
-                    height: 50px;
-                    width: 263.15px;
-                    @media screen and (max-width: 1420px) {
-                        margin-left: 0;
-                    }
-                }
-            }
-            .copyright{
-                font-size: 15px;
-                color: rgb(145, 143, 143);
-                margin-bottom: .5rem;
-                @media screen and (max-width: 1420px) {
-                   margin-left: .3rem;
-                }
-            }
-            .social-media{
-                order: 2;
-                display: flex;
-                flex-direction: row;
-                flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 2.5rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--line);
+        }
+        a.foo-logo{
+            display: block;
+            img{ display: block; width: auto; height: 2.25rem; }
+        }
+        .copyright{
+            order: 3;
+            color: var(--ink-3);
+            font-size: .8125rem;
+            @include figures;
+        }
+        .social-media{
+            order: 2;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin: 0;
+            a{
+                display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                position: relative;
-                width: fit-content;
-                max-width: 16rem;
-                min-height: 3rem;
-                margin-top: 0rem;
-                margin-bottom: 1rem;
-                @include lt-sm{
-                    width: 100%;
-                }
-                @media screen and (max-width: 1420px) {
-                    margin: 0 1rem;
-                }
-                .heading-social{
-                    display: block;
-                    width: 100%;
-                    text-align: center;
-                    color: rgb(145, 143, 143);
-                    letter-spacing: 0.05rem;
-                    font-size: 18px;
-                    margin: .5rem 0;
-                }
-                a{
-                    order: 1;
-                    margin: 0 .5rem;
-                    span.icon{
-                        font-size: 2rem;
-                        color: rgb(145, 143, 143);
-                        margin: 0;
-                        padding: 0;
-                        transition: 150ms;
-                        &:hover{
-                            color: rgb(191, 190, 190);
-
-                        }
-                    }
-                    // a brand mark the icon font doesn't have (Reddit): the same size and colours as the font's icons
-                    svg.icon-svg{
-                        display: block;
-                        width: 2rem;
-                        height: 2rem;
-                        fill: rgb(145, 143, 143);
-                        transition: fill 150ms;
-                    }
-                    &:hover svg.icon-svg, &:focus-visible svg.icon-svg{ fill: rgb(191, 190, 190); }
-                }
-            }
-        }
-        .foo-browse + .copyrights{
-            margin-top: 0;                  // the credit bar right under the category band
-        }
-        .copyrights{
-            @include flexCenter();
-            flex-direction: column;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-            padding: 1rem;
-            font-size: 17px;
-            width: calc(100% - 2rem);
-            color: rgb(222, 220, 220);
-            text-align: center;
-            position: relative;
-            *{
-                z-index: 1;
-            }
-            &::after{
-                content: "";
-                display: block;
-                position: absolute;
-                z-index: 0;
-                top: 0;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 100vw;
-                height: 100%;
-                background: rgb(2, 2, 2);
-            }
-            span.text-block{
-                position: relative;
-                display: block;
-                text-align: center;
-                margin: .3rem 0;
-                span{
-                    @include lt-sm{
-                        display: block;
-                        &.between{
-                            display: none;
-                        }
-                    }
-                    a{
-                        display: inline-block;
-                        color: rgb(131, 77, 217);
-                        transition: 200ms;
-                        font-weight: bold;
-                        text-decoration: none;
-                        text-underline-offset: .2rem;
-                        &:hover{
-                            color: rgb(148, 102, 223);;
-                        }
-                    }
-                }
-            }
-            .creator-credit{
-                display: block;
-                position: relative;
-                margin: .4rem 0;
-                font-size: 15px;
-                color: #a8a8a8;
-                a{
-                    color: #a8a8a8;
-                    display: inline-block;
-                    transition: 200ms;
-                    &:hover{
-                        color: rgb(230, 230, 230);
-                    }
-                }
+                width: 2.5rem;
+                height: 2.5rem;
+                border-radius: var(--r-md);
+                background: var(--surface-2);
+                color: var(--ink-2);
+                transition: background var(--t) var(--ease), color var(--t) var(--ease);
+                span.icon{ font-size: 1.3rem; color: inherit; margin: 0; padding: 0; }
+                svg.icon-svg{ display: block; width: 1.3rem; height: 1.3rem; fill: currentColor; }
+                &:hover, &:focus-visible{ background: var(--surface-3); color: var(--ink); }
+                &:focus-visible{ outline: 2px solid var(--amber); outline-offset: 2px; }
             }
         }
     }
 
+    // every item category: one row per group (quality, type, class), the group's name in front, on a band of its own
+    // shade across the whole screen (--foo-band, else the theme's tint over the footer)
+    .foo-browse{
+        grid-area: browse;
+        position: relative;
+        isolation: isolate;
+        margin-top: 3rem;
+        padding: 1.75rem 0 2rem 0;
+        @include lt-sm{ margin-top: 2rem; padding: 1.5rem 0; }
+        &::before{
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 100vw;
+            transform: translateX(-50%);
+            background: var(--foo-band, rgba(var(--tint-rgb), 0.04));
+            border-top: 1px solid var(--line);
+        }
+        .foo-browse-inner{
+            display: grid;
+            grid-template-columns: 7rem minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: .15rem;
+            align-items: baseline;
+            @include lt-sm{ grid-template-columns: minmax(0, 1fr); }
+        }
+        .foo-browse-heading{
+            grid-column: 1 / -1;
+            margin: 0 0 .75rem 0;
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .foo-browse-label{
+            @include label;
+            font-size: .75rem;
+            @include lt-sm{ margin-top: .75rem; }
+        }
+        .foo-browse-list{
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 1.25rem;
+            margin: 0;
+            padding: 0;
+            li{ margin: 0; padding: 0; }
+            a{
+                display: inline-block;
+                padding: .3rem 0;
+                color: var(--ink-2);
+                font-size: .875rem;
+                line-height: 1.35;
+                transition: color var(--t) var(--ease);
+                &:hover, &:focus-visible{ color: var(--ink); }
+            }
+        }
+    }
+
+    // credits: one line, quiet
+    .copyrights{
+        grid-area: credits;
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .4rem 2rem;
+        margin: 0;
+        padding: 1.1rem 0 1.3rem 0;
+        color: var(--ink-3);
+        font-size: .8125rem;
+        line-height: 1.5;
+        &::after{
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 100vw;
+            transform: translateX(-50%);
+            background: var(--foo-credits, rgba(0, 0, 0, .25));
+        }
+        span.text-block{
+            display: block;
+            margin: 0;
+            span{ @include lt-sm{ display: block; &.between{ display: none; } } }
+        }
+        a{
+            display: inline;
+            color: var(--ink-2);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color var(--t) var(--ease);
+            &:hover{ color: var(--ink); }
+        }
+        .creator-credit{ display: block; margin: 0; }
+    }
 }

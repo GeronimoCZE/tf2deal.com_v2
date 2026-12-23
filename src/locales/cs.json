@@ -237,12 +237,19 @@
     "tools_link": "Zobrazit všechny nástroje",
     "cta_title": "Připraveni obchodovat?",
     "cta_text": "Vyberte si předměty a naši boti vám pošlou nabídku obchodu na Steamu.",
-    "hero_kicker": "Automatické TF2 trade boty",
     "popular_title": "Oblíbené předměty skladem",
     "popular_all": "Všechny předměty",
     "categories_label": "Kategorie předmětů",
-    "kicker_trades": "Živě",
-    "kicker_popular": "Právě skladem"
+    "hero_lead": "Naši automatičtí obchodní boti na Steamu s vámi nepřetržitě nakupují, prodávají a vyměňují předměty z Team Fortress 2. Vyberte předměty a nabídka obchodu dorazí během pár sekund.",
+    "status_label": "Obchodování",
+    "stat_online_now": "{count} právě na webu",
+    "popular_empty": "Boti právě doplňují zásoby.",
+    "how_1_title": "Přihlaste se přes Steam",
+    "how_1": "Jednou přidejte svou obchodní URL ze Steamu, aby boti věděli, kam nabídku poslat.",
+    "how_2_title": "Vyberte předměty",
+    "how_3_title": "Přijměte nabídku na Steamu",
+    "how_3": "Bot pošle nabídku obchodu během pár sekund. Zkontrolujte v ní předměty a pak ji přijměte na Steamu.",
+    "faq_more_html": "Odpovědi na to, na co se obchodníci ptají nejčastěji. Něco jiného? <a href=\"{url}\">Napište nám tiket</a>."
   },
   "filters": {
     "none": "Žádné",
@@ -293,7 +300,13 @@
     "your_order": "Vaše objednávka výměny",
     "timeout_title": "Máte dočasný zákaz výměn!",
     "timeout_text": "Úprava HTML atributů 'data-' je zakázána a vede k dočasnému zákazu výměn.",
-    "timeout_ends": "Zákaz končí:"
+    "timeout_ends": "Zákaz končí:",
+    "you_give": "Dáváte",
+    "you_get": "Dostanete",
+    "your_inventory": "Váš inventář",
+    "bot_stock": "Sklad našich botů",
+    "add_hint": "Kliknutím na předmět v kterémkoli inventáři ho přidáte do obchodu. Kliknutím na něj tady ho zase vyndáte.",
+    "signin_hint": "Přihlaste se přes Steam, abyste viděli svůj inventář a mohli přidat své předměty do obchodu."
   },
   "js": {
     "common": {
@@ -315,7 +328,7 @@
     },
     "profile": {
       "no_trades_html": "Zatím u nás nemáte žádné výměny. <a href=\"{url}\">Začít obchodovat</a>",
-      "wishlist_empty_html": "Váš seznam přání je prázdný. Otevřete libovolný předmět a tlačítkem <b>&#10084; Seznam přání</b> si ho sem uložte.",
+      "wishlist_empty_html": "Váš seznam přání je prázdný. Otevřete libovolný předmět a tlačítkem <b>Seznam přání</b> si ho sem uložte.",
       "no_longer_listed": "Již není v nabídce",
       "remove_from_wishlist": "Odebrat ze seznamu přání",
       "removed": "Odebráno",
@@ -466,8 +479,8 @@
     },
     "item": {
       "unusual_effect": "Unusual efekt: {name}",
-      "wishlisted": "✓ V seznamu přání",
-      "wishlist": "❤ Seznam přání",
+      "wishlisted": "V seznamu přání",
+      "wishlist": "Seznam přání",
       "wishlist_removed": "Předmět byl odebrán ze seznamu přání.",
       "wishlist_remove_failed": "Předmět se nepodařilo odebrat ze seznamu přání.",
       "too_many_items": "Příliš mnoho předmětů",
@@ -783,7 +796,7 @@
   "item": {
     "inactive": "Neaktivní předmět",
     "inactive_hint": "Tento předmět lze koupit, jen pokud je skladem.",
-    "wishlist": "❤ Seznam přání",
+    "wishlist": "Seznam přání",
     "classes": "Třídy",
     "killstreak_tier": "Úroveň killstreaku:",
     "paint": "Barva:",
@@ -823,7 +836,9 @@
     "faq_stock_no": "Teď ne. Skladem bude znovu, až nějaký kus někdo prodá našim botům.",
     "faq_sold_q": "Jak často se {name} prodává?",
     "faq_sold_a": "Za posledních 30 dní naši boti prodali {count} ks.",
-    "breadcrumb": "Drobečková navigace"
+    "breadcrumb": "Drobečková navigace",
+    "buy_for": "Koupit za",
+    "sell_for": "Prodat za"
   },
   "giveaway": {
     "current": "Aktuální soutěž",
@@ -955,7 +970,6 @@
     "bots_error": "Nepodařilo se načíst data botů. Zkuste obnovit stránku."
   },
   "keys": {
-    "kicker": "Banka klíčů",
     "h1": "Výměna klíčů a metalu",
     "lede": "Naši bankovní boti mění Mann Co. Supply Crate Keys za refined metal a zpět, až {max} klíčů na jednu výměnu. Vyberte bota a počet klíčů a pak přijměte nabídku, kterou vám pošle na Steamu.",
     "we_sell_hint": "Kolik zaplatíte za klíč při nákupu",
@@ -1085,7 +1099,6 @@
     "no_optional": "TF2Deal.com momentálně nepoužívá žádné volitelné cookies."
   },
   "welcome": {
-    "kicker": "Rádi vás poznáváme",
     "title": "Vítejte na TF2Deal!",
     "intro": "Děkujeme, že jste se zastavili! TF2Deal je stránka na obchodování s TF2 předměty, kterou ve volném čase stavím od roku 2020 s jediným cílem: férové a rychlé obchody bez čekání, až vám někdo odpoví. Naši boti jsou připraveni, kdykoli budete vy, tak se klidně porozhlédněte.",
     "signature": "Nikolas, člověk za TF2Deal",
@@ -1114,7 +1127,6 @@
     "go": "Jdeme na to"
   },
   "trade_url": {
-    "kicker": "Poslední krok",
     "title": "Přidejte svůj Steam odkaz pro výměnu",
     "intro": "Ahoj {name}! Naši boti posílají předměty přes nabídky obchodu na Steamu a váš odkaz pro výměnu (Trade URL) je cesta, jak vás zastihnou. Umožňuje jim jen poslat nabídku: každý obchod si stále sami zkontrolujete a přijmete.",
     "step_open": "Otevřete nastavení nabídek obchodu na Steamu.",
@@ -1128,11 +1140,9 @@
     "sign_out": "Odhlásit se"
   },
   "news": {
-    "kicker": "Novinka na TF2Deal",
     "link": "Co je nového",
     "all": "Všechny novinky",
     "page": {
-      "kicker": "Aktualizace webu",
       "h1": "Co je nového na TF2Deal",
       "intro": "Všechny funkce, které jsme na web přidali, od nejnovější, se dnem a časem, kdy byly spuštěny.",
       "elsewhere_html": "Soutěže najdete na stránce {giveaway}, návody k obchodování a novinky o cenách v sekci {blog}.",
@@ -1206,6 +1216,11 @@
       "today_trades": {
         "title": "Poslední výměny: všechny dnešní výměny",
         "text": "Poslední výměny na hlavní stránce teď ukazují každou dnešní výměnu, nejnovější nahoře, jednu pod druhou. Tlačítkem Zobrazit dalších 5 projdete celý den."
+      },
+      "redesign": {
+        "title": "Nový vzhled TF2Deal",
+        "text": "Každá stránka je nově nakreslená kolem obchodování. Stránka obchodu je teď jeden pult: vaše předměty, obchod a naše zásoby vedle sebe a pod každým předmětem jeho cena. Stránka předmětu ukáže na první pohled, kolik předmět stojí a kolik za něj zaplatíme, a stejnou péči dostal i seznam předmětů, domovská stránka a všechny vzhledy. Vše funguje jako dřív.",
+        "button": "Otevřít obchod"
       }
     }
   },

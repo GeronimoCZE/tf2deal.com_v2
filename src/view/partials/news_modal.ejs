@@ -1,6 +1,6 @@
 <%# The news window: the newest feature on the site (service/news.js, `entry`), shown once to every visitor who hasn't
     seen it. GET /api/news renders it in the page language and public/js/welcome.js opens it; closing it, its button
-    or its link counts as seen. Texts: news.kicker and news.items.<key>.title / text / button in locales/<lang>.json.
+    or its link counts as seen. Texts: news.items.<key>.title / text / button in locales/<lang>.json.
     Styles: scss/partials/_welcome.scss (the same window family as the welcome window). %>
 <% const day = (ms) => { try { return new Intl.DateTimeFormat(html_lang, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(ms)) } catch (e) { return new Date(ms).toISOString().slice(0, 10) } } %>
 <% const when = locals.when || Date.parse(entry.date.slice(0, 10) + 'T00:00:00Z') %>
@@ -14,8 +14,8 @@
         <div class="nm-body">
             <%# under the picture, not on it: the picture has its own corners full of page (menu buttons, logos) %>
             <button type="button" class="tdm-close" data-tdm-close aria-label="<%= __('common.close') %>">&times;</button>
-            <p class="tdm-kicker"><span><%= __('news.kicker') %></span><time datetime="<%= new Date(when).toISOString().slice(0, 10) %>"><%= day(when) %></time></p>
             <h2 id="newsTitle"><%= __('news.items.' + entry.key + '.title') %></h2>
+            <p class="nm-date"><time datetime="<%= new Date(when).toISOString().slice(0, 10) %>"><%= day(when) %></time></p>
             <p class="nm-text" id="newsText"><%= __('news.items.' + entry.key + '.text') %></p>
         </div>
     </div>

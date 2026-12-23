@@ -9,14 +9,6 @@
     .np-head{
         max-width: 46rem;
         margin: 1.5rem 0 2.25rem calc(11rem + 1.5rem); // over the boxes, not over the time column
-        .np-kicker{
-            margin: 0 0 .45rem 0;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            color: var(--amber, var(--violet)); // the lamplight in the normal look
-        }
         h1{
             @include page-title;
             margin: 0 0 .8rem 0;

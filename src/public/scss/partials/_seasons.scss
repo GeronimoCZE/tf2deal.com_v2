@@ -3,29 +3,44 @@
 // Each season swaps the home picture, the page background (instead of the normal aurora) and the accent colours.
 // main.js adds summer dust or Halloween ash to the home picture; Smissmas gets a light blizzard behind every page (js/blizzard.js).
 
+// Each event keeps its own palette and pictures (from before the 2026-12 redesign): the colours below, the home
+// picture, and a slow diagonal sky that drifts across the page (gradientMove in style.scss; still with reduced motion).
+// Tokens the redesign added are filled from the same palette: --page is the event's bar colour (the solid ground under
+// sticky bars), --amber its accent (the link colour), --link its links.
+
 body.season-summer{
     --hero-color: url("/img/seasons/summer.webp");
+    --ink: #ececf6;
+    --ink-2: rgba(226, 226, 244, 0.78);
+    --ink-3: rgba(226, 226, 244, 0.55);
+    --page: rgb(30, 21, 15);
+    --page-rgb: 30, 21, 15;
     --brand: #c4621d;                       // TF2 orange
     --brand-hover: #d8722a;
     --brand-muted: rgba(150, 78, 28, 0.55);
     --brand-muted-hover: rgba(150, 78, 28, 0.85);
     --violet: #f2b45a;                      // links: warm sand
     --violet-2: #e0954a;
+    --amber: #f2b45a;
+    --link: #f2b45a;
     --surface: rgba(28, 20, 16, 0.8);
     --surface-2: rgba(242, 180, 90, 0.06);
     --surface-3: rgba(242, 180, 90, 0.12);
+    --line: rgba(255, 255, 255, 0.07);
+    --line-strong: rgba(255, 255, 255, 0.18);
     --tile: rgba(70, 48, 30, 0.55);
     --tile-hover: rgba(92, 62, 38, 0.75);
     --well: rgba(0, 0, 0, 0.28);
     --dialog: rgb(40, 29, 21);
     --scrim: rgba(10, 6, 3, 0.82);
+    --green: rgb(46, 168, 38);
+    --go: #23883a;
+    --go-hover: #2a9a43;
+    --signin: var(--brand-muted);
+    --signin-hover: var(--brand-muted-hover);
+    --foo-bg: rgb(30, 21, 15);
     background: linear-gradient(-30deg, rgb(120, 58, 20), rgb(30, 36, 58), rgb(58, 34, 22));
     background-size: 400% 400%;
-
-    .home-ps-3 .images{
-        img{ display: none; }                // the snowy tree
-        .snow-bottom{ background: rgb(214, 178, 122); } // sand instead of snow
-    }
 
     // the bright desert sky made the picture's own soft edge read as a hard box: fade all four sides out to nothing
     .home-ps-1 .bg-block{
@@ -40,28 +55,51 @@ body.season-summer{
 
 body.season-halloween{
     --hero-color: url("/img/seasons/halloween.webp");
+    --ink: #ececf6;
+    --ink-2: rgba(226, 226, 244, 0.78);
+    --ink-3: rgba(226, 226, 244, 0.62);     // hints stay readable on the lighter boxes
+    --page: rgb(17, 9, 26);
+    --page-rgb: 17, 9, 26;
     --brand: #6a2fa3;                       // Scream Fortress purple
     --brand-hover: #7b3bb8;
     --brand-muted: rgba(80, 30, 110, 0.6);
     --brand-muted-hover: rgba(80, 30, 110, 0.9);
     --violet: #9fe07a;                      // links: haunted green
     --violet-2: #f08a3c;                    // pumpkin orange
+    --amber: #9fe07a;
+    --link: #9fe07a;
     // the page is near black here, so boxes are lighter than the page (elsewhere they are darker)
-    --ink-3: rgba(226, 226, 244, 0.62);     // hints stay readable on the lighter boxes
     --surface: rgba(62, 36, 88, 0.9);
     --surface-2: rgba(190, 130, 255, 0.07);
     --surface-3: rgba(190, 130, 255, 0.14);
+    --line: rgba(255, 255, 255, 0.07);
+    --line-strong: rgba(255, 255, 255, 0.18);
     --well: rgba(0, 0, 0, 0.3);
     --tile: rgba(100, 68, 136, 0.55);
     --tile-hover: rgba(118, 82, 158, 0.7);
     --dialog: rgb(38, 22, 56);
     --scrim: rgba(6, 3, 10, 0.82);
+    --green: rgb(46, 168, 38);
+    --go: #23883a;
+    --go-hover: #2a9a43;
+    --signin: var(--brand-muted);
+    --signin-hover: var(--brand-muted-hover);
+    --foo-bg: rgb(17, 9, 26);
     background: linear-gradient(-30deg, rgb(52, 16, 74), rgb(13, 8, 24), rgb(52, 22, 9));
     background-size: 400% 400%;
-
-    .home-ps-3 .images{
-        img{ display: none; }
-        .snow-bottom{ background: rgb(32, 20, 44); } // dark ground
+}
+@media (prefers-reduced-motion: reduce){
+    body.season-summer, body.season-halloween{ animation: none !important; }
+}
+// the item list's toolbar sticks over the drifting sky: a solid box in the window colour instead of a page-wide strip
+body.season-summer, body.season-halloween{
+    .items-ps .filter-bar{
+        margin-left: 0;
+        margin-right: 0;
+        padding: .6rem .75rem;
+        border-bottom: 0;
+        border-radius: var(--r-lg);
+        background: var(--dialog);
     }
 }
 
@@ -98,13 +136,11 @@ body.season-smissmas{
     --violet-2: #e05a55;
 }
 
-// menu bar, its dropdowns, sign-in button and footer follow the season (Smissmas keeps the normal navy)
+// menu bar, its dropdowns, sign-in button and footer follow the season (Smissmas keeps the Lamplight night)
 body.season-summer{ --season-bar: rgb(30, 21, 15); --nav-card: linear-gradient(180deg, rgb(46, 31, 21) 0%, rgb(30, 21, 15) 100%); }
 body.season-halloween{ --season-bar: rgb(17, 9, 26); --nav-card: linear-gradient(180deg, rgb(32, 16, 48) 0%, rgb(17, 9, 26) 100%); }
 body.season-summer, body.season-halloween{
     header .nav-wrapper{ background: var(--season-bar) !important; }
-    footer{ background-color: var(--season-bar) !important; }
-    .nav-signin, .login-request a[href="/auth/steam"]{ background: var(--brand-muted) !important; }
 }
 
 // the few spots that still carry the normal blue-violet tint

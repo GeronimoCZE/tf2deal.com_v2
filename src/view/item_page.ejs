@@ -124,18 +124,23 @@
                                             </label>
                                         <% } %>
                                         <%# Buy first: it is what most visitors came for (serial position) %>
+                                        <%# a ticket per side: what it costs or pays, how many, and the button %>
+                                        <div class="item__tickets">
                                         <div class="item__trade buy">
-                                            <button class="item__btn <% if(info.item?.stock?.cur > 0){ %> active <% } %>" id="buy"><span class="icon icon-credit"></span> <%= __('item.buy') %></button>
+                                            <span class="ticket-label"><%= __('item.buy_for') %></span>
                                             <span class="price" id="buy-price"><%= info.shown.buy_price %></span>
                                             <span class="stock <%= info.shown.stock > 0 ? 'yes' : 'no' %>"><%- __('item.in_stock_html', { count: '<span>' + info.shown.stock + '</span>' }) %></span>
+                                            <button class="item__btn <% if(info.item?.stock?.cur > 0){ %> active <% } %>" id="buy"><%= __('item.buy') %></button>
                                         </div>
                                         <% if(info.item?.status == 1){ %>
                                             <div class="item__trade sell">
-                                                <button class="item__btn <% if(info.item?.stock?.cur < info.item?.stock?.limit){ %> active <% } %>" id="sell"><span class="icon icon-credit"></span> <%= __('item.sell') %></button>
+                                                <span class="ticket-label"><%= __('item.sell_for') %></span>
                                                 <span class="price" id="sell-price"><%= info.shown.sell_price %></span>
                                                 <span class="stock <%= info.shown.can_sell > 0 ? 'yes' : 'no' %>"><%- __('item.can_buy_html', { count: '<span>' + info.shown.can_sell + '</span>' }) %></span>
+                                                <button class="item__btn <% if(info.item?.stock?.cur < info.item?.stock?.limit){ %> active <% } %>" id="sell"><%= __('item.sell') %></button>
                                             </div>
                                         <% } %>
+                                        </div>
                                         <% if (info.item?.stock?.limit === 0) { %>
                                             <div class="stock-limit"><%= __('item.cant_trade_now') %></div>
                                         <% } %>
@@ -148,7 +153,7 @@
                                 </div>
                             </div>
 
-                            <h2 class="item-header sales" style="margin-top: 2rem">
+                            <h2 class="item-header sales">
                                 <%= __('js.item.sales_title') %>
                             </h2>
                             <div class="item_content sales" id="item-sales">
@@ -167,7 +172,7 @@
                                 <p class="sales-total"></p>
                             </div>
 
-                            <h2 class="item-header history" style="margin-top: 2rem">
+                            <h2 class="item-header history">
                                 <%= __('item.price_history') %>
                             </h2>
                             <div class="item_content">
@@ -192,7 +197,7 @@
                             <% if (info.faq?.length) { %>
                             <%# questions people search about the item, answered from its own prices, stock and sales (fn.item_faq) %>
                             <section class="item-faq" aria-labelledby="item-faq-title">
-                                <h2 class="item-header faq" id="item-faq-title" style="margin-top: 2rem"><%= __('item.faq_title', { name: info.page_name || info.item?.bp_sku }) %></h2>
+                                <h2 class="item-header faq" id="item-faq-title"><%= __('item.faq_title', { name: info.page_name || info.item?.bp_sku }) %></h2>
                                 <div class="item_content faq">
                                     <% info.faq.forEach(({ q, a }) => { %>
                                     <h3 class="faq-q"><%= q %></h3>
@@ -205,7 +210,7 @@
                             <% if (info.collection && info.collection.items.length > 0) { %>
                             <%# the item's TF2 collection (item_manager's item_collection): each item once, in its plainest
                                 version, highest grade first; this item shown as this page shows it %>
-                            <h2 class="item-header collection" id="collection" style="margin-top: 2rem">
+                            <h2 class="item-header collection" id="collection">
                                 <span translate="no"><%= info.collection.name %></span>
                                 <span class="collection-count"><%= __('item.collection_count', { count: info.collection.items.length }) %></span>
                             </h2>
@@ -240,7 +245,7 @@
                             <% } %>
 
                             <% if (info.result.sameName.length > 0) { %>
-                            <h2 class="item-header similarName" style="margin-top: 2rem">
+                            <h2 class="item-header similarName">
                                 <%= __('item.similar_names') %>
                             </h2>
                             <div class="item_content sim similarName">
@@ -262,7 +267,7 @@
                             <% } %>
 
                             <% if (info.result.sameEffect.length > 0) { %>
-                            <h2 class="item-header similarEffect" style="margin-top: 2rem">
+                            <h2 class="item-header similarEffect">
                                 <%= __('item.similar_effect') %>
                             </h2>
                             <div class="item_content sim similarEffect">
@@ -284,7 +289,7 @@
                             <% } %>
 
                             <% if (info.result.sameTypeQuality.length > 0) { %>
-                            <h2 class="item-header similarType" style="margin-top: 2rem">
+                            <h2 class="item-header similarType">
                                 <%= __('item.similar_type') %>
                             </h2>
                             <div class="item_content sim similarType">

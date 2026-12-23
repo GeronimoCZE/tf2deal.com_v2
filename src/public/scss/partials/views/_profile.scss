@@ -319,7 +319,7 @@ $highlight-color: rgba(var(--tint-rgb), 0.16);
         min-height: 10rem;
         .detail .value a{
             color: var(--ink);
-            &:hover{ color: #b88ef7; }
+            &:hover{ color: var(--link, var(--violet)); }
         }
     }
     .profile-message{
@@ -329,7 +329,7 @@ $highlight-color: rgba(var(--tint-rgb), 0.16);
         font-size: 17px;
         a{
             display: inline;
-            color: #b88ef7;
+            color: var(--link, var(--violet));
             font-weight: bold;
         }
     }
@@ -522,8 +522,6 @@ $highlight-color: rgba(var(--tint-rgb), 0.16);
             color: var(--ink-2);
             font-size: 15px;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: .04em;
         }
 
         // a prize: picture, name, the three delivery steps, what to do now

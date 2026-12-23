@@ -1,0 +1,180 @@
+// Workshop redesign: what every page shares. Imported last (style.scss), so these win over the older partials.
+
+body{
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11" 1, "ss03" 1; // Inter: the single-storey a reads warmer, rounded quotes
+}
+::selection{ background: rgba(255, 181, 71, 0.32); color: var(--ink); }
+
+// headings that still carry the old heading face by hand
+h1, h2{ text-wrap: balance; }
+
+// the lit dot of something live (trading online, latest trades)
+.ws-dot{
+    display: inline-block;
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    margin-right: .5rem;
+    border-radius: 50%;
+    background: var(--ink-3);
+    vertical-align: .08em;
+    &.live{ background: var(--amber); }
+}
+.online .ws-dot, .ws-dot.on{ background: var(--stock-yes); }
+.offline .ws-dot{ background: var(--danger); }
+
+// a section of a page: the stencil label and the title on the left, a link to the rest on the right
+.ws-section-head{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin: 0 0 1.25rem 0;
+    h2{ @include section-title; margin: 0 !important; }
+}
+.ws-more{
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    flex: none;
+    padding: .25rem 0;
+    color: var(--link) !important;
+    font-size: .9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    span{ transition: transform var(--t) var(--ease); }
+    &:hover{ color: var(--ink) !important; }
+    &:focus-visible{ outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+}
+.ws-empty{
+    padding: 2rem 1.25rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r-lg);
+    color: var(--ink-3);
+    font-size: .9375rem;
+    text-align: center;
+    a{ color: var(--link); }
+}
+
+// the lines under the menu: not signed in, the bots out of reach. A quiet line on the page column with a dot that
+// says how serious it is (amber: do something, red: something is wrong), not a coloured banner
+header .trade-status-bar, header .bots-status-bar.online.false{
+    box-sizing: border-box !important;
+    width: auto !important;
+    max-width: calc(var(--content-wide) + 2 * var(--gutter)) !important;
+    margin: .6rem auto 0 auto !important;
+    padding: 0 var(--gutter) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--ink-2) !important;
+    font-size: .875rem !important;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0 !important;
+    text-align: left !important;
+    &::before{
+        content: "";
+        display: inline-block;
+        width: .45rem;
+        height: .45rem;
+        margin-right: .55rem;
+        border-radius: 50%;
+        background: var(--amber);
+        vertical-align: .1em;
+    }
+    &.offline::before, &.false::before{ background: var(--danger); }
+}
+header .trade-status-bar.offline, header .bots-status-bar.online.false{ display: block; }
+header .trade-status-bar + .trade-status-bar{ margin-top: .25rem !important; }
+
+// the pop-up messages (iziToast): a solid card like the windows, the kind of message in its title's colour
+body .iziToast{
+    min-height: 0 !important;
+    padding: .55rem 2.5rem .6rem 0 !important;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: var(--r-md) !important;
+    background: var(--dialog) !important;
+    box-shadow: none !important;
+    font-family: var(--font-body) !important;
+    &::after{ display: none !important; }
+    > .iziToast-body{
+        padding-left: 2.6rem !important;
+        .iziToast-icon{ left: .85rem !important; width: 1.05rem !important; height: 1.05rem !important; margin-top: -.53rem !important; filter: invert(1) opacity(.75); }
+        .iziToast-texts{ margin: .1rem 0 0 0 !important; }
+        .iziToast-title{ margin: 0 .5rem 0 0 !important; color: var(--ink) !important; font-size: .875rem !important; font-weight: 650 !important; line-height: 1.4 !important; }
+        .iziToast-message{ margin: 0 !important; color: var(--ink-2) !important; font-size: .875rem !important; line-height: 1.4 !important; }
+    }
+    > .iziToast-close{ filter: invert(1) opacity(.6); background-size: 9px !important; width: 2.25rem !important; }
+    .iziToast-progressbar{ border-radius: 0 0 var(--r-md) var(--r-md); overflow: hidden; > div{ height: 2px !important; background: rgba(var(--tint-rgb), .3) !important; } }
+    &.iziToast-color-red .iziToast-title{ color: #ee8b7c !important; }
+    &.iziToast-color-green .iziToast-title{ color: var(--stock-yes) !important; }
+    &.iziToast-color-yellow .iziToast-title, &.iziToast-color-orange .iziToast-title{ color: var(--amber) !important; }
+}
+// the trade page on phones: the messages sit above the bar with the trade button
+@media (max-width: 899px){
+    body:has(.ws-trade) .iziToast-wrapper-bottomRight, body:has(.ws-trade) .iziToast-wrapper-bottomCenter, body:has(.ws-trade) .iziToast-wrapper-bottomLeft{ bottom: 5.25rem !important; }
+}
+
+// motion: quiet everywhere, and none for visitors who asked for less
+@media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+// the count on a tile that stands for several identical copies (js/plugins/trade.js), wherever tiles are
+.item.stacked{ position: relative; }
+.item .stack-count{
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    min-width: 1.05rem;
+    box-sizing: border-box !important;
+    padding: 2px 4px;
+    border-radius: var(--r-xs);
+    background: rgba(10, 9, 8, 0.78);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: .6875rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    pointer-events: none;
+    @include figures;
+}
+
+// ---- painted from the tokens in every look (Lamplight, the seasons, Midnight, White, Nebula) ----------------------------
+// the menu bar: the page's own colour (or the look's bar colour), a hairline under it
+#site-nav .nav-wrapper, header .nav-wrapper{ background: var(--season-bar, var(--page)) !important; color: var(--ink) !important; }
+// Sign in through Steam: the look's brand colour (the logo violet, Smissmas red), or the look's own (--signin: summer,
+// Scream Fortress and Nebula use their muted brand colour)
+.nav-signin, .login-request a[href="/auth/steam"]{
+    background: var(--signin, var(--brand)) !important;
+    color: #fff !important;
+    &:hover{ background: var(--signin-hover, var(--brand-hover)) !important; }
+    span{ color: #fff !important; }
+}
+// windows: a solid card over the dimmed page (the page-wide dialog rule in _partials.scss paints them near black)
+dialog{
+    background: var(--dialog) !important;
+    color: var(--ink);
+    &::backdrop{ background: var(--scrim); }
+    button[data-close-modal]{ background: var(--dialog) !important; color: var(--ink-2); }
+}
+.notif-panel{ background: var(--dialog); }
+select option{ background: var(--well); color: var(--ink); }
+.e404-text .e404-heading{ color: var(--amber) !important; }
+.site-announcement{
+    background: rgba(var(--tint-rgb), 0.1);
+    .site-announcement-dot{ background: var(--amber); }
+    &.level-warning{ background: rgba(255, 181, 71, 0.14); .site-announcement-dot{ background: var(--amber); } }
+    &.level-danger{ background: rgba(224, 96, 79, 0.16); .site-announcement-dot{ background: var(--danger); } }
+}

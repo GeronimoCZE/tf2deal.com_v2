@@ -22,13 +22,14 @@
                   </div>
 
                   <div class="gw-info">
+                    <h1 translate="no"><% if (g.prize?.priced === false) { %><%= g.item.bp_sku %><% } else { %><a href="<%= lurl('/items/' + encodeURIComponent(g.item.bp_sku)) %>"><%= g.item.bp_sku %></a><% } %></h1>
+                    <%# running, waiting for entries, or over: under the prize's name %>
                     <% if (live) { %>
                       <span class="gw-live when-running"><i></i><%= __('giveaway.current') %></span>
                       <span class="gw-live is-waiting when-waiting"><i></i><%= __('giveaway.waiting_label') %></span>
                     <% } else { %>
                       <span class="gw-live is-over"><%= g.status == 'cancelled' ? __('giveaway.cancelled_label') : __('giveaway.ended_label') %></span>
                     <% } %>
-                    <h1 translate="no"><% if (g.prize?.priced === false) { %><%= g.item.bp_sku %><% } else { %><a href="<%= lurl('/items/' + encodeURIComponent(g.item.bp_sku)) %>"><%= g.item.bp_sku %></a><% } %></h1>
                     <% if (g.description) { %><p class="description" lang="<%= lang_tags[g.description_lang] %>"><%= g.description_shown %><% if (g.description_translated) { %> <span class="ai-note"><%= __('common.ai_translated') %></span><% } %></p><% } %>
 
                     <% if (live) { %>

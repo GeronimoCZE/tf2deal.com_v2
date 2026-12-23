@@ -2,6 +2,7 @@
 @import './helpers/variables';
 @import './helpers/media-queries';
 @import './helpers/design';
+@import './workshop/mixins'; // the Workshop redesign's shared pieces (item card, item tile, containers)
 @import './helpers/icons';
 @import './helpers/micromodal.scss';
 @import './helpers/microtip.scss';
@@ -23,7 +24,6 @@
     --q-decorated: #FAFAFA; 
     --q-self-made: #70B04A;
     --q-community: #70B04A;
-    --link: #80a8e5;
 }
 
 $content_max_width : 1800px;
@@ -383,10 +383,11 @@ main{
     .page-section{
         display: block;
         position: relative;
-        max-width: calc(1380px - 2rem);
+        box-sizing: border-box !important; // the menu's column (workshop/_mixins.scss ws-container): edges line up
+        max-width: calc(var(--content) + 2 * var(--gutter));
         margin: 0 auto;
         min-height: 850px;
-        padding: 0 1rem 0 1rem;
+        padding: 0 var(--gutter) 0 var(--gutter);
         &.center{
             @include flexCenter();
         }
@@ -823,6 +824,8 @@ span.lang{
 @import './partials/quality';
 @import './partials/lamplight';
 @import './partials/assistant'; // the chat helper (after quality: it uses the quality glow)
+@import './workshop/base';  // the Workshop redesign: what every page shares, then the menu
+@import './workshop/nav';
 
 #openChat {
     position: fixed;

@@ -237,12 +237,19 @@
     "tools_link": "Ver todas as ferramentas",
     "cta_title": "Pronto para trocar?",
     "cta_text": "Escolha seus itens e nossos bots enviam a oferta de troca na Steam.",
-    "hero_kicker": "Bots de trade de TF2 automáticos",
     "popular_title": "Itens populares em estoque",
     "popular_all": "Todos os itens",
     "categories_label": "Categorias de itens",
-    "kicker_trades": "Ao vivo",
-    "kicker_popular": "Em estoque agora"
+    "hero_lead": "Nossos bots de troca automáticos da Steam compram, vendem e trocam itens de Team Fortress 2 com você a qualquer hora. Escolha os itens e a oferta de troca chega em segundos.",
+    "status_label": "Trocas",
+    "stat_online_now": "{count} no site agora",
+    "popular_empty": "Os bots estão repondo o estoque agora.",
+    "how_1_title": "Entre com a Steam",
+    "how_1": "Adicione sua URL de troca da Steam uma vez, para os bots saberem para onde enviar a oferta.",
+    "how_2_title": "Escolha os itens",
+    "how_3_title": "Aceite a oferta na Steam",
+    "how_3": "Um bot envia a oferta de troca em segundos. Confira os itens e aceite na Steam.",
+    "faq_more_html": "As respostas para o que mais nos perguntam. Outra dúvida? <a href=\"{url}\">Abra um ticket de suporte</a>."
   },
   "filters": {
     "none": "Nenhum",
@@ -293,7 +300,13 @@
     "your_order": "Seu pedido de troca",
     "timeout_title": "Você recebeu um bloqueio temporário!",
     "timeout_text": "Modificar os atributos HTML 'data-' é proibido e resulta em um bloqueio temporário de trocas.",
-    "timeout_ends": "Seu bloqueio termina em:"
+    "timeout_ends": "Seu bloqueio termina em:",
+    "you_give": "Você dá",
+    "you_get": "Você recebe",
+    "your_inventory": "Seu inventário",
+    "bot_stock": "Estoque dos nossos bots",
+    "add_hint": "Clique em um item de qualquer inventário para adicioná-lo à troca. Clique nele aqui para tirá-lo.",
+    "signin_hint": "Entre pela Steam para ver seu inventário e adicionar seus itens à troca."
   },
   "js": {
     "common": {
@@ -315,7 +328,7 @@
     },
     "profile": {
       "no_trades_html": "Você ainda não fez trocas conosco. <a href=\"{url}\">Começar a trocar</a>",
-      "wishlist_empty_html": "Sua lista de desejos está vazia. Abra qualquer item e clique em <b>&#10084; Lista de desejos</b> para salvá-lo aqui.",
+      "wishlist_empty_html": "Sua lista de desejos está vazia. Abra qualquer item e clique em <b>Lista de desejos</b> para salvá-lo aqui.",
       "no_longer_listed": "Não está mais listado",
       "remove_from_wishlist": "Remover da lista de desejos",
       "removed": "Removido",
@@ -466,8 +479,8 @@
     },
     "item": {
       "unusual_effect": "Efeito Unusual: {name}",
-      "wishlisted": "✓ Na lista de desejos",
-      "wishlist": "❤ Lista de desejos",
+      "wishlisted": "Na lista de desejos",
+      "wishlist": "Lista de desejos",
       "wishlist_removed": "Item removido da lista de desejos.",
       "wishlist_remove_failed": "Falha ao remover o item da lista de desejos.",
       "too_many_items": "Itens demais",
@@ -782,7 +795,7 @@
   "item": {
     "inactive": "Item inativo",
     "inactive_hint": "Você só pode comprar este item se houver estoque.",
-    "wishlist": "❤ Lista de desejos",
+    "wishlist": "Lista de desejos",
     "classes": "Classes",
     "killstreak_tier": "Nível de killstreak:",
     "paint": "Tinta:",
@@ -822,7 +835,9 @@
     "faq_stock_no": "Agora não. Volta ao estoque quando alguém vende um para os nossos bots.",
     "faq_sold_q": "Com que frequência {name} é vendido?",
     "faq_sold_a": "Nossos bots venderam {count} nos últimos 30 dias.",
-    "breadcrumb": "Trilha de navegação"
+    "breadcrumb": "Trilha de navegação",
+    "buy_for": "Comprar por",
+    "sell_for": "Vender por"
   },
   "giveaway": {
     "current": "Sorteio atual",
@@ -954,7 +969,6 @@
     "bots_error": "Falha ao carregar os dados dos bots. Tente atualizar a página."
   },
   "keys": {
-    "kicker": "Banco de chaves",
     "h1": "Troque chaves e metal",
     "lede": "Nossos bots banco trocam Mann Co. Supply Crate Keys por Refined Metal e vice-versa, até {max} chaves por troca. Escolha um bot e quantas chaves, depois aceite a oferta da Steam que ele te enviar.",
     "we_sell_hint": "O que você paga por chave ao comprar",
@@ -1084,7 +1098,6 @@
     "no_optional": "No momento, o TF2Deal.com não usa cookies opcionais."
   },
   "welcome": {
-    "kicker": "Prazer em conhecer você",
     "title": "Bem-vindo ao TF2Deal!",
     "intro": "Obrigado pela visita! O TF2Deal é um site de trocas de TF2 que venho construindo no meu tempo livre desde 2020, com um objetivo: trocas justas e rápidas, sem esperar alguém responder. Nossos bots estão prontos quando você estiver, então dê uma olhada.",
     "signature": "Nikolas, a pessoa por trás do TF2Deal",
@@ -1113,7 +1126,6 @@
     "go": "Vamos lá"
   },
   "trade_url": {
-    "kicker": "Um último passo",
     "title": "Adicione sua URL de troca da Steam",
     "intro": "Olá, {name}! Nossos bots enviam itens por ofertas de troca da Steam, e sua URL de troca é como eles chegam até você. Ela só permite que enviem ofertas: você continua conferindo e aceitando cada troca.",
     "step_open": "Abra as configurações de ofertas de troca na Steam.",
@@ -1127,11 +1139,9 @@
     "sign_out": "Sair"
   },
   "news": {
-    "kicker": "Novidade no TF2Deal",
     "link": "Novidades",
     "all": "Todas as novidades",
     "page": {
-      "kicker": "Atualizações do site",
       "h1": "Novidades no TF2Deal",
       "intro": "Todos os recursos que adicionamos ao site, do mais novo ao mais antigo, com o dia e a hora em que entraram no ar.",
       "elsewhere_html": "Os sorteios ficam na página {giveaway}, e os guias de trading e notícias de preços, no {blog}.",
@@ -1205,6 +1215,11 @@
       "today_trades": {
         "title": "Últimas trocas: todas as de hoje",
         "text": "As últimas trocas na página inicial agora mostram cada troca feita hoje, a mais recente no topo, uma abaixo da outra. Toque em Mostrar mais 5 para percorrer o dia inteiro."
+      },
+      "redesign": {
+        "title": "O TF2Deal de cara nova",
+        "text": "Todas as páginas foram redesenhadas em torno da troca. A página de troca agora é uma única mesa: seus itens, a troca e o nosso estoque lado a lado, com o preço embaixo de cada item. As páginas de item mostram de relance quanto um item custa e quanto pagamos por ele, e a lista de itens, a página inicial e todos os temas receberam o mesmo cuidado. Tudo funciona como antes.",
+        "button": "Abrir a página de troca"
       }
     }
   },
