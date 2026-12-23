@@ -28,6 +28,7 @@ import * as manual_prices from '../../service/manual_prices.js';
 import * as bot_accounts from '../../service/bot_accounts.js';
 import * as steam_browser from '../../service/steam_browser.js';
 import * as bot_browser from '../../service/bot_browser.js';
+import * as effect_pictures from '../../service/effect_pictures.js';
 import * as latest_trades from '../../service/latest_trades.js';
 import { notification_model } from '../../model/Notification.js';
 import { clients as settings_clients } from '../../service/settings_socket.js';
@@ -63,6 +64,9 @@ router.use('/', (req, res, next) => {
   }
   next()
 });
+
+// the admin extension that can download backpack.tf's effect pictures (extension/background.js 'effects')
+const EFFECTS_EXTENSION = '1.3.0'
 
 const valid_id = (req, res, next) => {
   if(mongoose.Types.ObjectId.isValid(req.params.id)){ return next(); }
@@ -623,6 +627,32 @@ router.get('/bot_browser/extension.zip', (req, res) => {
 
 router.get('/bot_browser/version', (req, res) => {
   res.json({ status: 'ok', version: bot_browser.extension_version(), min: bot_browser.MIN_EXTENSION });
+});
+
+/* ========================= UNUSUAL EFFECT PICTURES (service/effect_pictures.js) ========================= */
+// The site keeps its own copies of backpack.tf's effect pictures; the admin's browser downloads the missing ones through
+// the admin extension (Overview → "Unusual effect pictures") and sends them here in batches.
+
+router.get('/effect_pictures', db_ready, async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { dir, ...summary } = await effect_pictures.summary();
+    res.json({ status: 'ok', ...summary, min_extension: EFFECTS_EXTENSION });
+  } catch (err) {
+    console.error('Effect pictures: not counted:', err?.message || err);
+    res.status(503).json({ status: 'error', message: 'The item database didn\'t answer. Try again in a minute.' });
+  }
+});
+
+// { pictures: [{ name: "13_94x94.png", data: <base64 PNG> }] }, its own content type: the site's JSON parser stops at 1 MB
+router.post('/effect_pictures', express.json({ type: 'application/vnd.tf2deal.effects+json', limit: '12mb' }), async (req, res) => {
+  try {
+    const result = await effect_pictures.save_many(req.body?.pictures);
+    res.status(result.status == 'ok' ? 200 : 400).json(result);
+  } catch (err) {
+    console.error('Effect pictures: not saved:', err?.message || err);
+    res.status(500).json({ status: 'error', message: 'The site couldn\'t save the pictures.' });
+  }
 });
 
 /* ========================= PRICES SET BY HAND (service/manual_prices.js) ========================= */

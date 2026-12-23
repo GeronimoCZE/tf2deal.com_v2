@@ -172,6 +172,41 @@ const open = async (bot, targets, origin) => {
   return { ok: true, name: bot.name || bot.steamid }
 }
 
+// Unusual effect pictures for the site (Admin → Overview → "Unusual effect pictures", src/service/effect_pictures.js).
+// Browsers don't show backpack.tf's pictures inside other sites' pages and backpack.tf refuses the site's server, but
+// the admin's own browser may download them (this extension may read backpack.tf). The admin page sends the names the
+// site is missing, at most 40 at a time; we download each from backpack.tf (with this browser's backpack.tf cookies, so a
+// check the admin passed there counts) and hand back the PNGs, which the page uploads to the site. Nothing else is read.
+const EFFECT_NAME = /^[1-9]\d{0,4}_(94|188|380)x\1\.png$/
+const EFFECTS_AT_ONCE = 4
+const to_base64 = (bytes) => {
+  let text = ''
+  for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000))
+  return btoa(text)
+}
+const effects = async (names) => {
+  if (!Array.isArray(names) || names.length > 40 || !names.every((n) => typeof n == 'string' && EFFECT_NAME.test(n))) return { ok: false, error: 'bad_request' }
+  const pictures = [], failed = []
+  let next = 0
+  const worker = async () => {
+    while (next < names.length) {
+      const name = names[next++]
+      try {
+        const res = await fetch(`https://backpack.tf/images/440/particles/${name}`, { credentials: 'include', cache: 'no-store' })
+        if (!res.ok) { failed.push({ name, status: res.status, check: Boolean(res.headers.get('cf-mitigated')) }); continue }
+        const bytes = new Uint8Array(await res.arrayBuffer())
+        const png = bytes.length > 8 && bytes.length <= 2 * 1024 * 1024 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4e && bytes[3] == 0x47
+        if (!png) { failed.push({ name, status: 'not_png', check: /html/i.test(res.headers.get('content-type') || '') }); continue }
+        pictures.push({ name, data: to_base64(bytes) })
+      } catch (e) {
+        failed.push({ name, status: 'network' })
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: EFFECTS_AT_ONCE }, worker))
+  return { ok: true, pictures, failed }
+}
+
 const SITE = /^(https:\/\/(www\.)?tf2deal\.com|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)(\/|$)/
 const ADMIN_PAGE = /^(https:\/\/(www\.)?tf2deal\.com|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)\/admin(\/|[?#]|$)/
 
@@ -180,6 +215,12 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     // only the admin panel (bridge.js) opens a window; its lease is checked on the same site
     if (!sender.tab || !ADMIN_PAGE.test(sender.url || '')) { reply({ ok: false, error: 'bad_request' }); return false }
     open(msg.bot, msg.targets, new URL(sender.url).origin).then(reply, (e) => reply({ ok: false, error: String(e?.message || e) }))
+    return true
+  }
+  if (msg?.type == 'effects') {
+    // only the admin panel (bridge.js) asks for effect pictures
+    if (!sender.tab || !ADMIN_PAGE.test(sender.url || '')) { reply({ ok: false, error: 'bad_request' }); return false }
+    effects(msg.names).then(reply, (e) => reply({ ok: false, error: String(e?.message || e) }))
     return true
   }
   if (msg?.type == 'check') {

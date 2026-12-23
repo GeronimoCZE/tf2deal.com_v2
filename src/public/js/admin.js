@@ -7,7 +7,7 @@
     // an unusual's effect picture behind its own picture (same rule as effect_pic in js/plugins/trade.js)
     const effect_style = (effectID) => {
         const id = Number(effectID)
-        return (Number.isInteger(id) && id > 0) ? ` style="background-image: url('https://backpack.tf/images/440/particles/${id}_94x94.png')"` : ''
+        return (Number.isInteger(id) && id > 0) ? ` style="background-image: url('/img/particles/${id}_94x94.png')"` : ''
     }
 
     const api = async (url, body) => {
@@ -503,7 +503,8 @@
         </${href ? 'a' : 'div'}>`
 
     const overview = async (root) => {
-        root.innerHTML = head('Overview', 'What is happening on the site right now. Updates by itself every 15 seconds.') + '<div id="ov-body"><div class="admin-loading"><span class="admin-spinner"></span> Loading…</div></div>'
+        root.innerHTML = head('Overview', 'What is happening on the site right now. Updates by itself every 15 seconds.') + '<div id="ov-body"><div class="admin-loading"><span class="admin-spinner"></span> Loading…</div></div><div class="admin-grid" id="ov-effects"></div>'
+        effect_pictures(root.querySelector('#ov-effects')) // not part of the 15-second redraw: a download can take a minute
 
         const draw = async () => {
             const res = await api('/api/admin/overview')
@@ -562,6 +563,92 @@
         const on_live = (type) => { if(type == 'changed' || type == 'init'){ draw() } }
         live.listeners.add(on_live)
         return () => { clearInterval(timer); live.listeners.delete(on_live) }
+    }
+
+    /* ========================= UNUSUAL EFFECT PICTURES ========================= */
+
+    // Browsers don't show backpack.tf's effect pictures inside our pages and backpack.tf refuses the site's server, so the
+    // site keeps its own copies (src/service/effect_pictures.js). This browser downloads the missing ones from backpack.tf
+    // through the admin extension (extension/background.js 'effects', 1.3.0 or newer) and uploads them to the site.
+    const version_at_least = (have, need) => {
+        const a = String(have || '').split('.').map(Number), b = String(need || '').split('.').map(Number)
+        for (let i = 0; i < 3; i++) { if((a[i] || 0) != (b[i] || 0)){ return (a[i] || 0) > (b[i] || 0) } }
+        return true
+    }
+    // the extension's answer for one batch of names (bridge.js relays it)
+    const extension_effects = (names) => new Promise((resolve) => {
+        const id = Math.random().toString(36).slice(2)
+        const done = (answer) => { window.removeEventListener('message', on); clearTimeout(timer); resolve(answer) }
+        const on = (e) => { if(e.source === window && e.data?.type == 'td-bot-browser:effects-done' && e.data.id === id){ done(e.data) } }
+        const timer = setTimeout(() => done({ ok: false, error: 'The extension did not answer. Reload it on the extensions page and try again.' }), 120000)
+        window.addEventListener('message', on)
+        window.postMessage({ type: 'td-bot-browser:effects', id, names }, location.origin)
+    })
+    const upload_effects = async (pictures) => {
+        try {
+            const res = await fetch('/api/admin/effect_pictures', { method: 'POST', headers: { 'Content-Type': 'application/vnd.tf2deal.effects+json' }, body: JSON.stringify({ pictures }) })
+            const data = await res.json().catch(() => ({}))
+            if(res.status == 511 && !api.locked){ api.locked = true; location.assign('/login') }
+            return res.ok ? data : { status: 'error', message: data.message || `Upload failed (${res.status})` }
+        } catch (error) {
+            return { status: 'error', message: "Couldn't reach the server." }
+        }
+    }
+
+    const effect_pictures = async (box, result = '') => {
+        if(!box){ return }
+        const res = await api('/api/admin/effect_pictures')
+        if(!box.isConnected){ return }
+        if(res.status != 'ok'){ box.innerHTML = `<div class="admin-card"><h3>Unusual effect pictures</h3><p class="admin-error">${esc(res.message)}</p></div>`; return }
+        const have = document.documentElement.dataset.tdBotBrowser
+        const ready = have && version_at_least(have, res.min_extension)
+        const missing = res.missing || []
+        const BACKPACK_TEST = 'https://backpack.tf/images/440/particles/13_94x94.png'
+        box.innerHTML = `<div class="admin-card wide">
+            <h3>Unusual effect pictures</h3>
+            <p>Unusual cards show backpack.tf's effect picture behind the item. Browsers don't show backpack.tf's pictures inside other sites and backpack.tf blocks our server, so the site keeps its own copies. <strong>${num(res.stored)}</strong> stored${missing.length ? `, <span class="admin-bad">${num(missing.length)} missing</span>` : ', none missing'} (${num(res.effects)} effects in the item database, ${num(res.wanted)} pictures in the sizes pages use).</p>
+            ${result ? `<p>${result}</p>` : ''}
+            ${missing.length ? (ready
+                ? `<p class="muted">This browser downloads them from backpack.tf through your admin extension and saves them on the site. It takes a minute or two; keep this page open.</p>
+                   <div class="admin-card-foot"><span class="muted" id="ef-progress"></span><button type="button" class="primary" id="ef-get">Get ${num(missing.length)} pictures</button></div>`
+                : `<p class="muted">Getting them needs the admin extension ${esc(res.min_extension)} or newer in this browser${have ? ` (this one has ${esc(have)})` : ''}. Download it, unzip it over the old extension folder, then click Reload on the extension in <code>edge://extensions</code> (Chrome: <code>chrome://extensions</code>) and reload this page. New install: docs/BOT_BROWSER.md.</p>
+                   <a class="admin-link" href="/api/admin/bot_browser/extension.zip" download>Download the extension →</a>`)
+              : ''}
+        </div>`
+
+        box.querySelector('#ef-get')?.addEventListener('click', async (e) => {
+            const btn = e.currentTarget
+            const progress = box.querySelector('#ef-progress')
+            btn.disabled = true
+            let saved = 0, asked = 0, stop = ''
+            const failed = []
+            for (let i = 0; i < missing.length && !stop; i += 30) {
+                const names = missing.slice(i, i + 30)
+                const got = await extension_effects(names)
+                if(!got.ok){ stop = esc(got.error || 'The extension could not download them.'); break }
+                failed.push(...(got.failed || []))
+                // a few MB per upload at most
+                const pictures = got.pictures || []
+                for (let j = 0; j < pictures.length; j += 15) {
+                    const up = await upload_effects(pictures.slice(j, j + 15))
+                    if(up.status != 'ok'){ stop = esc(up.message || 'Upload failed.'); break }
+                    saved += up.saved || 0
+                }
+                asked += names.length
+                if(progress){ progress.textContent = `${num(asked)} of ${num(missing.length)} done, ${num(saved)} saved` }
+                // backpack.tf wants this browser to pass its check first: nothing more will come through
+                if(!pictures.length && (got.failed || []).some((f) => f.check)){ stop = 'check'; break }
+            }
+            const not_there = failed.filter((f) => f.status == 404).length
+            const checks = failed.filter((f) => f.check).length
+            const other = failed.length - not_there - checks
+            const parts = [`<span class="tr-done">${num(saved)} picture${saved == 1 ? '' : 's'} saved.</span>`]
+            if(not_there){ parts.push(`${num(not_there)} aren't on backpack.tf.`) }
+            if(stop == 'check' || checks){ parts.push(`backpack.tf asked this browser for a check first: open <a href="${BACKPACK_TEST}" target="_blank" rel="noopener">one of its pictures</a> in a new tab, wait until it shows, then press the button again.`) }
+            else if(stop){ parts.push(`<span class="admin-bad">Stopped: ${stop}</span>`) }
+            if(other){ parts.push(`${num(other)} couldn't be downloaded; press the button again to retry them.`) }
+            effect_pictures(box, parts.join(' '))
+        })
     }
 
     /* ========================= INVENTORY VALUE ========================= */
