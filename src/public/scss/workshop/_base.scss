@@ -34,7 +34,6 @@ h1, h2{ text-wrap: balance; }
     gap: 1rem 2rem;
     margin: 0 0 1.25rem 0;
     h2{ @include section-title; margin: 0 !important; }
-    .section-kicker{ @include section-kicker; display: flex; align-items: center; }
 }
 .ws-more{
     display: inline-flex;
@@ -155,11 +154,12 @@ body .iziToast{
 // ---- painted from the tokens in every look (Lamplight, the seasons, Midnight, White, Nebula) ----------------------------
 // the menu bar: the page's own colour (or the look's bar colour), a hairline under it
 #site-nav .nav-wrapper, header .nav-wrapper{ background: var(--season-bar, var(--page)) !important; color: var(--ink) !important; }
-// Sign in through Steam: the look's brand colour (the logo violet, Smissmas red, summer orange, Scream Fortress purple)
+// Sign in through Steam: the look's brand colour (the logo violet, Smissmas red), or the look's own (--signin: summer,
+// Scream Fortress and Nebula use their muted brand colour)
 .nav-signin, .login-request a[href="/auth/steam"]{
-    background: var(--brand) !important;
+    background: var(--signin, var(--brand)) !important;
     color: #fff !important;
-    &:hover{ background: var(--brand-hover) !important; }
+    &:hover{ background: var(--signin-hover, var(--brand-hover)) !important; }
     span{ color: #fff !important; }
 }
 // windows: a solid card over the dimmed page (the page-wide dialog rule in _partials.scss paints them near black)

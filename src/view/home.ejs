@@ -23,11 +23,10 @@
                         <% const hero_alt = ({ 'season-summer': 'js.alt.hero_summer', 'season-halloween': 'js.alt.hero_halloween' })[season_class] || 'js.alt.hero_cabin' %>
                         <%# the largest picture on the first screen: fetched first and shown as soon as it arrives (no picture fade, data-no-fade) %>
                         <img class="home-background1" data-no-fade fetchpriority="high" width="1920" height="817" sizes="(max-width: 1920px) 100vw, 1920px"
-                            <% if (hero) { %>src="<%= hero %>.webp" srcset="<%= hero %>-960.webp 960w, <%= hero %>.webp 1920w"<% } else { %>src="/img/cabin.webp" srcset="/img/cabin-960.webp 960w, /img/cabin.webp 1920w, /img/cabin-3840.webp 3840w"<% } %> alt="<%= __(hero_alt) %>">
+                            <% if (hero) { %>src="<%= hero %>.webp" srcset="<%= hero %>-960.webp 960w, <%= hero %>.webp 1920w"<% } else { %>src="/img/cabin.webp" srcset="/img/cabin-960.webp 960w, /img/cabin.webp 1920w"<% } %> alt="<%= __(hero_alt) %>">
                     </div>
                     <div class="ws-hero">
                         <div class="home-text">
-                            <p class="kicker"><%= __('home.hero_kicker') %></p>
                             <h1 class="main-text"><%- __('home.hero_html') %></h1>
                             <p class="ws-hero-lead"><%= __('home.hero_lead') %></p>
                             <div class="buttons">
@@ -68,7 +67,6 @@
                 <section class="home-popular ws-section" aria-labelledby="home-popular-title">
                     <header class="ws-section-head">
                         <div>
-                            <span class="section-kicker"><%= __('home.kicker_popular') %></span>
                             <h2 id="home-popular-title"><%= __('home.popular_title') %></h2>
                         </div>
                         <a class="home-popular-all ws-more" href="<%= lurl('/items') %>?stock=Can+buy"><%= __('home.popular_all') %> <span aria-hidden="true">&rarr;</span></a>
@@ -94,7 +92,6 @@
                     <div class="last-trades">
                         <header class="ws-section-head">
                             <div>
-                                <span class="section-kicker"><span class="ws-dot live" aria-hidden="true"></span><%= __('home.kicker_trades') %></span>
                                 <h2 class="header"><%= __('home.latest_trades') %></h2>
                             </div>
                         </header>
@@ -117,7 +114,6 @@
                         </div>
                     </div>
                     <aside class="ws-how" aria-labelledby="home-how-title">
-                        <span class="section-kicker"><%= __('home.how_kicker') %></span>
                         <h2 id="home-how-title"><%= __('home.intro_title') %></h2>
                         <ol class="ws-steps">
                             <li><h3><%= __('home.how_1_title') %></h3><p><%= __('home.how_1') %></p></li>
@@ -131,7 +127,6 @@
                 <nav class="ws-section ws-catalogue home-categories" aria-labelledby="home-catalogue-title">
                     <header class="ws-section-head">
                         <div>
-                            <span class="section-kicker"><%= __('home.catalogue_kicker') %></span>
                             <h2 id="home-catalogue-title"><%= __('home.categories_label') %></h2>
                         </div>
                         <a class="ws-more" href="<%= lurl('/items') %>"><%= __('home.popular_all') %> <span aria-hidden="true">&rarr;</span></a>
@@ -145,7 +140,6 @@
                 <div class="page-section home-ps-3 ws-section" id="faq">
                     <div class="text-area ws-faq">
                         <div class="ws-faq-intro">
-                            <span class="section-kicker"><%= __('home.faq_kicker') %></span>
                             <h2 class="faq-header"><%= __('faq.title') %></h2>
                             <p><%- __('home.faq_more_html', { url: lurl('/support') }) %></p>
                         </div>

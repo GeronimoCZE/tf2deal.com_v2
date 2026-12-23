@@ -32,8 +32,8 @@
         }
         .text{
             padding: .9rem 1rem 1rem 1rem;
-            .date{ font-size: 14px; color: var(--ink-3); }
-            h2{ font-family: var(--font-heading); font-size: 1.3rem; line-height: 1.25; margin: .3rem 0 .5rem 0; }
+            h2{ font-family: var(--font-heading); font-size: 1.3rem; line-height: 1.25; margin: 0 0 .3rem 0; }
+            .date{ margin: 0 0 .55rem 0; font-size: 14px; color: var(--ink-3); }
             p{ font-size: 16px; color: var(--ink-2); line-height: 1.5; }
             .read-more{
                 display: inline-block;
@@ -143,12 +143,9 @@
             details{ padding: .8rem .9rem; border-radius: var(--r-md); background: var(--surface-2); }
             summary{
                 cursor: pointer;
-                font-family: var(--font-heading);
-                font-size: 13px;
+                font-size: 14px;
                 font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: .06em;
-                color: var(--ink-3);
+                color: var(--ink-2);
                 display: flex;
                 justify-content: space-between;
                 align-items: center;

@@ -237,24 +237,18 @@
     "tools_link": "Voir tous les outils",
     "cta_title": "Prêt à échanger ?",
     "cta_text": "Choisissez vos objets et nos bots vous envoient l'offre d'échange sur Steam.",
-    "hero_kicker": "Bots de trade TF2 automatiques",
     "popular_title": "Objets populaires en stock",
     "popular_all": "Tous les objets",
     "categories_label": "Catégories d'objets",
-    "kicker_trades": "En direct",
-    "kicker_popular": "En stock maintenant",
-    "hero_lead": "Nos bots d'échange Steam achètent, vendent et échangent des objets Team Fortress 2 avec vous à toute heure. Choisissez les objets, l'offre d'échange arrive en quelques secondes.",
+    "hero_lead": "Nos bots d'échange Steam automatiques achètent, vendent et échangent des objets Team Fortress 2 avec vous à toute heure. Choisissez les objets, l'offre d'échange arrive en quelques secondes.",
     "status_label": "Échanges",
     "stat_online_now": "{count} sur le site en ce moment",
     "popular_empty": "Les bots refont leur stock en ce moment.",
-    "how_kicker": "Comment ça marche",
     "how_1_title": "Connectez-vous via Steam",
     "how_1": "Ajoutez une fois votre URL d'échange Steam pour que les bots sachent où envoyer l'offre.",
     "how_2_title": "Choisissez les objets",
     "how_3_title": "Acceptez l'offre sur Steam",
     "how_3": "Un bot envoie l'offre en quelques secondes. Vérifiez les objets, puis acceptez-la sur Steam.",
-    "catalogue_kicker": "Le catalogue",
-    "faq_kicker": "Aide",
     "faq_more_html": "Les réponses aux questions qu'on nous pose le plus. Autre chose ? <a href=\"{url}\">Ouvrez un ticket</a>."
   },
   "filters": {
@@ -975,7 +969,6 @@
     "bots_error": "Impossible de charger les données des bots. Essayez d'actualiser la page."
   },
   "keys": {
-    "kicker": "Banque de clés",
     "h1": "Échangez clés et métal",
     "lede": "Nos bots banque échangent des Mann Co. Supply Crate Keys contre du Refined Metal et inversement, jusqu'à {max} clés par échange. Choisissez un bot et le nombre de clés, puis acceptez l'offre Steam qu'il vous envoie.",
     "we_sell_hint": "Ce que vous payez par clé à l'achat",
@@ -1105,7 +1098,6 @@
     "no_optional": "TF2Deal.com n'utilise actuellement aucun cookie facultatif."
   },
   "welcome": {
-    "kicker": "Ravi de vous rencontrer",
     "title": "Bienvenue sur TF2Deal !",
     "intro": "Merci de votre visite ! TF2Deal est un site d'échange TF2 que je construis sur mon temps libre depuis 2020, avec un seul but : des échanges justes et rapides, sans attendre que quelqu'un réponde. Nos bots sont prêts dès que vous l'êtes, alors prenez le temps de jeter un œil.",
     "signature": "Nikolas, la personne derrière TF2Deal",
@@ -1134,7 +1126,6 @@
     "go": "C'est parti"
   },
   "trade_url": {
-    "kicker": "Une dernière étape",
     "title": "Ajoutez votre URL d'échange Steam",
     "intro": "Bonjour {name} ! Nos bots envoient les objets par des offres d'échange Steam, et votre URL d'échange leur permet de vous joindre. Elle leur permet seulement de vous envoyer des offres : vous vérifiez et acceptez toujours chaque échange vous-même.",
     "step_open": "Ouvrez vos paramètres d'offres d'échange sur Steam.",
@@ -1148,11 +1139,9 @@
     "sign_out": "Se déconnecter"
   },
   "news": {
-    "kicker": "Nouveau sur TF2Deal",
     "link": "Nouveautés",
     "all": "Toutes les nouveautés",
     "page": {
-      "kicker": "Mises à jour du site",
       "h1": "Nouveautés sur TF2Deal",
       "intro": "Toutes les fonctions que nous avons ajoutées au site, de la plus récente à la plus ancienne, avec le jour et l'heure de leur mise en ligne.",
       "elsewhere_html": "Les concours sont sur la page {giveaway}, les guides d'échange et l'actualité des prix sur le {blog}.",

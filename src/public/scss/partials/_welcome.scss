@@ -86,14 +86,6 @@ dialog.td-modal{
         overflow-y: auto;
         overscroll-behavior: contain;
     }
-    .tdm-kicker{
-        margin: 0 0 .3rem 0;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: .08em;
-        text-transform: uppercase;
-        color: var(--amber, var(--violet)); // the lamplight in the normal look
-    }
     h2{
         margin: 0 0 .55rem 0;
         font-family: var(--font-heading);
@@ -104,11 +96,9 @@ dialog.td-modal{
     .tdm-label{
         display: block;
         margin: 1.3rem 0 .6rem 0;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 600;
-        letter-spacing: .06em;
-        text-transform: uppercase;
-        color: var(--ink-3);
+        color: var(--ink-2);
     }
     a{ color: var(--violet); }
     p a{ display: inline; }                // (the site's links are blocks by default)
@@ -313,16 +303,12 @@ dialog.td-modal.news-modal{
         &:hover{ background: var(--surface-3); color: var(--ink); }
         &:focus-visible{ outline-color: var(--violet); }
     }
-    .tdm-kicker{
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: .2rem .55rem;
-        time{
-            color: var(--ink-3);
-            font-weight: 500;
-            letter-spacing: .04em;
-        }
+    // when it went live, under the heading
+    .nm-date{
+        margin: -.25rem 0 .6rem 0;
+        font-size: 13px;
+        color: var(--ink-3);
+        @include figures;
     }
     .nm-text{
         max-width: 32rem;

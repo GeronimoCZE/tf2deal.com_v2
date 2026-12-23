@@ -694,7 +694,7 @@ main .page-section.ws-trade{
                 row-gap: 0;
                 padding: .6rem max(var(--gutter), env(safe-area-inset-left)) calc(.6rem + env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
                 border-top: 1px solid var(--line-strong);
-                background: var(--dock-bg, rgba(var(--page-rgb, 19, 18, 16), .97));
+                background: var(--dock-bg, rgba(var(--page-rgb, 20, 14, 27), .97));
                 .btn.trade-btn{ grid-area: trade; min-height: 3rem; padding: 0 1.25rem; .trade-btn-span{ font-size: 1.25rem; } i.icon{ font-size: 1.1rem; } }
                 .btn.clear-btn{ grid-area: clear; min-height: 1.6rem; font-size: .75rem; }
                 .dock-sum{

@@ -1,93 +1,95 @@
 // ============================================================================
-// VISITOR THEMES (service/season.js THEMES; body.theme-*), Workshop redesign 2026-12
-// Picked in the theme menu or the settings dialog; they stay the same all year. Each one is a whole set of the tokens
-// in helpers/_design.scss (page, boxes, item slots, ink, accent, the green button, stock colours, footer), so every
-// component follows without rules of its own; the few rules after the tokens are what a theme does differently.
-// Boxes stay solid in every theme (plain UI): nothing of a picture or sky shows through text.
+// VISITOR THEMES (service/season.js THEMES; body.theme-*)
+// Picked in the theme menu or the settings dialog; they stay the same all year. Each one keeps its own palette and
+// pictures from before the 2026-12 redesign, as a whole set of the tokens in helpers/_design.scss (page, boxes, item
+// slots, ink, accent, the green button, stock colours, footer), so every component follows without rules of its own;
+// the few rules after the tokens are what a theme does differently. Tokens the redesign added are filled from the same
+// palette: --page is the theme's page colour, --amber its accent (the link colour), --link its links.
 // ============================================================================
 
 body.theme-midnight::before, body.theme-white::before{ display: none; }
 body.theme-midnight, body.theme-white, body.theme-nebula{ animation: none !important; }
 
 // ========================= MIDNIGHT BLACK =========================
-// True black for dark rooms and OLED phones: neutral greys without the workshop's warmth, and one accent, the logo's
-// lavender, where the normal look has its lamplight (kickers, the page you're on, picked items, focus).
+// A true black page (dark screens, OLED phones) with grey boxes and the logo purple as the only colour.
 body.theme-midnight{
     --ink: #ededf2;
-    --ink-2: #c4c4cc;
-    --ink-3: #8f8f99;
+    --ink-2: rgba(232, 232, 240, 0.78);
+    --ink-3: rgba(232, 232, 240, 0.56);
     --page: #000000;
     --page-rgb: 0, 0, 0;
     --tint-rgb: 255, 255, 255;
     --surface: #0d0d10;
-    --surface-2: #16161a;
-    --surface-3: #202026;
-    --line: rgba(255, 255, 255, 0.075);
+    --surface-2: rgba(255, 255, 255, 0.045);
+    --surface-3: rgba(255, 255, 255, 0.085);
+    --line: rgba(255, 255, 255, 0.07);
     --line-strong: rgba(255, 255, 255, 0.18);
-    --tile: #141418;
-    --tile-hover: #1d1d23;
-    --well: #050506;
-    --dialog: #111114;
+    --tile: #151519;
+    --tile-hover: #1e1e24;
+    --well: #060608;
+    --dialog: #121216;
     --scrim: rgba(0, 0, 0, 0.84);
+    --brand: #4f35e5;                       // the logo / filter-bar purple
+    --brand-hover: #5d45ef;
     --brand-muted: #241e3e;
     --brand-muted-hover: #30285a;
-    --amber: #b8a2ff;
-    --violet: #b8a2ff;
-    --violet-2: #b8a2ff;
-    --link: #b8a2ff;
-    --go: #2a7d3e;
-    --go-hover: #31904a;
-    --green-muted: #1e642b;
-    --stock-yes: #7ccf8e;
-    --danger: #d65a50;
+    --violet: #b88ef7;                      // links
+    --violet-2: #9d4ed6;                    // small accents (FAQ markers, footer headings)
+    --amber: #b88ef7;
+    --link: #b88ef7;
+    --green: rgb(46, 168, 38);
+    --green-muted: rgb(30, 100, 43);
+    --go: #23883a;
+    --go-hover: #2a9a43;
     --season-bar: #000000;
-    --nav-card: #111114;
-    --foo-bg: #050506;
-    --foo-band: #0b0b0d;
-    --foo-credits: #000000;
+    --nav-card: #0d0d10;
+    --foo-bg: #070709;
     background: #000;
 }
 
 // ========================= WHITE =========================
-// Daylight: white boxes on a cool pale page, dark ink, the logo purple as the accent and for links. Item slots are a
-// shade darker than their panel so they still read as slots. The home picture stays a night window (below).
+// A light page for daylight: white boxes on a pale grey page, dark ink, the logo purple for the main actions. The home
+// picture stays a night window (below).
 body.theme-white{
     color-scheme: light;
     --ink: #15172b;
-    --ink-2: #3f4257;
-    --ink-3: #626579;
+    --ink-2: rgba(21, 23, 43, 0.8);
+    --ink-3: rgba(21, 23, 43, 0.6);
     --page: #eef0f5;
     --page-rgb: 238, 240, 245;
     --tint-rgb: 79, 53, 229;
     --surface: #ffffff;
-    --surface-2: #f3f3f8;
-    --surface-3: #e9e8f5;
-    --line: rgba(16, 18, 48, 0.1);
+    --surface-2: rgba(79, 53, 229, 0.05);
+    --surface-3: rgba(79, 53, 229, 0.1);
+    --line: rgba(16, 18, 48, 0.09);
     --line-strong: rgba(16, 18, 48, 0.24);
-    --tile: #f2f3f7;
-    --tile-hover: #e8e6fb;
-    --well: #f4f5f9;
+    --tile: #ffffff;
+    --tile-hover: #f4f2ff;
+    --well: #f0f1f6;
     --dialog: #ffffff;
     --scrim: rgba(18, 20, 44, 0.45);
+    --brand: #4f35e5;
+    --brand-hover: #5d45ef;
     --brand-muted: #e8e4fc;
     --brand-muted-hover: #dcd5fb;
-    --amber: #5536d6;
     --violet: #5536d6;
     --violet-2: #7a3fd9;
-    --link: #4429c2;
+    --amber: #5536d6;
+    --link: #5536d6;
+    --green: #23883a;
+    --green-muted: #23883a;
     --go: #23883a;
-    --go-hover: #1d7631;
-    --green-muted: #1d7631;
-    --stock-yes: #217a33;
-    --stock-no: #626579;
+    --go-hover: #2a9a43;
+    --stock-yes: #2c7a1d;
+    --stock-no: #b8283a;
     --danger: #b8283a;
     --season-bar: #ffffff;
     --nav-card: #ffffff;
     --foo-bg: #ffffff;
     --foo-band: #f6f7fa;
-    --foo-credits: #eef0f5;
+    --foo-credits: #f6f7fa;
     --q-decorated: #c4c7d3;                 // the Decorated glow: near white on the dark page, a light grey here
-    --slot: rgba(16, 18, 48, 0.035);        // an item card's picture slot
+    --slot: rgba(16, 18, 48, 0.035);        // an item card's picture slot: white tiles on white boxes still read
     background: var(--page);
     color: var(--ink);
 }
@@ -100,38 +102,42 @@ body.theme-white{
 // sits on a solid sheet of deep indigo (--sheet) so it stands apart from the gas. Accent: stardust cyan.
 body.theme-nebula{
     --ink: #f0eeff;
-    --ink-2: #d9d4f5;
-    --ink-3: #b3abdb;                       // hints stay readable on the brightest gas, not only in the boxes
+    --ink-2: rgba(234, 230, 255, 0.84);
+    --ink-3: rgba(234, 230, 255, 0.72);     // hints stay readable on the brightest gas, not only in the boxes
     --sheet: rgb(11, 8, 32);                // the page under the content: as dark as the darkest gas
     --page: rgb(11, 8, 32);
     --page-rgb: 11, 8, 32;
     --tint-rgb: 150, 124, 255;
     --surface: rgb(20, 16, 52);             // boxes: a step lighter than the sheet
-    --surface-2: rgb(27, 22, 66);
-    --surface-3: rgb(36, 29, 84);
-    --line: rgba(220, 210, 255, 0.09);
-    --line-strong: rgba(220, 210, 255, 0.22);
+    --surface-2: rgba(150, 124, 255, 0.07);
+    --surface-3: rgba(150, 124, 255, 0.13);
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.2);
     --tile: rgb(31, 25, 80);
     --tile-hover: rgb(44, 36, 106);
     --well: rgb(8, 6, 27);
     --dialog: rgb(19, 14, 52);
     --scrim: rgba(4, 2, 16, 0.84);
+    --brand: #4f35e5;                       // the logo purple for the main buttons, as everywhere
+    --brand-hover: #5d45ef;
     --brand-muted: rgb(46, 32, 104);
     --brand-muted-hover: rgb(63, 44, 132);
+    --violet: #8ad8ff;                      // links and selected: the teal glow of the gas, as stardust cyan
+    --violet-2: #d8a2ff;                    // small accents (FAQ markers, footer headings): orchid
     --amber: #8ad8ff;
-    --violet: #8ad8ff;
-    --violet-2: #d8a2ff;
     --link: #8ad8ff;
-    --go: #2a7d3e;
-    --go-hover: #31904a;
+    --green: rgb(46, 168, 38);
     --green-muted: rgb(30, 100, 43);
+    --go: #23883a;
+    --go-hover: #2a9a43;
     --stock-yes: #8fd36c;
+    --stock-no: #ff9fae;
     --danger: #ff8a9a;
+    --signin: var(--brand-muted);
+    --signin-hover: var(--brand-muted-hover);
     --season-bar: rgb(10, 7, 30);
-    --nav-card: rgb(19, 14, 52);
+    --nav-card: linear-gradient(180deg, rgb(24, 17, 60) 0%, rgb(12, 9, 34) 100%);
     --foo-bg: rgb(8, 6, 24);
-    --foo-band: rgb(13, 10, 36);
-    --foo-credits: rgb(5, 4, 16);
     // quality names: lighter, to read on the deep indigo (Unusual purple and Vintage blue most of all)
     --qn-genuine: #8fd6a0;
     --qn-vintage: #a9c0f2;
@@ -203,7 +209,7 @@ canvas.stardust{
 .theme-swatch{
     &.theme-midnight{
         background: var(--sheen),
-            radial-gradient(circle at 70% 30%, rgba(184, 162, 255, 0.8), rgba(184, 162, 255, 0.12) 22%, rgba(184, 162, 255, 0) 40%),
+            radial-gradient(circle at 70% 30%, rgba(184, 142, 247, 0.75), rgba(184, 142, 247, 0.12) 22%, rgba(184, 142, 247, 0) 40%),
             linear-gradient(160deg, rgb(30, 30, 36), rgb(0, 0, 0) 60%);
     }
     &.theme-white{
@@ -227,21 +233,25 @@ body.theme-white{
     // the home picture stays a night scene: its section is a dark window with the normal look's colours inside
     .home-ps-1{
         color-scheme: dark;
-        --ink: #f4eee5;
-        --ink-2: #cbc2b5;
-        --ink-3: #9e9586;
-        --page: #131210;
-        --page-rgb: 19, 18, 16;
-        --tint-rgb: 255, 214, 160;
-        --surface: #1b1a17;
-        --surface-2: #24221e;
-        --surface-3: #2d2a25;
-        --line: rgba(255, 236, 210, 0.08);
-        --line-strong: rgba(255, 236, 210, 0.17);
+        --ink: #f6efe6;
+        --ink-2: #d8cdc4;
+        --ink-3: #a99cae;
+        --page: #140e1b;
+        --page-rgb: 20, 14, 27;
+        --tint-rgb: 190, 160, 255;
+        --surface: #211a2b;
+        --surface-2: #2c2238;
+        --surface-3: #3a2d49;
+        --line: rgba(246, 236, 255, 0.07);
+        --line-strong: rgba(246, 236, 255, 0.18);
+        --brand-muted: #3b2f5c;
+        --brand-muted-hover: #4a3a72;
         --amber: #ffb547;
-        --violet: #f2c27a;
-        --link: #f2c27a;
+        --violet: #c3b0ff;
+        --link: #c3b0ff;
+        --green: rgb(60, 176, 88);
         --stock-yes: #7ccf8e;
+        --stock-no: #a99cae;
         --danger: #d0574a;
         background: var(--page);
         color: var(--ink);
@@ -276,6 +286,9 @@ body.theme-white{
         &.g-elite{ --grade-text: #c0302f; }
     }
     .e404-text .e404-heading{ color: #5536d6 !important; }
+    // item slots in the white inventory panels (trade page, the item page's copies): the palette's pale well, so each
+    // slot still reads as a slot on its white box
+    .item-grid .grid, .items-in-trade .items, .trade_item-view .items{ --tile: var(--well); --tile-hover: #ebe8fb; }
     // item pictures sit on light slots: the dark price strip of the dark looks becomes a pale one
     .tile-price, .item .pure-count{ background: rgba(16, 18, 48, 0.06) !important; }
     .item .stack-count{ background: rgba(21, 23, 43, 0.72); color: #fff; }

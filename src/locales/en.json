@@ -237,24 +237,18 @@
     "tools_link": "Show all tools",
     "cta_title": "Ready to trade?",
     "cta_text": "Pick your items and our bots send you the trade offer on Steam.",
-    "hero_kicker": "Automated TF2 trade bots",
     "popular_title": "Popular items in stock",
     "popular_all": "All items",
     "categories_label": "Item categories",
-    "kicker_trades": "Live",
-    "kicker_popular": "In stock now",
-    "hero_lead": "Our Steam trade bots buy, sell and swap Team Fortress 2 items with you around the clock. Pick the items, and the trade offer arrives in seconds.",
+    "hero_lead": "Our automated Steam trade bots buy, sell and swap Team Fortress 2 items with you around the clock. Pick the items, and the trade offer arrives in seconds.",
     "status_label": "Trading",
     "stat_online_now": "{count} on the site now",
     "popular_empty": "The bots are restocking right now.",
-    "how_kicker": "How it works",
     "how_1_title": "Sign in through Steam",
     "how_1": "Add your Steam trade URL once, so the bots know where to send your offer.",
     "how_2_title": "Pick the items",
     "how_3_title": "Accept the offer on Steam",
     "how_3": "A bot sends the trade offer within seconds. Check the items in it, then accept it in Steam.",
-    "catalogue_kicker": "The catalogue",
-    "faq_kicker": "Help",
     "faq_more_html": "The answers to what traders ask us most. Something else? <a href=\"{url}\">Open a support ticket</a>."
   },
   "filters": {
@@ -974,7 +968,6 @@
     "bots_error": "Failed to load bots data. Try refreshing the page."
   },
   "keys": {
-    "kicker": "Key bank",
     "h1": "Swap keys and metal",
     "lede": "Our bank bots trade Mann Co. Supply Crate Keys for refined metal and back, up to {max} keys a trade. Pick a bot and how many keys, then accept the Steam offer it sends you.",
     "we_sell_hint": "What you pay per key when you buy",
@@ -1104,7 +1097,6 @@
     "no_optional": "There are no optional cookies on TF2Deal.com right now."
   },
   "welcome": {
-    "kicker": "Nice to meet you",
     "title": "Welcome to TF2Deal!",
     "intro": "Thanks for stopping by! TF2Deal is a TF2 trading site I've been building in my free time since 2020, with one goal: fair, quick trades without waiting for anyone to reply. Our bots are ready whenever you are, so take a look around.",
     "signature": "Nikolas, the person behind TF2Deal",
@@ -1133,7 +1125,6 @@
     "go": "Let's go"
   },
   "trade_url": {
-    "kicker": "One last step",
     "title": "Add your Steam trade URL",
     "intro": "Hi {name}! Our bots send items through Steam trade offers, and your trade URL is how they reach you. It only lets them send you offers: you still check and accept every trade yourself.",
     "step_open": "Open your trade offer settings on Steam.",
@@ -1147,11 +1138,9 @@
     "sign_out": "Sign out"
   },
   "news": {
-    "kicker": "New on TF2Deal",
     "link": "What's new",
     "all": "All updates",
     "page": {
-      "kicker": "Site updates",
       "h1": "What's new on TF2Deal",
       "intro": "Every feature we've added to the site, newest first, with the day and time it went live.",
       "elsewhere_html": "Giveaways are on the {giveaway} page, trading guides and price news on the {blog}.",

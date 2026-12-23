@@ -1,45 +1,57 @@
 /* ---------- Lamplight: the site's own look ---------- */
-// The workshop at night (redesign 2026-12): warm graphite boxes on a near-black page, cream text, and the amber of a lit
-// cabin window as the one accent; the logo violet stays for Sign in through Steam, green for the one trading button.
-// No purple page, no moving gradient: the night is in the home picture, the page itself stays calm so the items'
-// quality colours read true (Unusual purple vanished on the old plum boxes).
-// app.js puts .lamplight on <body> for the normal look and for Smissmas (which adds its blizzard, red and green on top).
-// Summer, Scream Fortress and the visitor's own looks (Midnight, White, Nebula) keep their colours: this file only
-// touches body.lamplight. The colours themselves are the :root tokens in helpers/_design.scss; the rules that paint the
-// menu bar, Sign in, windows and notices from the tokens are in workshop/_base.scss and serve every look.
+// A winter night in plum, cream text instead of white, and the warm amber of a lit cabin window as the accent; the
+// logo violet stays for Sign in through Steam, green for the one trading button. The palette itself is the :root
+// tokens in helpers/_design.scss; the rules that paint the menu bar, Sign in, windows and notices from the tokens are
+// in workshop/_base.scss and serve every look.
+// app.js puts .lamplight on <body> for the normal look and for Smissmas (which adds its storm, blizzard, red and green
+// on top). Summer, Scream Fortress and the visitor's own looks (Midnight, White, Nebula) keep their own palettes.
 
 body.lamplight{
-    --season-bar: #131210;                  // the menu bar: the page itself, a hairline under it
-    --nav-card: #1d1b18;                    // menu dropdowns
-    --foo-bg: #171613;                      // the footer
-    --foo-band: #1b1a17;                    // the footer's item categories band
-    --foo-credits: #100f0d;                 // the footer's credit line
-    --brand-muted: #2b2823;                 // chips, picked filters, quiet buttons with a colour of their own
-    --brand-muted-hover: #36322b;
+    --season-bar: #140e1b;                  // the menu bar: the night itself, so it reads as part of the page
+    --nav-card: #211a2b;                    // menu dropdowns
+    --foo-bg: #0f0a15;                      // the footer
+    --foo-band: #1a1322;                    // the footer's item categories band
+    --foo-credits: #0a0610;                 // the footer's credit line
 
     background: var(--page);
     background-size: auto;
     animation: none !important;
     color: var(--ink) !important;
 
-    .item-tooltip{ background: #201e1a !important; }
+    .item-tooltip{ background: #241b30 !important; }
 
     // the admin panel and the admin bar over the shop: the night, a shade darker for the frame
-    &.admin-app{ --admin-page: #121110; --admin-rail: #0c0b0a; }
-    .admin-bar{ background: #0c0b0a; .ab-sub{ background: var(--dialog); } }
+    &.admin-app{ --admin-page: #160f1d; --admin-rail: #0d0912; }
+    .admin-bar{ background: #0d0912; .ab-sub{ background: var(--dialog); } }
 
 }
 
-// the page has no aurora and no glow of its own: the home picture is the night
-body.lamplight:not(.season-smissmas):not(.admin-app)::before{ display: none; }
+// the night: a faint warm glow where the cabin's light falls, and a lilac haze up high (still, no motion)
+body.lamplight:not(.season-smissmas):not(.admin-app)::before{
+    height: 70vh;
+    opacity: 1;
+    background:
+        radial-gradient(ellipse 50% 70% at 72% 0%, rgba(140, 100, 230, 0.10), transparent 70%),
+        radial-gradient(ellipse 36% 46% at 18% 8%, rgba(255, 181, 71, 0.045), transparent 70%);
+    background-size: 100% 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
+}
 
-// Smissmas on the Lamplight night: the blizzard (js/blizzard.js) over a still page and Smissmas red for Sign in through
-// Steam. Links keep the lamplight (green stays the colour of "in stock" and of the trade button, so nothing else is green).
+// Smissmas on the Lamplight night: a snowy plum storm, the blizzard (js/blizzard.js), Smissmas red and green
 body.lamplight.season-smissmas{
-    background: var(--page);
-    animation: none !important;
-    --brand: #b5332f;
-    --brand-hover: #c63d38;
-    --violet: #f2c27a;
+    background: linear-gradient(-30deg, #2a2038, #140e1b, #241b33);
+    background-size: 400% 400%;
+    animation: gradientMove 240s ease infinite !important;
+    --brand: #b0302f;
+    --brand-hover: #c23b39;
+    --brand-muted: #4a2433;
+    --brand-muted-hover: #5c2b3f;
+    --violet: #9fdc9a;
+    --link: #9fdc9a;
     --violet-2: #ffb547;
+}
+@media (prefers-reduced-motion: reduce){
+    body.lamplight.season-smissmas{ animation: none !important; }
 }

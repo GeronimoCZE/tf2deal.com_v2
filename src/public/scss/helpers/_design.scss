@@ -1,9 +1,9 @@
 // Shared look for every page: colors, type, headings, panels, buttons and inputs.
 // The pages use these instead of their own one-off greys/blacks, so the site looks the same everywhere.
-// Workshop redesign (2026-12): a warm workshop night lit by the cabin's lamp. Headings and figures in a condensed
-// poster face (Fira Sans Extra Condensed), everything else in Inter; prices and counts in tabular figures so they line
-// up; one square item slot everywhere (scss/workshop/_slot.scss). The looks (Lamplight, seasons, Midnight, White,
-// Nebula) only swap the colour tokens below.
+// Workshop redesign (2026-12): headings and figures in a condensed poster face (Fira Sans Extra Condensed), everything
+// else in Inter; prices and counts in tabular figures so they line up; one square item slot everywhere (the ws-card
+// and ws-inv-tiles mixins in scss/workshop/_mixins.scss). The colours are each look's own palette: the looks
+// (Lamplight, seasons, Midnight, White, Nebula) only swap the colour tokens below.
 
 // Headings: Rubik ExtraBold (OFL, /font/rubik-OFL.txt). Only the needed subset is downloaded; Chinese falls back to the system font.
 @each $subset, $range in (
@@ -61,41 +61,42 @@
 }
 
 :root{
-    // ---- colour: the workshop night (the normal look, partials/_lamplight.scss, repeats these with its lamplight) ----
-    // text: warm cream, never pure white
-    --ink: #f4eee5;                         // headings, values, prices
-    --ink-2: #cbc2b5;                       // body text
-    --ink-3: #9e9586;                       // labels, dates, hints (4.5:1 or more on every box below)
-    // surfaces: warm graphite, a step lighter each; boxes stand apart by their background, not by an outline
-    --page: #131210;                        // the page itself
-    --page-rgb: 19, 18, 16;                 // the same, for washes over pictures
-    --surface: #1b1a17;                     // panels
-    --surface-2: #24221e;                   // rows and wells inside a panel, quiet buttons
-    --surface-3: #2d2a25;                   // hover
-    --tint-rgb: 255, 214, 160;              // the warm light that hover and selected states are tinted with
-    --line: rgba(255, 236, 210, 0.08);
-    --line-strong: rgba(255, 236, 210, 0.17);  // hover / focus / selected: the same hairline, just lighter
+    // ---- colour: Lamplight, the site's own palette (plum night, cream text, the amber of a lit cabin window) ----
+    // The visitor themes and the TF2 events (partials/_themes.scss, _seasons.scss) swap these for their own palettes.
+    // text
+    --ink: #f6efe6;                         // cream: headings, values, prices
+    --ink-2: #d8cdc4;                       // body text
+    --ink-3: #a99cae;                       // labels, dates, hints (4.5:1 on every box below)
+    // surfaces: solid plum boxes on the night; boxes stand apart by their background, not by an outline
+    --page: #140e1b;                        // the page itself
+    --page-rgb: 20, 14, 27;                 // the same, for washes over pictures
+    --surface: #211a2b;                     // panels
+    --surface-2: #2c2238;                   // rows and wells inside a panel, quiet buttons
+    --surface-3: #3a2d49;                   // hover
+    --tint-rgb: 190, 160, 255;              // the lilac that hover and selected states are tinted with
+    --line: rgba(246, 236, 255, 0.07);
+    --line-strong: rgba(246, 236, 255, 0.18);  // hover / focus / selected: the same hairline, just lighter
     // item slots (item cards, inventory tiles): a step lighter than a panel, so they read inside one too
-    --tile: #23211d;
-    --tile-hover: #2c2925;
+    --tile: #2a2135;
+    --tile-hover: #342940;
     --tile-line: transparent;
-    --well: #0e0d0b;                        // inputs and sunken areas
+    --well: #17111e;                        // inputs and sunken areas
     // windows: a solid card over the dimmed page
-    --dialog: #1d1b18;
-    --scrim: rgba(8, 7, 6, 0.8);
+    --dialog: #221a2d;
+    --scrim: rgba(10, 6, 14, 0.82);
     // actions
     --brand: #6f52ee;                       // the logo violet: Sign in through Steam and the few violet buttons
     --brand-hover: #7c61f3;
-    --brand-muted: #2f2a3c;                 // chips, picked filters
-    --brand-muted-hover: #3b3450;
-    --violet: #f2c27a;                      // (old name) links and small accents: the lamp's light
-    --violet-2: #ffb547;                    // small accents (FAQ markers, footer headings)
-    --amber: #ffb547;                       // the lamplight: live marks, labels over headings, focus
-    --link: #f2c27a;
-    --green: #5fc27a;                       // "in stock", trade / buy words
+    --brand-muted: #3b2f5c;                 // chips, picked filters
+    --brand-muted-hover: #4a3a72;
+    --violet: #c3b0ff;                      // (old name) links
+    --violet-2: #ffb547;                    // small accents (FAQ markers, footer headings): the lamplight
+    --amber: #ffb547;                       // the lamplight: live marks, picked items, focus
+    --link: #c3b0ff;
+    --green: rgb(60, 176, 88);              // "in stock", trade / buy words
     --green-muted: #2a7d3e;
     --go: #2a7d3e;                          // the one green button of a screen: dark enough for white text (5.1:1)
-    --go-hover: #31904a;
+    --go-hover: #33904a;
     --danger: #d0574a;
     --stock-yes: #7ccf8e;
     --stock-no: var(--ink-3);
@@ -169,28 +170,15 @@
     }
 }
 
-// the small stencil label above a section's title ("In stock now" over Popular items): condensed capitals in the
-// lamplight amber (each look sets --amber; the old looks fall back to their link colour)
-@mixin section-kicker {
-    display: block;
-    margin: 0 0 .4rem 0;
-    font-family: var(--font-display);
-    font-size: .8125rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--amber, var(--violet));
-}
-
-// a quiet label in capitals (column heads, "You give", filter names)
+// a quiet label (column heads, "You give", filter names): plain small text in the hint colour, as written (no capitals,
+// no letter spacing), so it reads as a label for what follows and never as a headline of its own
 @mixin label {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: .8125rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: .09em;
-    text-transform: uppercase;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--ink-3);
 }
 

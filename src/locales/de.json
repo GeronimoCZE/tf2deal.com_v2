@@ -237,24 +237,18 @@
     "tools_link": "Alle Werkzeuge anzeigen",
     "cta_title": "Bereit zum Traden?",
     "cta_text": "Wähle deine Items und unsere Bots schicken dir das Tauschangebot auf Steam.",
-    "hero_kicker": "Automatische TF2-Trade-Bots",
     "popular_title": "Beliebte Items auf Lager",
     "popular_all": "Alle Items",
     "categories_label": "Item-Kategorien",
-    "kicker_trades": "Live",
-    "kicker_popular": "Jetzt auf Lager",
-    "hero_lead": "Unsere Steam-Tradebots kaufen, verkaufen und tauschen rund um die Uhr Team-Fortress-2-Items mit dir. Wähle die Items aus, und das Tauschangebot kommt in Sekunden.",
+    "hero_lead": "Unsere automatischen Steam-Tradebots kaufen, verkaufen und tauschen rund um die Uhr Team-Fortress-2-Items mit dir. Wähle die Items aus, und das Tauschangebot kommt in Sekunden.",
     "status_label": "Handel",
     "stat_online_now": "{count} gerade auf der Seite",
     "popular_empty": "Die Bots füllen gerade ihren Bestand auf.",
-    "how_kicker": "So funktioniert's",
     "how_1_title": "Über Steam anmelden",
     "how_1": "Hinterlege einmal deine Steam-Trade-URL, damit die Bots wissen, wohin das Angebot geht.",
     "how_2_title": "Items auswählen",
     "how_3_title": "Angebot auf Steam annehmen",
     "how_3": "Ein Bot schickt das Tauschangebot in Sekunden. Prüfe die Items darin und nimm es dann auf Steam an.",
-    "catalogue_kicker": "Der Katalog",
-    "faq_kicker": "Hilfe",
     "faq_more_html": "Antworten auf die häufigsten Fragen. Etwas anderes? <a href=\"{url}\">Support-Ticket öffnen</a>."
   },
   "filters": {
@@ -974,7 +968,6 @@
     "bots_error": "Bot-Daten konnten nicht geladen werden. Versuch, die Seite neu zu laden."
   },
   "keys": {
-    "kicker": "Schlüsselbank",
     "h1": "Schlüssel und Metal tauschen",
     "lede": "Unsere Bank-Bots tauschen Mann Co. Supply Crate Keys gegen Refined Metal und zurück, bis zu {max} Schlüssel pro Tausch. Wähle einen Bot und die Anzahl und nimm dann das Steam-Angebot an, das er dir schickt.",
     "we_sell_hint": "Das zahlst du pro Schlüssel beim Kauf",
@@ -1104,7 +1097,6 @@
     "no_optional": "TF2Deal.com verwendet derzeit keine optionalen Cookies."
   },
   "welcome": {
-    "kicker": "Schön, dass du da bist",
     "title": "Willkommen bei TF2Deal!",
     "intro": "Danke, dass du vorbeischaust! TF2Deal ist eine TF2-Tauschseite, die ich seit 2020 in meiner Freizeit baue, mit einem Ziel: faire, schnelle Trades, ohne dass du auf eine Antwort warten musst. Unsere Bots sind bereit, wann immer du es bist. Schau dich in Ruhe um.",
     "signature": "Nikolas, der Mensch hinter TF2Deal",
@@ -1133,7 +1125,6 @@
     "go": "Los geht's"
   },
   "trade_url": {
-    "kicker": "Ein letzter Schritt",
     "title": "Füge deine Steam-Tausch-URL hinzu",
     "intro": "Hi {name}! Unsere Bots verschicken Items über Steam-Tauschangebote, und über deine Tausch-URL erreichen sie dich. Damit können sie dir nur Angebote schicken: Jeden Trade prüfst und nimmst du weiterhin selbst an.",
     "step_open": "Öffne deine Tauschangebot-Einstellungen auf Steam.",
@@ -1147,11 +1138,9 @@
     "sign_out": "Abmelden"
   },
   "news": {
-    "kicker": "Neu auf TF2Deal",
     "link": "Neuigkeiten",
     "all": "Alle Updates",
     "page": {
-      "kicker": "Updates der Seite",
       "h1": "Neu auf TF2Deal",
       "intro": "Alle Funktionen, die wir der Seite hinzugefügt haben, die neueste zuerst, mit Tag und Uhrzeit ihres Starts.",
       "elsewhere_html": "Gewinnspiele findest du auf der Seite {giveaway}, Trading-Guides und Preis-News im {blog}.",
